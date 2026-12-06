@@ -16,7 +16,7 @@ value hides that field. Edit
 `configuration/project-cards.json` for project order, URLs, asset paths, and
 the `displayUrl` card option. Set `displayUrl` to `true` to show a project's URL
 at the bottom of its card. Each project has `cover-images/` and `screenshots/` folders under
-`assets/projects/<slug>/`. The build uses the first image in `cover-images/`
+`assets/projects/<project-id>/`. The build uses the first image in `cover-images/`
 by filename.
 List screenshot paths separately. Set `artworkPosition` to `top`, `bottom`,
 `left`, `right`, or `none` to control how the image appears on the homepage pill.
@@ -49,7 +49,7 @@ with featured projects at the upper left and retaining card sizes. Choose
 Ctrl+right-click shows or hides the placement grid. Red dots track the cards’
 centers. Yellow dots mark their top-left placement coordinates.
 
-Set `category` and `status` alongside each project's `name` in the language
+Set `category` and `status` alongside each project's `project-title` in the language
 files to share those values between the card and the project page.
 Both default to `null`, which hides the field
 in that language. The catalog switches `categoryDisplay` and `statusDisplay`
@@ -68,15 +68,18 @@ can use an array of strings, with each item rendered as a separate paragraph.
 
 Write new copy in `content/hu.json`. Replace `null` with a quoted string for an
 introduction or summary, or an array of strings for a project description. Use
-the existing project slug to find the matching entry in `content/en.json`.
+the project ID to find the matching entry under `projects` in `content/en.json`.
 Each language uses `configuration/placeholders.json` for its own `null` fields.
 
 Within each project, edit `card.summary` for the main dashboard card and
-`page.description` for the dedicated project page. Keep the project `name`
+`page.description` for the dedicated project page. Keep `project-title`
 alongside those sections.
 
-In `configuration/project-page.json`, find the entry in `projects` whose
-`slug` matches the project in `configuration/project-cards.json`. Its
+Assign each project a unique, stable `project-id` such as `ma-megcsinalom` in
+`configuration/project-cards.json`. Use the same `project-id` in
+`configuration/project-pages.json` and as the key under `projects` in both
+locale files. This ID also sets the page path and asset folder. In the page
+configuration, the project's
 `sections` array controls which sections appear below the main artwork and
 in what order. Each section has an `id` unique within that project and a
 `layout` of `image-left`, `image-right`, `stacked` (image above text), or
@@ -90,7 +93,7 @@ default is `button`.
 For each project and language, put the section content under
 `page.sections.<id>`. Set `title` to the section heading, `text` to an array
 of paragraphs, and `image` to a repository-relative path in
-`assets/projects/<slug>/screenshots/`. Add `alt` for localized image
+`assets/projects/<project-id>/screenshots/`. Add `alt` for localized image
 alternative text. A missing or `null` image uses the project's cover image.
 Missing or `null` title and text fields use localized copy for the selected
 layout.

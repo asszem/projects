@@ -4,7 +4,7 @@
   "showSummary": false,
   "projects": [
     {
-      "slug": "ma-megcsinalom",
+      "project-id": "ma-megcsinalom",
       "urlType": "link",
       "sections": [
         {
@@ -26,20 +26,56 @@
       ]
     },
     {
-      "slug": "hexcell",
+      "project-id": "hexcell",
       "urlType": "link",
       "sections": [
         {
           "id": "feature-one",
-          "layout": "image-left"
+          "layout": "stacked"
         },
         {
           "id": "feature-two",
-          "layout": "image-right"
+          "layout": "image-left"
         },
         {
           "id": "feature-three",
+          "layout": "image-right"
+        },
+        {
+          "id": "feature-four",
+          "layout": "image-right"
+        }
+      ]
+    },
+    {
+      "project-id": "bobblitz",
+      "urlType": "button",
+      "sections": [
+        {
+          "id": "feature-one",
+          "layout": "image-right"
+        },
+        {
+          "id": "feature-two",
           "layout": "stacked"
+        }
+      ]
+    },
+    {
+      "project-id": "matrix-multiplication",
+      "urlType": "button",
+      "sections": [
+        {
+          "id": "feature-one",
+          "layout": "image-right"
+        },
+        {
+          "id": "feature-two",
+          "layout": "text-only"
+        },
+        {
+          "id": "feature-three",
+          "layout": "image-right"
         },
         {
           "id": "feature-four",
@@ -48,7 +84,43 @@
       ]
     },
     {
-      "slug": "bobblitz",
+      "project-id": "hexrex",
+      "urlType": "button",
+      "sections": [
+        {
+          "id": "feature-one",
+          "layout": "image-right"
+        },
+        {
+          "id": "feature-two",
+          "layout": "image-left"
+        },
+        {
+          "id": "feature-three",
+          "layout": "image-left"
+        },
+        {
+          "id": "feature-four",
+          "layout": "stacked"
+        }
+      ]
+    },
+    {
+      "project-id": "vectorion",
+      "urlType": "button",
+      "sections": [
+        {
+          "id": "feature-one",
+          "layout": "image-left"
+        },
+        {
+          "id": "feature-two",
+          "layout": "text-only"
+        }
+      ]
+    },
+    {
+      "project-id": "games-sandbox",
       "urlType": "button",
       "sections": [
         {
@@ -61,99 +133,11 @@
         },
         {
           "id": "feature-three",
-          "layout": "stacked"
-        },
-        {
-          "id": "feature-four",
-          "layout": "image-left"
-        }
-      ]
-    },
-    {
-      "slug": "matrix-multiplication",
-      "urlType": "button",
-      "sections": [
-        {
-          "id": "feature-one",
-          "layout": "image-left"
-        },
-        {
-          "id": "feature-two",
           "layout": "image-right"
         },
         {
-          "id": "feature-three",
-          "layout": "stacked"
-        },
-        {
           "id": "feature-four",
-          "layout": "image-left"
-        }
-      ]
-    },
-    {
-      "slug": "hexrex",
-      "urlType": "button",
-      "sections": [
-        {
-          "id": "feature-one",
-          "layout": "image-left"
-        },
-        {
-          "id": "feature-two",
-          "layout": "image-right"
-        },
-        {
-          "id": "feature-three",
-          "layout": "stacked"
-        },
-        {
-          "id": "feature-four",
-          "layout": "image-left"
-        }
-      ]
-    },
-    {
-      "slug": "vectorion",
-      "urlType": "button",
-      "sections": [
-        {
-          "id": "feature-one",
-          "layout": "image-left"
-        },
-        {
-          "id": "feature-two",
-          "layout": "image-right"
-        },
-        {
-          "id": "feature-three",
-          "layout": "stacked"
-        },
-        {
-          "id": "feature-four",
-          "layout": "image-left"
-        }
-      ]
-    },
-    {
-      "slug": "games-sandbox",
-      "urlType": "button",
-      "sections": [
-        {
-          "id": "feature-one",
-          "layout": "image-left"
-        },
-        {
-          "id": "feature-two",
-          "layout": "image-right"
-        },
-        {
-          "id": "feature-three",
-          "layout": "stacked"
-        },
-        {
-          "id": "feature-four",
-          "layout": "image-left"
+          "layout": "text-only"
         }
       ]
     }

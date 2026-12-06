@@ -1,6 +1,6 @@
 [
   {
-    "slug": "ma-megcsinalom",
+    "project-id": "ma-megcsinalom",
     "url": "https://mamegcsinalom.hu/",
     "categoryDisplay": "on",
     "statusDisplay": "on",
@@ -12,7 +12,7 @@
     "initialPosition": 4
   },
   {
-    "slug": "hexcell",
+    "project-id": "hexcell",
     "url": "https://hexcell.hu/",
     "categoryDisplay": "on",
     "statusDisplay": "on",
@@ -26,7 +26,7 @@
     "initialPosition": 5
   },
   {
-    "slug": "bobblitz",
+    "project-id": "bobblitz",
     "url": "https://asszem.github.io/bobblitz/",
     "categoryDisplay": "on",
     "statusDisplay": "on",
@@ -40,7 +40,7 @@
     "initialPosition": 1
   },
   {
-    "slug": "matrix-multiplication",
+    "project-id": "matrix-multiplication",
     "url": "https://asszem.github.io/matrix-multiplication/",
     "categoryDisplay": "on",
     "statusDisplay": "on",
@@ -52,7 +52,7 @@
     "initialPosition": 2
   },
   {
-    "slug": "hexrex",
+    "project-id": "hexrex",
     "url": "https://asszem.github.io/hexrex/",
     "categoryDisplay": "on",
     "statusDisplay": "on",
@@ -64,7 +64,7 @@
     "initialPosition": 6
   },
   {
-    "slug": "vectorion",
+    "project-id": "vectorion",
     "url": "https://asszem.github.io/vectorion/",
     "categoryDisplay": "on",
     "statusDisplay": "on",
@@ -76,7 +76,7 @@
     "initialPosition": 7
   },
   {
-    "slug": "games-sandbox",
+    "project-id": "games-sandbox",
     "url": "https://asszem.github.io/game-sandbox/",
     "categoryDisplay": "on",
     "statusDisplay": "on",

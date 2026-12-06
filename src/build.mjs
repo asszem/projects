@@ -8,8 +8,8 @@ const outputRoot = new URL('../_site/', import.meta.url);
 const starfield = JSON.parse(await readFile(new URL('../configuration/starfield.json', import.meta.url), 'utf8'));
 const mobileMedia = '(max-width: 43rem), (max-width: 56rem) and (hover: none) and (pointer: coarse)';
 
-function projectName(project, language) {
-  return escape(project.name[language]);
+function projectTitle(project, language) {
+  return escape(project.title[language]);
 }
 
 function projectArt(project, base, isCard = false) {
@@ -17,7 +17,7 @@ function projectArt(project, base, isCard = false) {
     ? 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
     : project.artworkPreview && `${base}${escape(project.artworkPreview)}`;
   const mobileSource = mobileArt ? `<source media="${mobileMedia}" srcset="${mobileArt}">` : '';
-  return `<picture class="project-art project-art-${project.slug}">${mobileSource}<img src="${base}${escape(project.coverImage)}" alt=""></picture>`;
+  return `<picture class="project-art project-art-${project.projectId}">${mobileSource}<img src="${base}${escape(project.coverImage)}" alt=""></picture>`;
 }
 
 function projectFilters(language) {
@@ -45,7 +45,7 @@ function header(language, base, path, project) {
     : '';
   const copy = heading ? `<div class="header-copy">${heading}</div>` : '';
   const isContact = path === contactPath;
-  const pageHeading = project ? projectName(project, language) : isContact ? escape(words.contact) : '';
+  const pageHeading = project ? projectTitle(project, language) : isContact ? escape(words.contact) : '';
   const contactHref = `${base}${contactPath}`;
   const identityLabel = escape(`${words.contact} · ${words.name}`);
   const filters = path ? '' : projectFilters(language);
@@ -86,7 +86,7 @@ function projectUrl(url, id) {
 }
 
 function projectCard(project, language, base) {
-  const name = projectName(project, language);
+  const name = projectTitle(project, language);
   const featured = project.featured ? ' project-card-featured' : '';
   const badge = project.featured ? `      <span class="featured-badge">${escape(languages[language].featured)}</span>\n` : '';
   const artwork = project.artworkPosition === 'none' ? '' : `      ${projectArt(project, base, true)}\n`;
@@ -97,15 +97,15 @@ function projectCard(project, language, base) {
     category: project.categoryDisplay === 'on',
     status: project.statusDisplay === 'on',
   }, 'card');
-  const contentId = `card-content-${project.slug}`;
-  const urlId = `card-url-${project.slug}`;
+  const contentId = `card-content-${project.projectId}`;
+  const urlId = `card-url-${project.projectId}`;
   const url = project.displayUrl ? `
     ${projectUrl(project.url, urlId)}` : '';
-  return `<article class="project-card${featured} card-size-${project.cardSize} artwork-${project.artworkPosition}" data-project="${project.slug}" data-initial-position="${project.initialPosition}"${filterAttributes}>
+  return `<article class="project-card${featured} card-size-${project.cardSize} artwork-${project.artworkPosition}" data-project="${project.projectId}" data-initial-position="${project.initialPosition}"${filterAttributes}>
     <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="${contentId}${project.displayUrl ? ` ${urlId}` : ''}">${name}<span aria-hidden="true"></span></button></h3>
     <div class="card-main" id="${contentId}">
 ${artwork}      <div class="card-content">
-${badge}        <h3><a class="project-detail-link" href="projects/${project.slug}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">${name}</span><span class="card-accordion-detail">${escape(languages[language].about)}</span></a></h3>
+${badge}        <h3><a class="project-detail-link" href="projects/${project.projectId}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">${name}</span><span class="card-accordion-detail">${escape(languages[language].about)}</span></a></h3>
 ${metadata}        <div class="card-summary">${paragraph(project.summary, language)}</div>
       </div>
     </div>${url}
@@ -158,7 +158,7 @@ function detailContent(language, base, project) {
 ` : '';
   const urlLabel = project.urlType === 'link' ? projectUrlText(project.url) : words.open;
   return `
-    <h1 class="detail-title">${projectName(project, language)}</h1>
+    <h1 class="detail-title">${projectTitle(project, language)}</h1>
     <div class="detail-hero">
       <div class="detail-intro">
 ${metadata}        <section class="project-description" aria-labelledby="about-heading">
@@ -179,7 +179,7 @@ function detailPage(language, base, project) {
 
 function pageCopy(language, base, path, project) {
   const words = languages[language];
-  const title = project ? `${project.name[language]} · ${words.name}` : `${words.name} · ${path === contactPath ? words.contact : words.portfolio}`;
+  const title = project ? `${project.title[language]} · ${words.name}` : `${words.name} · ${path === contactPath ? words.contact : words.portfolio}`;
   const description = (project ? [].concat(copyText(project.summary, language)).join(' ') : words.meta)
     .replace(/\s+/g, ' ').trim();
   const body = `<a class="skip-link" href="#content">${escape(words.skip)}</a>
@@ -189,7 +189,7 @@ function pageCopy(language, base, path, project) {
 }
 
 function projectBookTemplate(project, language) {
-  const path = `projects/${project.slug}/`;
+  const path = `projects/${project.projectId}/`;
   return pageTemplate('project-book-content', pageCopy(language, '../../', path, project));
 }
 
@@ -248,4 +248,4 @@ await Promise.all([
     copyFile(new URL(`./js/${script}`, import.meta.url), new URL(`src/js/${script}`, outputRoot))
   )),
 ]);
-await Promise.all([writePage(), writePage(contactPath), ...projects.map((project) => writePage(`projects/${project.slug}/`, project))]);
+await Promise.all([writePage(), writePage(contactPath), ...projects.map((project) => writePage(`projects/${project.projectId}/`, project))]);

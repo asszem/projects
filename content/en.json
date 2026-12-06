@@ -33,7 +33,7 @@
   },
   "projects": {
     "ma-megcsinalom": {
-      "name": "I'll Do It Today!",
+      "project-title": "I'll Do It Today!",
       "category": "Productivity",
       "status": "Complete",
       "card": {
@@ -68,7 +68,7 @@
       }
     },
     "hexcell": {
-      "name": "Hexcell",
+      "project-title": "Hexcell",
       "category": "Game",
       "status": "In development, but playable",
       "card": {
@@ -101,7 +101,7 @@
       }
     },
     "bobblitz": {
-      "name": "Böbblitz",
+      "project-title": "Böbblitz",
       "category": "Game",
       "status": "Complete",
       "card": {
@@ -134,7 +134,7 @@
       }
     },
     "matrix-multiplication": {
-      "name": "Matrix multiplication",
+      "project-title": "Matrix multiplication",
       "category": "Learning",
       "status": "Complete",
       "card": {
@@ -167,7 +167,7 @@
       }
     },
     "hexrex": {
-      "name": "Hexrex",
+      "project-title": "Hexrex",
       "category": "Game",
       "status": "Complete",
       "card": {
@@ -200,7 +200,7 @@
       }
     },
     "vectorion": {
-      "name": "Vectorion",
+      "project-title": "Vectorion",
       "category": "Game",
       "status": "Abandoned, but playable",
       "card": {
@@ -233,7 +233,7 @@
       }
     },
     "games-sandbox": {
-      "name": "Games sandbox",
+      "project-title": "Games sandbox",
       "category": "Game",
       "status": "Abandoned",
       "card": {

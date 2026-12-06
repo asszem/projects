@@ -4,7 +4,7 @@
 
 - `configuration/` stores site settings, including the project catalog, project-page layouts, profile card, and starfield. Write Hungarian copy in `content/hu.json` and keep reviewed English translations in `content/en.json`.
 - `src/build.mjs` generates the homepage, project pages, and Contact page in `_site/`. The Contact template and shared HTML helpers live in `src/pages/`. Each generated page includes both translations and the language switch keeps the current URL.
-- `src/js/` contains JavaScript modules, `src/css/` contains stylesheets, and `src/assets/` contains interface images, icons, and fonts. Keep cover images and screenshots in `cover-images/` and `screenshots/` under `assets/projects/<slug>/`. `dashboard.js` handles card interactions, and `galaxy.js` draws the starfield.
+- `src/js/` contains JavaScript modules, `src/css/` contains stylesheets, and `src/assets/` contains interface images, icons, and fonts. Keep cover images and screenshots in `cover-images/` and `screenshots/` under `assets/projects/<project-id>/`. `dashboard.js` handles card interactions, and `galaxy.js` draws the starfield.
 - GitHub Actions publishes `_site/` to GitHub Pages. Use relative URLs so the generated site works from the domain root or a repository subpath.
 
 ## Build and Local Development
@@ -15,7 +15,7 @@
 
 ## Coding Style and Naming
 
-Use two-space indentation and follow the existing JavaScript, CSS, and JSON style. Use lowercase, hyphen-separated project slugs such as `matrix-multiplication`. Use matching keys in both locales. A `null` copy field uses `configuration/placeholders.json` for that locale. Escape values when interpolating them into generated HTML.
+Use two-space indentation and follow the existing JavaScript, CSS, and JSON style. Assign a unique, stable `project-id` such as `ma-megcsinalom` in `configuration/project-cards.json`. Use the same ID in `configuration/project-pages.json` and as the key under `projects` in both locales. The lowercase, hyphen-separated ID also sets the page path and asset folder. Store the localized display text in `project-title`. A `null` copy field uses `configuration/placeholders.json` for that locale. Escape values when interpolating them into generated HTML.
 
 Keep every code file at or below 500 lines. When a file reaches 500 lines, refactor it into smaller files grouped by responsibility before adding more code. For generated HTML, make the change in the generator or templates and regenerate the pages.
 

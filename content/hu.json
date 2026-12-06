@@ -33,7 +33,7 @@
   },
   "projects": {
     "ma-megcsinalom": {
-      "name": "Ma Megcsinálom!",
+      "project-title": "Ma Megcsinálom!",
       "category": "Produktivitás",
       "status": "Kész",
       "card": {
@@ -68,7 +68,7 @@
       }
     },
     "hexcell": {
-      "name": "Hexcell",
+      "project-title": "Hexcell",
       "category": "Játék",
       "status": "Fejlesztés alatt, de játszható",
       "card": {
@@ -101,7 +101,7 @@
       }
     },
     "bobblitz": {
-      "name": "Böbblitz",
+      "project-title": "Böbblitz",
       "category": "Játék",
       "status": "Kész",
       "card": {
@@ -134,7 +134,7 @@
       }
     },
     "matrix-multiplication": {
-      "name": "Mátrixszorzás",
+      "project-title": "Mátrixszorzás",
       "category": "Tanulás",
       "status": "Kész",
       "card": {
@@ -167,7 +167,7 @@
       }
     },
     "hexrex": {
-      "name": "Hexrex",
+      "project-title": "Hexrex",
       "category": "Játék",
       "status": "Kész",
       "card": {
@@ -200,7 +200,7 @@
       }
     },
     "vectorion": {
-      "name": "Vectorion",
+      "project-title": "Vectorion",
       "category": "Játék",
       "status": "Félbehagyva, de nyomkodható",
       "card": {
@@ -233,7 +233,7 @@
       }
     },
     "games-sandbox": {
-      "name": "Games sandbox",
+      "project-title": "Games sandbox",
       "category": "Játék",
       "status": "Félbehagyva",
       "card": {
