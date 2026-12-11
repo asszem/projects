@@ -123,6 +123,11 @@ when they reach the limit. See [AGENTS.md](../AGENTS.md) for contributor guidanc
 
 ## GitHub Pages deployment
 
+The shared link preview uses `src/assets/social-preview.png`. Update
+`configuration/social-preview.json` when the public site URL or preview image
+changes. Keep the public URL’s trailing slash so links resolve under the
+repository path.
+
 Set the repository's Pages source to **GitHub Actions** under **Settings →
 Pages → Build and deployment**. The workflow builds from the source files and
 publishes the static site on every push to `main`. You can also run it manually

@@ -6,6 +6,8 @@ import { copyText, escape, paragraph } from './pages/html.mjs';
 
 const outputRoot = new URL('../_site/', import.meta.url);
 const starfield = JSON.parse(await readFile(new URL('../configuration/starfield.json', import.meta.url), 'utf8'));
+const socialPreview = JSON.parse(await readFile(new URL('../configuration/social-preview.json', import.meta.url), 'utf8'));
+const socialImageUrl = new URL(socialPreview.image, socialPreview.siteUrl).href;
 const mobileMedia = '(max-width: 43rem), (max-width: 56rem) and (hover: none) and (pointer: coarse)';
 
 function projectTitle(project, language) {
@@ -206,11 +208,21 @@ async function writePage(path = '', project) {
   const output = new URL(`${path}index.html`, outputRoot);
   await mkdir(new URL('./', output), { recursive: true });
   await writeFile(output, `<!doctype html>
-<html lang="en">
+<html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(english.description)}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escape(english.title)}">
+  <meta property="og:description" content="${escape(english.description)}">
+  <meta property="og:url" content="${escape(new URL(path, socialPreview.siteUrl).href)}">
+  <meta property="og:image" content="${escape(socialImageUrl)}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="${escape(socialPreview.width)}">
+  <meta property="og:image:height" content="${escape(socialPreview.height)}">
+  <meta property="og:image:alt" content="${escape(socialPreview.alt)}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#080b16">
   <title>${escape(english.title)}</title>
   <link rel="icon" href="${base}${escape(profile.avatar)}" type="image/webp">
