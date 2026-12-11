@@ -1,28 +1,27 @@
-# Repository Guidelines
+# Portfolio repository instructions
 
-## Project Structure
+Apply the global agentic development harness defaults in `~/.codex/AGENTS.md`. This file adds repository-specific guidance.
 
-- `configuration/` stores site settings, including the project catalog, project-page layouts, profile card, and starfield. Write Hungarian copy in `content/hu.json` and keep reviewed English translations in `content/en.json`.
-- `src/build.mjs` generates the homepage, project pages, and Contact page in `_site/`. The Contact template and shared HTML helpers live in `src/pages/`. Each generated page includes both translations and the language switch keeps the current URL.
-- `src/js/` contains JavaScript modules, `src/css/` contains stylesheets, and `src/assets/` contains interface images, icons, and fonts. Keep cover images and screenshots in `cover-images/` and `screenshots/` under `assets/projects/<project-id>/`. `dashboard.js` handles card interactions, and `galaxy.js` draws the starfield.
-- GitHub Actions publishes `_site/` to GitHub Pages. Use relative URLs so the generated site works from the domain root or a repository subpath.
+## Architecture
 
-## Build and Local Development
+- This bilingual portfolio is a static site built with Node.js, HTML, CSS, and vanilla JavaScript. `src/build.mjs` generates the homepage, project detail pages, and Contact page in `_site/`. `src/js/load.mjs` loads and validates the JSON inputs. The Contact template and shared HTML helpers live in `src/pages/`.
+- `configuration/` holds the project catalog, page layouts, header, profile card, starfield, and localized placeholders. Write Hungarian copy in `content/hu.json` and keep reviewed English translations in `content/en.json`. Each generated page contains both languages, and the language switch preserves the current URL and remembers the selection.
+- Browser scripts live in `src/js/` and styles in `src/css/`. `dashboard.js` handles card interactions, `project-layout.js` handles board placement, and `galaxy.js` draws the starfield. Shared interface assets live in `src/assets/`. Project artwork belongs in `assets/projects/<project-id>/cover-images/` and `assets/projects/<project-id>/screenshots/`.
+- `.github/workflows/pages.yml` builds with Node.js 24 and publishes `_site/` to GitHub Pages on pushes to `main` or manual dispatch. Use relative URLs for internal links and assets so the site works from the domain root and a repository subpath.
 
-- Run `npm run build` or `node src/build.mjs` to recreate the static site in `_site/`. Edit the source and verify the generated output. Keep `_site/` out of version control.
-- Run `npm install` and `npm run dev` for the Vite preview. Its configuration lives in `src/vite.config.mjs`, and the preview rebuilds and refreshes on source edits. See [the development guide](docs/development.md).
-- `node --check src/js/dashboard.js` checks JavaScript syntax. Substitute the path of any changed JavaScript module. Run `git diff --check` to catch whitespace errors.
+## Source and content conventions
 
-## Coding Style and Naming
+- Use two-space indentation and follow the existing JavaScript, CSS, and JSON style. Keep each code file at or below 500 lines. Before an addition would exceed the limit, split the file by responsibility.
+- Edit the generator, templates, configuration, or content and regenerate HTML with the build. Keep the generated `_site/` directory ignored. Escape values when interpolating them into HTML with the shared helper.
+- Assign each project a unique, stable, lowercase, hyphen-separated `project-id` in `configuration/project-cards.json`. Use the same ID in `configuration/project-pages.json` when defining page sections and under `projects` in both locale files. The ID determines the URL path `projects/<project-id>/` and the asset folder. Store localized titles in `project-title`. Supported placeholder fields such as `card.summary` and `page.description` use the corresponding language in `configuration/placeholders.json` when set to `null`.
+- See [the development guide](docs/development.md) for configuration fields, content editing, and preview behavior.
 
-Use two-space indentation and follow the existing JavaScript, CSS, and JSON style. Assign a unique, stable `project-id` such as `ma-megcsinalom` in `configuration/project-cards.json`. Use the same ID in `configuration/project-pages.json` and as the key under `projects` in both locales. The lowercase, hyphen-separated ID also sets the page path and asset folder. Store the localized display text in `project-title`. A `null` copy field uses `configuration/placeholders.json` for that locale. Escape values when interpolating them into generated HTML.
+## Build and verification
 
-Keep every code file at or below 500 lines. When a file reaches 500 lines, refactor it into smaller files grouped by responsibility before adding more code. For generated HTML, make the change in the generator or templates and regenerate the pages.
+- Run `npm run build` or `node src/build.mjs` to recreate `_site/`. The build runs without installing npm dependencies. For the live preview, install dependencies with `npm install` and run `npm run dev`. The Vite configuration in `src/vite.config.mjs` serves the generated pages and rebuilds on source edits.
+- The repository has no checked-in automated test suite, linter, or coverage requirement. For JavaScript changes, run `node --check <changed-file>`. Use `git diff --check` for whitespace validation.
+- Preview user-facing changes in both languages. For layout work, check the dashboard at desktop and narrow mobile widths and verify that all seven cards fit without scrolling. For interaction work, check keyboard activation, reduced motion, the detail page’s live-project link, and language switching on the same project URL.
 
-## Testing
+## Contribution notes
 
-The repository has no checked-in test suite, linter, or coverage requirement. Preview both languages after changes. For layout work, check the dashboard at desktop and narrow mobile widths and verify that all seven cards fit without scrolling. For interaction work, check keyboard activation, reduced motion, the detail page’s live-project link, and language switching on the same project.
-
-## Commits and Pull Requests
-
-Recent commits use short `feat:` subjects, such as `feat: initial profile page`. Describe the change in the subject. In pull requests, summarize what changed and how you verified it. Link a relevant issue when one exists and include desktop or mobile screenshots for visual changes.
+For user-managed commits, use a short subject that describes the change, such as `feat: initial profile page`. Pull request descriptions summarize the change and verification, link a relevant issue when available, and include desktop or mobile screenshots for visual changes.
