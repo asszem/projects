@@ -3,32 +3,30 @@
   "category": "Produktivitás",
   "status": "Kész",
   "card": {
-    "summary": "A Ma megcsinálom! egy egyszerű napi fókuszalkalmazás. Ellentétben a hagyományos todo appokkal, a Ma Megcsinálom! szándékosan napi maximum öt feladatra van korlátozva.\nMiután eldöntötted, milyen feladatokat vállalsz aznapra, a listát lezárod és aznap már nem módosíthatod.\nEzáltal a legfontosabb feladatok maradnak fókuszban. Másnap újra megnyithatod a listát, és új feladatokat adhatsz hozzá vagy áthozhatod a korábbi feladatokat.\nA Ma Megcsinálom! egy egyszerű, de hatékony eszköz a napi fókusz és produktivitás növelésére."
+    "summary": "A Ma megcsinálom! egy egyszerű napi fókuszalkalmazás. Ellentétben a hagyományos todo appokkal, a Ma Megcsinálom! szándékosan napi maximum öt feladatra van korlátozva.\n\nMiután eldöntötted, milyen feladatokat vállalsz aznapra, a listát lezárod és aznap már nem módosíthatod.\n\nEzáltal a legfontosabb feladatok maradnak fókuszban. Másnap újra megnyithatod a listát, és új feladatokat adhatsz hozzá vagy áthozhatod a korábbi feladatokat.\n\nA Ma Megcsinálom! egy egyszerű, de hatékony eszköz a napi fókusz és produktivitás növelésére."
   },
   "page": {
     "description": [
       "Ez egy description, ami a projektről szól. Ez a leírás lehet hosszabb is, akár több bekezdésnyi is. A leírásban elmondhatod, hogy miért készítetted a projektet, milyen technológiákat használtál, és egyéb érdekességeket."
     ],
     "sections": {
-      "feature-one": {
-        "title": null,
-        "text": null,
-        "image": null
+      "guest-task-board": {
+        "title": "Napi terv vendégként",
+        "text": [
+          "A vendégnézet a mai tervhez tartozó feladatmezővel nyílik meg. Az alsó sávban a mai terv és az előzmények érhetők el."
+        ],
+        "image": "assets/screenshots/guest-task-board_sectionStacked.png",
+        "alt": "A vendégnézet feladatmezője és alsó navigációja.",
+        "scaling": "auto"
       },
-      "feature-two": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-three": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-four": {
-        "title": null,
-        "text": null,
-        "image": null
+      "planner-onboarding": {
+        "title": "Bevezető a napi tervezéshez",
+        "text": [
+          "A bevezető kártyák a fontos feladatok kiválasztásától a napi terv lezárásáig vezetnek végig."
+        ],
+        "image": "assets/screenshots/planner-onboarding_sectionStacked.png",
+        "alt": "Bevezető kártya a napi prioritások kiválasztásáról.",
+        "scaling": "auto"
       }
     }
   }

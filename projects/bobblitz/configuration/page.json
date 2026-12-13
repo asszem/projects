@@ -2,13 +2,10 @@
   "urlType": "button",
   "sections": [
     {
-      "id": "feature-one",
-      "layout": "image-right"
-    },
-    {
-      "id": "feature-two",
+      "id": "game-rules",
       "layout": "stacked"
     }
   ],
-  "scaling": "auto"
+  "scaling": "auto",
+  "image": "assets/screenshots/word-hunt-board_detailHero.png"
 }

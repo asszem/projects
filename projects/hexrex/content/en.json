@@ -3,30 +3,19 @@
   "category": "Game",
   "status": "Complete",
   "card": {
-    "summary": "Hexrex is a simple puzzle game in which you place pieces of different colors and shapes on a hexagonal grid according to a set of rules.\nThe goal is to cover as much of the grid as possible while following those rules.\nThe game offers several difficulty levels, so everyone can find a suitable challenge."
+    "summary": "Hexrex is a simple puzzle game in which you place pieces of different colors and shapes on a hexagonal grid according to a set of rules.\n\nThe goal is to cover as much of the grid as possible while following those rules.\n\nThe game offers several difficulty levels, so everyone can find a suitable challenge."
   },
   "page": {
     "description": null,
     "sections": {
-      "feature-one": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-two": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-three": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-four": {
-        "title": null,
-        "text": null,
-        "image": null
+      "game-setup": {
+        "title": "New game setup",
+        "text": [
+          "The new game dialog lets you choose the board size and configure the players."
+        ],
+        "image": "assets/screenshots/new-game-setup_sectionStacked.png",
+        "alt": "New game settings dialog in front of the hex board.",
+        "scaling": "auto"
       }
     }
   }

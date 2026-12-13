@@ -2,7 +2,7 @@ import { copyFile, cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/p
 import { headerFilters, initialCardLoading, languages, photoRounding, projectPage, profile, projects, showHeaderAvatar } from './js/load.mjs';
 
 import { contactPage, contactPath } from './pages/contact.mjs';
-import { copyText, escape, paragraph } from './pages/html.mjs';
+import { copyText, escape, paragraph, plainText } from './pages/html.mjs';
 
 const outputRoot = new URL('../_site/', import.meta.url);
 const starfield = JSON.parse(await readFile(new URL('../configuration/starfield.json', import.meta.url), 'utf8'));
@@ -20,11 +20,13 @@ function projectTitle(project, language) {
 
 function projectArt(project, base, isCard = false) {
   const scaling = isCard ? project.scaling : project.pageScaling;
-  const mobileArt = scaling === 'auto' && project.artworkPreview
-    ? `${base}${escape(project.artworkPreview)}`
+  const image = isCard ? project.coverImage : project.heroImage;
+  const preview = isCard ? project.cardPreview : project.heroPreview;
+  const mobileArt = scaling === 'auto' && preview
+    ? `${base}${escape(preview)}`
     : isCard && scaling === 'off' && 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   const mobileSource = mobileArt ? `<source media="${mobileMedia}" srcset="${mobileArt}">` : '';
-  return `<picture class="project-art project-art-${project.projectId}" data-scaling="${scaling}">${mobileSource}<img src="${base}${escape(project.coverImage)}" alt=""></picture>`;
+  return `<picture class="project-art project-art-${project.projectId}" data-scaling="${scaling}">${mobileSource}<img src="${base}${escape(image)}" alt=""></picture>`;
 }
 
 function projectFilters(language) {
@@ -104,16 +106,16 @@ function projectCard(project, language, base) {
     category: project.categoryDisplay === 'on',
     status: project.statusDisplay === 'on',
   }, 'card');
-  const contentId = `card-content-${project.projectId}`;
   const urlId = `card-url-${project.projectId}`;
   const url = project.displayUrl ? `
     ${projectUrl(project.url, urlId)}` : '';
   return `<article class="project-card${featured} card-size-${project.cardSize} artwork-${project.artworkPosition}" data-project="${project.projectId}" data-initial-position="${project.initialPosition}"${filterAttributes}>
-    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="${contentId}${project.displayUrl ? ` ${urlId}` : ''}">${name}<span aria-hidden="true"></span></button></h3>
-    <div class="card-main" id="${contentId}">
-${artwork}      <div class="card-content">
-${badge}        <h3><a class="project-detail-link" href="projects/${project.projectId}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">${name}</span><span class="card-accordion-detail">${escape(languages[language].about)}</span></a></h3>
-${metadata}        <div class="card-summary">${paragraph(project.summary, language)}</div>
+    <div class="card-main">
+      <div class="card-content">
+${badge}        <h3><a class="project-detail-link" href="projects/${project.projectId}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">${name}</a></h3>
+${metadata}      </div>
+      <div class="card-body">
+${artwork}        <div class="card-summary">${paragraph(project.summary, language)}</div>
       </div>
     </div>${url}
     ${projectBookTemplate(project, language)}
@@ -188,7 +190,7 @@ function detailPage(language, base, project) {
 function pageCopy(language, base, path, project) {
   const words = languages[language];
   const title = project ? `${project.title[language]} · ${words.name}` : `${words.name} · ${path === contactPath ? words.contact : words.portfolio}`;
-  const description = (project ? [].concat(copyText(project.summary, language)).join(' ') : words.meta)
+  const description = (project ? plainText(copyText(project.summary, language)) : words.meta)
     .replace(/\s+/g, ' ').trim();
   const body = `<a class="skip-link" href="#content">${escape(words.skip)}</a>
   ${header(language, base, path, project)}
@@ -235,7 +237,8 @@ async function writePage(path = '', project) {
   <link rel="stylesheet" href="${base}src/css/portfolio.css">${path ? '' : `
   <link rel="stylesheet" href="${base}src/css/project-layout.css">`}
   <link id="mobile-styles" rel="stylesheet" href="${base}src/css/mobile.css" media="${mobileMedia}">
-  <script src="${base}src/js/galaxy.js" defer></script>
+${path ? '' : `  <link rel="stylesheet" href="${base}src/css/card-artwork.css">
+`}  <script src="${base}src/js/galaxy.js" defer></script>
 ${path === contactPath ? '' : `  <script src="${base}src/js/project-book.js" defer></script>
 `}${path ? '' : `  <script src="${base}src/js/project-layout.js" defer></script>
   <script src="${base}src/js/dashboard.js" defer></script>

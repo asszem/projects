@@ -25,42 +25,42 @@ Set the shared `projectOrder` list in `configuration/main-page.json` to choose
 which project folders to build and their default card order. Each project
 lives in `projects/<project-id>/` and contains:
 
-- `configuration/card.json` for the live URL, card options, and screenshot list.
-- `configuration/page.json` for the live-link label style and page section order.
+- `configuration/card.json` for the live URL, card options, card cover, and screenshot list.
+- `configuration/page.json` for the detail hero, live-link label style, and page section order.
 - `content/hu.json` and `content/en.json` for localized card and page copy.
-- `assets/cover-images/` and `assets/screenshots/` for artwork. The build uses
-  the first cover image by filename.
+- `assets/screenshots/` for configured artwork. Set `image` in the card
+  and page configurations to a project-relative screenshot path. If omitted,
+  the card uses the first image by filename in `assets/cover-images/`, and
+  the detail hero uses the card cover.
 
 Set `displayUrl` to `true` to show the URL at the bottom of the card. List
 screenshots as objects with an `image` path relative to the project folder,
 such as `assets/screenshots/example.png`, and a `scaling` value.
-Set `artworkPosition` to `top`, `bottom`,
-`left`, `right`, or `none` to control how the image appears on the homepage pill.
+The card title and metadata appear above the cover and summary. Set
+`artworkPosition` to `top`, `bottom`, `left`, or `right` to position the
+cover relative to the summary, or use `none` to omit the cover. For left and
+right covers, the summary wraps beside the image and continues below it.
 
 Set `featured` to `true` to move a card ahead of the other projects and show
-a badge. On wider screens, `cardSize` sets the card width. Use `small` for
-half the standard grid span, `medium` for the standard span, `big` for
-one and a half times that span, or `auto` to fit the content within a
-standard grid slot.
+a badge. `cardSize` sets the card width. Use `small` (17 rem), `medium` (21 rem),
+or `big` (26 rem) for a predefined width. `auto` fits the content up to 24 rem.
+Every width is capped by the available space. All sizes share the same type
+scale, and card height follows the content.
 
 Set `initialCardLoading` in `configuration/main-page.json` to choose the
-desktop layout on each open or reload. `Spread` is the default and arranges
-cards without overlap. `Circle` places them around the board, and `Stacked`
-starts with the first card expanded. With `Initial`, each card gets a random
-destination in its configured `initialPosition` square. Set a unique
-`initialPosition` from 1 to 9 for each project. Squares are numbered left to
-right and top to bottom across a three-by-three grid. With reduced motion
-enabled, cards appear directly in the selected layout.
+desktop layout on each open or reload. Right-click the project area or
+press Shift+F10 while it has focus to open the layout menu.
 
-Right-click the project area or press Shift+F10 while it has focus to open
-the layout menu. **Spread cards** rearranges the cards across the available
-space without overlap. **Reset positions** gives every card a new position
-within its configured starting square. Manual changes apply until the next
-open or reload.
-**Stacked** shows a stack with one project open
-at a time. **Circle** arranges cards clockwise around the board, starting
-with featured projects at the upper left and retaining card sizes. Choose
-**Spread cards** or **Circle** to return to the board.
+- **Spread cards** arranges projects in rows and is the default.
+- **Circle** arranges projects clockwise, starting with the first featured card toward the upper left.
+- **Stacked** puts all cards in a centered column.
+- **Reset positions** gives each card a random position in its configured square, matching the `Initial` loading option. Set a unique `initialPosition` from 1 to 9, numbered left to right and top to bottom.
+
+The desktop board scrolls when the arrangement needs more vertical space.
+Layout changes move cards at their existing size. With reduced motion
+enabled, cards appear directly in their new positions. Drag a card or use
+Alt+Arrow keys on its title link to move it in Spread, Circle, or Initial.
+Manual positions apply until the next layout change or reload.
 
 Ctrl+right-click shows or hides the placement grid. Red dots track the cards’
 centers. Yellow dots mark their top-left placement coordinates.
@@ -78,9 +78,17 @@ to show the available values for the active language in the homepage header.
 Selections within a row match any of its selected values. When both rows have
 selections, a card must match each row to stay bright.
 
-Use `\n` inside a JSON string to start a new paragraph in an introduction or
-summary, for example `"intro": "First line.\nSecond line."`. Project descriptions
-can use an array of strings, with each item rendered as a separate paragraph.
+In profile introductions, card summaries, project descriptions, and section
+text, use `**bold**` for bold, `*italic*` for italics, `\n` for a line break,
+and `\n\n` for a new paragraph.
+
+```json
+{
+  "summary": "**First line.**\n*Second line.*\n\nNext paragraph."
+}
+```
+
+In description and section-text arrays, each string starts a new paragraph.
 
 Keep shared header, profile, metadata, and UI copy in `content/hu.json` and
 `content/en.json`. Write project copy in `projects/<project-id>/content/hu.json` and
@@ -125,10 +133,11 @@ images scroll within their image area in `off` mode. Avatars and social icons
 keep their existing slots, which crop oversized images in `off` mode.
 
 - Set `scaling` in the project’s `card.json` for the card cover and in
-  `page.json` for the detail-page cover. In `auto` mode, card artwork keeps
-  its aspect ratio and contributes to the card’s dimensions within its
-  configured grid span. The board lays out cards using their resulting sizes.
-  On mobile, cards use the available width and limit the artwork height.
+  `page.json` for the detail-page cover. In `auto` mode, top and bottom
+  covers fill a wide frame, and side covers fill a portrait column beside
+  the text. Images retain their proportions and crop to the frame when
+  needed. The board lays out cards using their resulting sizes. Mobile cards
+  fill the available width and cap artwork at `9rem` tall.
 - Set it beside `image` in a localized `page.sections.<id>` entry to control
   that section’s image. Sections that use the cover inherit the page setting
   unless they specify their own.

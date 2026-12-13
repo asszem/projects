@@ -3,30 +3,19 @@
   "category": "Játék",
   "status": "Kész",
   "card": {
-    "summary": "A Böbblitz egy WordBlitz klón, ahol nem a sebességen van a hangsúly, hanem azon, hogy megtaláljuk az összes elrejtett szót a táblán.\nMagunk is készíthetünk feladványokat, amiket elküldhetünk ismerőseinknek, hogy próbálják megoldani.\nA játékban a szavak elrejtése és megtalálása is kihívást jelenthet, mivel a szavak különböző irányokban és formákban helyezkedhetnek el a táblán."
+    "summary": "A Böbblitz egy WordBlitz klón, ahol nem a sebességen van a hangsúly, hanem azon, hogy megtaláljuk az összes elrejtett szót a táblán.\n\nMagunk is készíthetünk feladványokat, amiket elküldhetünk ismerőseinknek, hogy próbálják megoldani.\n\nA játékban a szavak elrejtése és megtalálása is kihívást jelenthet, mivel a szavak különböző irányokban és formákban helyezkedhetnek el a táblán."
   },
   "page": {
     "description": null,
     "sections": {
-      "feature-one": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-two": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-three": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-four": {
-        "title": null,
-        "text": null,
-        "image": null
+      "game-rules": {
+        "title": "Játékszabályok",
+        "text": [
+          "A súgó a betűrács fölött mutatja be a szókeresés szabályait."
+        ],
+        "image": "assets/screenshots/game-rules_sectionStacked.png",
+        "alt": "Játékszabályok a betűrács előtt.",
+        "scaling": "auto"
       }
     }
   }

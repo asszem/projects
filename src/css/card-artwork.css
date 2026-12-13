@@ -1,0 +1,87 @@
+.project-card {
+  --card-width: 21rem;
+  --card-padding: 1rem;
+  inline-size: var(--card-width);
+  max-inline-size: 100%;
+  gap: .75rem;
+  padding: var(--card-padding);
+}
+
+.card-size-small { --card-width: 17rem; }
+.card-size-big { --card-width: 26rem; }
+.card-size-auto {
+  --card-width: fit-content;
+  max-inline-size: min(100%, 24rem);
+}
+
+.card-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.card-content h3 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+
+.card-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .125rem .625rem;
+  margin-top: .25rem;
+  color: var(--muted);
+  font-size: .8125rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.card-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: .75rem;
+}
+
+.card-summary {
+  min-width: 0;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.card-summary p + p { margin-top: .4em; }
+
+.card-body .project-art {
+  justify-self: center;
+  width: min(100%, 16rem);
+  min-height: 0;
+  max-height: 9rem;
+  border-radius: var(--card-photo-radius, 0);
+  background: #101523;
+  filter: none;
+}
+
+.card-body .project-art[data-scaling="auto"] { aspect-ratio: 16 / 9; }
+.card-body .project-art[data-scaling="auto"] img { object-fit: contain; }
+.card-body .project-art[data-scaling="off"] img { position: static; display: block; }
+
+:is(.artwork-left, .artwork-right) .card-body { display: flow-root; }
+
+:is(.artwork-left, .artwork-right) .card-body .project-art {
+  width: calc((100% - .75rem) / 3);
+  margin-block-end: .375rem;
+}
+
+.artwork-left .card-body .project-art { float: left; margin-right: .75rem; }
+.artwork-right .card-body .project-art { float: right; margin-left: .75rem; }
+:is(.artwork-left, .artwork-right) .card-body .project-art[data-scaling="auto"] { aspect-ratio: 4 / 5; }
+.artwork-bottom .card-body .project-art { order: 1; }
+
+@media (max-width: 43rem), (max-width: 56rem) and (hover: none) and (pointer: coarse) {
+  .card-body .project-art[data-scaling="off"] { display: none; }
+}

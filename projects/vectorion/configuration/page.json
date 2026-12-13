@@ -2,13 +2,10 @@
   "urlType": "button",
   "sections": [
     {
-      "id": "feature-one",
-      "layout": "image-left"
-    },
-    {
-      "id": "feature-two",
-      "layout": "text-only"
+      "id": "simulation-settings",
+      "layout": "stacked"
     }
   ],
-  "scaling": "auto"
+  "scaling": "auto",
+  "image": "assets/screenshots/entity-simulation_detailHero.png"
 }

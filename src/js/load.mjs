@@ -146,7 +146,7 @@ async function loadProjectPage(file) {
     requireValue(sectionLayouts.includes(section.layout), `${sectionPath}.layout`, 'image-left, image-right, stacked, or text-only');
     sectionIds.add(id);
   }
-  return { urlType, sections: project.sections, scaling: imageScaling(project.scaling, `${path}scaling`) };
+  return { urlType, sections: project.sections, image: project.image, scaling: imageScaling(project.scaling, `${path}scaling`) };
 }
 
 async function validateImage(image, field, projectDirectory) {
@@ -193,9 +193,10 @@ export const projects = await Promise.all(projectOrder.map(async (projectId) => 
   const cardFile = `${projectDirectory}/configuration/card.json`;
   const path = `${cardFile} → `;
   const copyDirectory = `${projectDirectory}/content`;
-  const [project, { urlType, sections: sectionSettings, scaling: pageScaling }, english, hungarian] = await Promise.all([
+  const pageFile = `${projectDirectory}/configuration/page.json`;
+  const [project, { urlType, sections: sectionSettings, image: heroImagePath, scaling: pageScaling }, english, hungarian] = await Promise.all([
     readJson(cardFile),
-    loadProjectPage(`${projectDirectory}/configuration/page.json`),
+    loadProjectPage(pageFile),
     readJson(`${copyDirectory}/en.json`),
     readJson(`${copyDirectory}/hu.json`),
   ]);
@@ -222,7 +223,10 @@ export const projects = await Promise.all(projectOrder.map(async (projectId) => 
   );
   const assetDirectory = `${projectDirectory}/assets`;
   const publicAsset = (path) => `assets/projects/${projectId}/${path.slice('assets/'.length)}`;
-  const coverImage = publicAsset(`assets/cover-images/${await findCoverImage(`${assetDirectory}/cover-images`)}`);
+  if (project.image !== undefined) await validateImage(project.image, `${path}image`, projectDirectory);
+  if (heroImagePath !== undefined) await validateImage(heroImagePath, `${pageFile} → image`, projectDirectory);
+  const coverImage = publicAsset(project.image ?? `assets/cover-images/${await findCoverImage(`${assetDirectory}/cover-images`)}`);
+  const heroImage = heroImagePath === undefined ? coverImage : publicAsset(heroImagePath);
   const artworkPreview = await access(new URL(`../../${assetDirectory}/preview.webp`, import.meta.url)).then(
     () => publicAsset('assets/preview.webp'),
     (error) => {
@@ -271,7 +275,9 @@ export const projects = await Promise.all(projectOrder.map(async (projectId) => 
     categoryDisplay,
     statusDisplay,
     coverImage,
-    artworkPreview,
+    heroImage,
+    cardPreview: project.image === undefined ? artworkPreview : null,
+    heroPreview: heroImagePath === undefined && project.image === undefined ? artworkPreview : null,
     urlType,
     sections,
     title: { en: english['project-title'], hu: hungarian['project-title'] },

@@ -2,21 +2,10 @@
   "urlType": "button",
   "sections": [
     {
-      "id": "feature-one",
-      "layout": "image-left"
-    },
-    {
-      "id": "feature-two",
-      "layout": "image-right"
-    },
-    {
-      "id": "feature-three",
-      "layout": "image-right"
-    },
-    {
-      "id": "feature-four",
-      "layout": "text-only"
+      "id": "basal-metabolism",
+      "layout": "stacked"
     }
   ],
-  "scaling": "auto"
+  "scaling": "auto",
+  "image": "assets/screenshots/cell-evolution-workspace_detailHero.png"
 }

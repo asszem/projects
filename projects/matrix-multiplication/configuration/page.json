@@ -2,21 +2,10 @@
   "urlType": "button",
   "sections": [
     {
-      "id": "feature-one",
-      "layout": "image-right"
-    },
-    {
-      "id": "feature-two",
-      "layout": "text-only"
-    },
-    {
-      "id": "feature-three",
-      "layout": "image-right"
-    },
-    {
-      "id": "feature-four",
-      "layout": "image-left"
+      "id": "practice-mode",
+      "layout": "stacked"
     }
   ],
-  "scaling": "auto"
+  "scaling": "auto",
+  "image": "assets/screenshots/step-by-step-matrix-product_detailHero.png"
 }

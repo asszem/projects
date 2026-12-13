@@ -3,10 +3,20 @@
   "categoryDisplay": "on",
   "statusDisplay": "on",
   "displayUrl": true,
-  "screenshots": [],
+  "screenshots": [
+    {
+      "image": "assets/screenshots/guest-task-board_sectionStacked.png",
+      "scaling": "auto"
+    },
+    {
+      "image": "assets/screenshots/planner-onboarding_sectionStacked.png",
+      "scaling": "auto"
+    }
+  ],
   "artworkPosition": "left",
   "featured": true,
   "cardSize": "big",
   "initialPosition": 1,
-  "scaling": "auto"
+  "scaling": "auto",
+  "image": "assets/screenshots/guest-task-board_coverLeft.png"
 }

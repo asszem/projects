@@ -3,10 +3,16 @@
   "categoryDisplay": "on",
   "statusDisplay": "on",
   "displayUrl": false,
-  "screenshots": [],
+  "screenshots": [
+    {
+      "image": "assets/screenshots/basal-metabolism-tutorial_sectionStacked.png",
+      "scaling": "auto"
+    }
+  ],
   "artworkPosition": "right",
   "featured": false,
-  "cardSize": "medium",
+  "cardSize": "auto",
   "initialPosition": 8,
-  "scaling": "auto"
+  "scaling": "auto",
+  "image": "assets/screenshots/tutorial-petri-dish_coverRight.png"
 }

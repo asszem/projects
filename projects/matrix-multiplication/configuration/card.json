@@ -3,10 +3,16 @@
   "categoryDisplay": "on",
   "statusDisplay": "on",
   "displayUrl": true,
-  "screenshots": [],
+  "screenshots": [
+    {
+      "image": "assets/screenshots/matrix-practice-mode_sectionStacked.png",
+      "scaling": "auto"
+    }
+  ],
   "artworkPosition": "bottom",
   "featured": false,
   "cardSize": "auto",
   "initialPosition": 3,
-  "scaling": "auto"
+  "scaling": "auto",
+  "image": "assets/screenshots/matrix-product_coverBottom.png"
 }

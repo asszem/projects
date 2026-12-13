@@ -3,10 +3,36 @@
   "categoryDisplay": "on",
   "statusDisplay": "on",
   "displayUrl": false,
-  "screenshots": [],
+  "screenshots": [
+    {
+      "image": "assets/screenshots/guide-home_sectionStacked.png",
+      "scaling": "auto"
+    },
+    {
+      "image": "assets/screenshots/understanding-jealousy_sectionStacked.png",
+      "scaling": "auto"
+    },
+    {
+      "image": "assets/screenshots/when-i-am-jealous_sectionStacked.png",
+      "scaling": "auto"
+    },
+    {
+      "image": "assets/screenshots/when-my-partner-is-jealous_sectionStacked.png",
+      "scaling": "auto"
+    },
+    {
+      "image": "assets/screenshots/exercise-library_sectionStacked.png",
+      "scaling": "auto"
+    },
+    {
+      "image": "assets/screenshots/shared-relationship-techniques_sectionStacked.png",
+      "scaling": "auto"
+    }
+  ],
   "artworkPosition": "top",
   "featured": true,
   "cardSize": "big",
   "initialPosition": 2,
-  "scaling": "auto"
+  "scaling": "auto",
+  "image": "assets/screenshots/jealousy-guide-home_coverTop.png"
 }

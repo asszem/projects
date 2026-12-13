@@ -3,10 +3,16 @@
   "categoryDisplay": "on",
   "statusDisplay": "on",
   "displayUrl": true,
-  "screenshots": [],
+  "screenshots": [
+    {
+      "image": "assets/screenshots/new-game-setup_sectionStacked.png",
+      "scaling": "auto"
+    }
+  ],
   "artworkPosition": "right",
   "featured": false,
   "cardSize": "auto",
   "initialPosition": 6,
-  "scaling": "auto"
+  "scaling": "auto",
+  "image": "assets/screenshots/hex-strategy-board_coverRight.png"
 }

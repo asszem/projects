@@ -26,5 +26,6 @@
       "layout": "stacked"
     }
   ],
-  "scaling": "auto"
+  "scaling": "auto",
+  "image": "assets/screenshots/jealousy-guide-overview_detailHero.png"
 }

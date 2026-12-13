@@ -3,32 +3,30 @@
   "category": "Productivity",
   "status": "Complete",
   "card": {
-    "summary": "I'll Do It Today! is a simple app for staying focused each day. Unlike traditional to-do apps, it deliberately limits you to five tasks a day.\nOnce you decide which tasks to commit to for the day, you lock the list and can no longer edit it until the next day.\nThis keeps your most important tasks in focus. The next day, you can reopen the list, add new tasks, or carry over tasks from earlier days.\nI'll Do It Today! is a simple, effective tool for improving your daily focus and productivity."
+    "summary": "I'll Do It Today! is a simple app for staying focused each day. Unlike traditional to-do apps, it deliberately limits you to five tasks a day.\n\nOnce you decide which tasks to commit to for the day, you lock the list and can no longer edit it until the next day.\n\nThis keeps your most important tasks in focus. The next day, you can reopen the list, add new tasks, or carry over tasks from earlier days.\n\nI'll Do It Today! is a simple, effective tool for improving your daily focus and productivity."
   },
   "page": {
     "description": [
       "This description is about the project. It can be longer, even several paragraphs. You can explain why you made the project, what technologies you used, and share any other interesting details."
     ],
     "sections": {
-      "feature-one": {
-        "title": null,
-        "text": null,
-        "image": null
+      "guest-task-board": {
+        "title": "Guest daily plan",
+        "text": [
+          "The guest view opens on the daily plan with a task field and bottom navigation for the plan and history."
+        ],
+        "image": "assets/screenshots/guest-task-board_sectionStacked.png",
+        "alt": "Guest task field and bottom navigation.",
+        "scaling": "auto"
       },
-      "feature-two": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-three": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-four": {
-        "title": null,
-        "text": null,
-        "image": null
+      "planner-onboarding": {
+        "title": "Daily planning walkthrough",
+        "text": [
+          "The onboarding cards explain how to choose priorities and lock in the daily plan."
+        ],
+        "image": "assets/screenshots/planner-onboarding_sectionStacked.png",
+        "alt": "Onboarding card about choosing daily priorities.",
+        "scaling": "auto"
       }
     }
   }

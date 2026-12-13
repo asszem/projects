@@ -19,56 +19,51 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const cardSelector = '.project-grid > .project-card';
 const cardArtworkSelector = `${cardSelector} .project-art[data-scaling="auto"] img`;
 const initialCardLoading = document.querySelector('.project-grid').dataset.initialCardLoading;
-const destinations = new Map();
-const startingOffsets = new Map();
+const manualPositions = new Map();
+const startingOffsets = new Map(projectBookHistoryReturn?.startingOffsets ?? []);
 const introOffsets = new Map();
 const positionGridSize = 3;
-const introSquare = 5;
-let introPending = !mobilePortfolio.matches && !projectBookHistoryReturn &&
-  !reducedMotion.matches && typeof Element.prototype.animate === 'function';
+let layoutMode = projectBookHistoryReturn?.layoutMode
+  ?? (projectBookHistoryReturn?.accordionMode ? 'stacked' : initialCardLoading.toLowerCase());
+let introPending = !mobilePortfolio.matches && !projectBookHistoryReturn && !reducedMotion.matches;
 let introGrid;
 let introAnimations = [];
-let destinationsReady = false;
-let startupArrangement = !projectBookHistoryReturn && ['Circle', 'Spread'].includes(initialCardLoading)
-  ? initialCardLoading.toLowerCase()
-  : undefined;
-let accordionMode = projectBookHistoryReturn?.accordionMode ?? initialCardLoading === 'Stacked';
-let expandedProject = projectBookHistoryReturn
-  ? projectBookHistoryReturn.expandedProject
-  : accordionMode ? document.querySelector(cardSelector)?.dataset.project : undefined;
 let drag;
 let suppressClick = false;
 
-for (const entry of projectBookHistoryReturn?.destinations ?? []) {
+const savedPositions = projectBookHistoryReturn?.manualPositions
+  ?? projectBookHistoryReturn?.destinations?.filter((entry) => entry?.[1]?.manual);
+for (const entry of savedPositions ?? []) {
   if (!Array.isArray(entry)) continue;
   const [slug, position] = entry;
-  if (typeof slug === 'string' && Number.isFinite(position?.x) && position.x >= 0 &&
-      Number.isFinite(position.y) && position.y >= 0 &&
-      Number.isFinite(position.scale) && position.scale > 0 && position.scale <= 1) {
-    destinations.set(slug, position);
+  if (typeof slug === 'string' && Number.isFinite(position?.x) && Number.isFinite(position.y)) {
+    manualPositions.set(slug, { x: position.x, y: position.y });
   }
 }
 
 function captureProjectBookLayout() {
+  const board = document.querySelector('.dashboard');
   return {
-    accordionMode,
-    expandedProject,
-    scrollTop: document.querySelector('.dashboard').scrollTop,
-    destinations: [...destinations],
+    layoutMode,
+    scrollTop: board.scrollTop,
+    pageScroll: window.scrollY,
+    startingOffsets: [...startingOffsets],
+    manualPositions: [...manualPositions],
   };
 }
 
 function rememberManualPosition(slug, position) {
-  destinations.delete(slug);
-  destinations.set(slug, { ...position, manual: true });
+  manualPositions.delete(slug);
+  manualPositions.set(slug, position);
 }
 
-function availableArea() {
-  const top = document.querySelector('.site-header').getBoundingClientRect().bottom;
+function availableArea(grid) {
+  const board = grid.parentElement;
+  const style = getComputedStyle(board);
   return {
-    top,
-    width: document.documentElement.clientWidth,
-    height: Math.max(1, document.documentElement.clientHeight - top),
+    width: grid.clientWidth,
+    height: Math.max(1, board.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)),
+    gap: parseFloat(getComputedStyle(grid).rowGap),
   };
 }
 
@@ -76,37 +71,22 @@ function clamp(value, min, max) {
   return Math.max(min, Math.min(value, max));
 }
 
-function positionInSquare(card, bounds, area, position, offsets) {
-  const square = position - 1;
+function positionInSquare(card, area, square, offsets) {
   const column = square % positionGridSize;
   const row = Math.floor(square / positionGridSize);
   const cellWidth = area.width / positionGridSize;
   const cellHeight = area.height / positionGridSize;
-  // Leave room to vary the center even when a card nearly fills an outside cell.
-  const maxWidth = (column === 1 ? area.width : 2 * cellWidth) - area.width * .01;
-  const maxHeight = (row === 1 ? area.height : 2 * cellHeight) - area.height * .01;
-  const scale = Math.min(1, maxWidth / bounds.width, maxHeight / bounds.height);
-  const halfWidth = bounds.width * scale / 2;
-  const halfHeight = bounds.height * scale / 2;
-  const minX = Math.max(halfWidth, column * cellWidth);
-  const maxX = Math.min(area.width - halfWidth, (column + 1) * cellWidth);
-  const minY = Math.max(halfHeight, row * cellHeight);
-  const maxY = Math.min(area.height - halfHeight, (row + 1) * cellHeight);
-  const slug = card.dataset.project;
-  if (!offsets.has(slug)) offsets.set(slug, [Math.random(), Math.random()]);
-  const [offsetX, offsetY] = offsets.get(slug);
+  if (!offsets.has(card.slug)) offsets.set(card.slug, [Math.random(), Math.random()]);
+  const [offsetX, offsetY] = offsets.get(card.slug);
+  function cellStart(index, cellSize, cardSize, offset, boardSize) {
+    const room = cellSize - cardSize;
+    const inset = room > 0 ? room * (.15 + .7 * offset) : room / 2;
+    return clamp(index * cellSize + inset, 0, boardSize - cardSize);
+  }
   return {
-    x: minX + (maxX - minX) * offsetX - halfWidth,
-    y: minY + (maxY - minY) * offsetY - halfHeight,
-    scale,
+    x: cellStart(column, cellWidth, card.width, offsetX, area.width),
+    y: cellStart(row, cellHeight, card.height, offsetY, area.height),
   };
-}
-
-function placementStyles(position, bounds, area) {
-  const { x, y, scale } = position;
-  const left = clamp(x, 0, area.width - bounds.width * scale);
-  const top = area.top + clamp(y, 0, area.height - bounds.height * scale);
-  return { scale: String(scale), translate: `${left - bounds.left}px ${top - bounds.top}px` };
 }
 
 function stopIntro() {
@@ -116,88 +96,51 @@ function stopIntro() {
   introGrid = null;
 }
 
-function clearPlacements(grid) {
-  for (const card of grid.children) {
-    card.classList.remove('is-placed', 'is-highlighted');
-    for (const property of ['translate', 'scale', '--placement-layer']) card.style.removeProperty(property);
-  }
-}
-
-function applyPlacements(grid, introPhase, arrangement) {
+function applyPlacements(grid, stageIntro) {
   grid.classList.add('is-positioned');
-  const area = availableArea();
-  const cards = [...grid.children];
+  const area = availableArea(grid);
+  const cards = [...grid.children].map((element) => ({
+    element, slug: element.dataset.project, width: element.offsetWidth, height: element.offsetHeight,
+  }));
+  if (!cards.length) return;
+  const maxHeight = Math.max(...cards.map((card) => card.height));
+  const initialArea = { ...area, height: Math.max(area.height, (maxHeight + area.gap) * positionGridSize) };
+  const arrange = {
+    spread: spreadCardPositions,
+    circle: circleCardPositions,
+    stacked: stackedCardPositions,
+  }[layoutMode];
+  const positions = arrange ? arrange(cards, area) : new Map(cards.map((card) => [
+    card.slug, positionInSquare(card, initialArea, Number(card.element.dataset.initialPosition) - 1, startingOffsets),
+  ]));
+  const layers = new Map([...manualPositions.keys()].map((slug, index) => [slug, index + 1]));
+  let boardHeight = layoutMode === 'initial' ? initialArea.height : area.height;
   grid.style.setProperty('--card-layer-count', cards.length + 1);
-  clearPlacements(grid);
-
-  const circle = arrangement === 'circle' || (!arrangement && cards.length > 0 &&
-    cards.every((card) => destinations.get(card.dataset.project)?.layout === 'circle'));
-  if (cards.length && (circle || arrangement === 'spread')) {
-    const dimensions = cards.map((card) => {
-      const { width, height } = card.getBoundingClientRect();
-      return {
-        slug: card.dataset.project, width, height,
-        featured: card.classList.contains('project-card-featured'),
-      };
-    });
-    const arrange = circle ? circleCardPositions : spreadCardPositions;
-    for (const [slug, position] of arrange(dimensions, area)) {
-      destinations.set(slug, { ...position, layout: circle ? 'circle' : 'spread' });
-    }
+  for (const card of cards) {
+    const { element, slug } = card;
+    const saved = manualPositions.get(slug);
+    const position = saved ?? positions.get(slug);
+    const x = clamp(position.x, 0, area.width - card.width);
+    const y = Math.max(0, position.y);
+    boardHeight = Math.max(boardHeight, y + card.height);
+    const origin = stageIntro ? positionInSquare(card, area, 4, introOffsets) : { x, y };
+    element.style.translate = `${origin.x}px ${origin.y}px`;
+    element.style.setProperty('--placement-layer', layers.get(slug) ?? 0);
+    element.classList.toggle('is-placed', Boolean(saved));
   }
-
-  const layers = new Map();
-  for (const [slug, position] of destinations) {
-    if (position.manual === true) layers.set(slug, layers.size + 1);
-  }
-  const startTime = document.timeline.currentTime;
-  const animations = [];
-  if (introPhase) {
+  grid.style.setProperty('--board-height', `${boardHeight}px`);
+  if (stageIntro) {
     introGrid = grid;
     grid.inert = true;
-  }
-  for (const card of cards) {
-    const bounds = card.getBoundingClientRect();
-    const slug = card.dataset.project;
-    const saved = destinations.get(slug);
-    const position = saved ?? positionInSquare(card, bounds, area, Number(card.dataset.initialPosition), startingOffsets);
-    if (!saved && destinationsReady) {
-      destinations.set(slug, position);
-    }
-    const { x, y } = position;
-    const scale = Math.min(position.scale, area.width / bounds.width, area.height / bounds.height);
-    const destination = placementStyles({ x, y, scale }, bounds, area);
-    const origin = introPhase && placementStyles(positionInSquare(card, bounds, area, introSquare, introOffsets), bounds, area);
-    Object.assign(card.style, introPhase === 'stage' ? origin : destination);
-    if (introPhase === 'animate') {
-      const animation = card.animate([origin, destination], {
-        duration: 720,
-        easing: 'cubic-bezier(.25,.65,.25,1)',
-        fill: 'both',
-      });
-      if (startTime !== null) animation.startTime = startTime;
-      animations.push(animation);
-    }
-    if (layers.has(slug)) {
-      card.style.setProperty('--placement-layer', layers.get(slug));
-      card.classList.add('is-placed');
-    }
-  }
-  if (introPhase === 'animate') {
-    introAnimations = animations;
-    Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
-      if (introAnimations === animations) stopIntro();
-    });
   }
 }
 
 function endDrag(commit = false) {
   if (!drag) return;
-  const { card, pointerId, active, originalTranslate } = drag;
+  const { card, pointerId, active, originalTranslate, position } = drag;
   drag = null;
 
   if (!active) return;
-  const grid = card.parentElement;
   card.classList.remove('is-dragging');
   if (card.hasPointerCapture(pointerId)) card.releasePointerCapture(pointerId);
   if (!commit) {
@@ -205,68 +148,41 @@ function endDrag(commit = false) {
     return;
   }
 
-  const bounds = card.getBoundingClientRect();
-  rememberManualPosition(card.dataset.project, {
-    x: bounds.left, y: bounds.top - availableArea().top, scale: Number(card.style.scale),
-  });
-  applyPlacements(grid);
+  rememberManualPosition(card.dataset.project, position);
+  applyPlacements(card.parentElement);
 }
 
-function updateAccordion(grid) {
-  for (const card of grid.children) {
-    const expanded = card.dataset.project === expandedProject;
-    card.classList.toggle('is-expanded', expanded);
-    card.querySelector('.card-accordion-toggle').setAttribute('aria-expanded', expanded);
-  }
-}
-
-function restoreLayout(arrangement = startupArrangement) {
+function restoreLayout() {
   endDrag();
   stopIntro();
   const grid = document.querySelector('.project-grid');
   if (!grid) return;
-  grid.classList.toggle('is-accordion', !mobilePortfolio.matches && accordionMode);
-  if (mobilePortfolio.matches) {
-    grid.classList.remove('is-positioned');
-    clearPlacements(grid);
+  if (!mobilePortfolio.matches) {
+    applyPlacements(grid, introPending);
     return;
   }
-  if (destinationsReady) startupArrangement = undefined;
-  if (accordionMode) {
-    grid.classList.add('is-positioned');
-    clearPlacements(grid);
-    updateAccordion(grid);
-  } else {
-    const saved = destinations.get(grid.firstElementChild?.dataset.project)?.layout;
-    const savedArrangement = saved && [...grid.children].every((card) => destinations.get(card.dataset.project)?.layout === saved)
-      ? saved : undefined;
-    applyPlacements(grid, introPending ? 'stage' : undefined, arrangement ?? savedArrangement);
+  introPending = false;
+  grid.classList.remove('is-positioned');
+  for (const name of ['--board-height', '--card-layer-count']) grid.style.removeProperty(name);
+  for (const card of grid.children) {
+    card.classList.remove('is-placed', 'is-highlighted');
+    card.style.removeProperty('translate');
+    card.style.removeProperty('--placement-layer');
   }
 }
 
 document.addEventListener('portfolio:layout', (event) => {
-  if (mobilePortfolio.matches) return;
   const grid = document.querySelector('.project-grid');
+  if (mobilePortfolio.matches || !grid) return;
+
   const origins = new Map([...grid.children].map((card) => [card, card.getBoundingClientRect()]));
   introPending = false;
-  startupArrangement = undefined;
-  destinationsReady = true;
-  accordionMode = event.detail === 'stacked';
-
-  if (accordionMode) {
-    expandedProject = grid.firstElementChild?.dataset.project;
-    restoreLayout();
-    animateLayout(grid, origins, grid.querySelector('.card-accordion-toggle'));
-    return;
-  }
-
-  if (event.detail === 'reset') {
-    destinations.clear();
-    startingOffsets.clear();
-  }
-  restoreLayout(event.detail);
-  const focusTarget = grid.closest('.dashboard');
-  animateLayout(grid, origins, focusTarget);
+  layoutMode = event.detail === 'reset' ? 'initial' : event.detail;
+  manualPositions.clear();
+  if (event.detail === 'reset') startingOffsets.clear();
+  grid.parentElement.scrollTop = 0;
+  restoreLayout();
+  animateLayout(grid, origins, grid.parentElement);
 });
 
 function animateLayout(grid, origins, focusTarget) {
@@ -285,14 +201,6 @@ function animateLayout(grid, origins, focusTarget) {
   });
 }
 
-document.addEventListener('click', (event) => {
-  const toggle = event.target.closest('.card-accordion-toggle');
-  if (!accordionMode || !toggle) return;
-  const card = toggle.closest(cardSelector);
-  expandedProject = expandedProject === card.dataset.project ? null : card.dataset.project;
-  updateAccordion(card.parentElement);
-});
-
 document.addEventListener('dragstart', (event) => {
   if (event.target.closest(cardSelector)) event.preventDefault();
 });
@@ -302,7 +210,7 @@ document.addEventListener('pointerdown', (event) => {
   if (event.pointerType === 'mouse') document.body.classList.add('is-left-button-held');
   suppressClick = false;
   const card = event.target.closest(cardSelector);
-  if (!card || accordionMode || activeProjectBook || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (!card || layoutMode === 'stacked' || activeProjectBook || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
   drag = { card, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY };
 });
@@ -318,10 +226,6 @@ document.addEventListener('pointermove', (event) => {
     if (Math.hypot(event.clientX - startX, event.clientY - startY) < 6) return;
     const bounds = card.getBoundingClientRect();
     drag.originalTranslate = card.style.translate;
-    card.style.removeProperty('translate');
-    const slot = card.getBoundingClientRect();
-    drag.originX = slot.left - gridBounds.left;
-    drag.originY = slot.top - gridBounds.top;
     drag.offsetX = startX - bounds.left;
     drag.offsetY = startY - bounds.top;
     drag.width = bounds.width;
@@ -335,10 +239,11 @@ document.addEventListener('pointermove', (event) => {
   }
 
   event.preventDefault();
-  const area = availableArea();
-  const left = clamp(event.clientX - drag.offsetX, 0, area.width - drag.width);
-  const top = area.top + clamp(event.clientY - drag.offsetY - area.top, 0, area.height - drag.height);
-  card.style.translate = `${left - gridBounds.left - drag.originX}px ${top - gridBounds.top - drag.originY}px`;
+  drag.position = {
+    x: clamp(event.clientX - drag.offsetX - gridBounds.left, 0, gridBounds.width - drag.width),
+    y: clamp(event.clientY - drag.offsetY - gridBounds.top, 0, gridBounds.height - drag.height),
+  };
+  card.style.translate = `${drag.position.x}px ${drag.position.y}px`;
 });
 
 document.addEventListener('pointerup', (event) => {
@@ -358,10 +263,10 @@ window.addEventListener('blur', () => {
 window.addEventListener('resize', () => restoreLayout());
 let artworkLayoutFrame;
 document.addEventListener('load', (event) => {
-  if (!destinationsReady || mobilePortfolio.matches || !event.target.matches?.(cardArtworkSelector)) return;
+  if (introPending || mobilePortfolio.matches || !event.target.matches?.(cardArtworkSelector)) return;
   cancelAnimationFrame(artworkLayoutFrame);
   artworkLayoutFrame = requestAnimationFrame(() => {
-    if (!drag && !accordionMode && !introGrid) restoreLayout();
+    if (!drag && !introGrid) restoreLayout();
   });
 }, { capture: true });
 
@@ -385,7 +290,7 @@ document.addEventListener('keydown', (event) => {
   }
 
   const link = event.target.closest('.project-detail-link');
-  if (!link || accordionMode || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (!link || layoutMode === 'stacked' || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const directions = { ArrowUp: [0, -16], ArrowDown: [0, 16], ArrowLeft: [-16, 0], ArrowRight: [16, 0] };
   const direction = directions[event.key];
   if (!direction) return;
@@ -393,13 +298,14 @@ document.addEventListener('keydown', (event) => {
 
   const card = link.closest(cardSelector);
   const bounds = card.getBoundingClientRect();
-  const area = availableArea();
+  const grid = card.parentElement;
+  const boardBounds = grid.getBoundingClientRect();
   rememberManualPosition(card.dataset.project, {
-    x: clamp(bounds.left + direction[0], 0, area.width - bounds.width),
-    y: clamp(bounds.top - area.top + direction[1], 0, area.height - bounds.height),
-    scale: Number(card.style.scale),
+    x: clamp(bounds.left - boardBounds.left + direction[0], 0, boardBounds.width - bounds.width),
+    y: clamp(bounds.top - boardBounds.top + direction[1], 0, boardBounds.height - bounds.height),
   });
-  applyPlacements(card.parentElement);
+  applyPlacements(grid);
+  card.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   link.focus({ preventScroll: true });
 });
 
@@ -410,15 +316,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   const grid = document.querySelector('.project-grid');
   const motion = introPending && !reducedMotion.matches;
   introPending = false;
-  destinationsReady = true;
-  if (mobilePortfolio.matches) return;
-  if (accordionMode) {
-    if (projectBookHistoryReturn) document.querySelector('.dashboard').scrollTop = projectBookHistoryReturn.scrollTop;
-    return;
+  if (!grid || drag) return;
+  const origins = motion && new Map([...grid.children].map((card) => [card, card.getBoundingClientRect()]));
+  restoreLayout();
+  if (projectBookHistoryReturn) {
+    grid.parentElement.scrollTop = projectBookHistoryReturn.scrollTop;
+    window.scrollTo(0, projectBookHistoryReturn.pageScroll ?? 0);
   }
-  if (drag || !grid) return;
-  stopIntro();
-  const arrangement = startupArrangement;
-  startupArrangement = undefined;
-  applyPlacements(grid, motion ? 'animate' : undefined, arrangement);
+  if (origins && !mobilePortfolio.matches) animateLayout(grid, origins);
 });

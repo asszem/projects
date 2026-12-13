@@ -2,21 +2,14 @@
   "urlType": "link",
   "sections": [
     {
-      "id": "feature-one",
-      "layout": "image-left"
-    },
-    {
-      "id": "feature-two",
-      "layout": "image-right"
-    },
-    {
-      "id": "feature-three",
+      "id": "guest-task-board",
       "layout": "stacked"
     },
     {
-      "id": "feature-four",
-      "layout": "image-left"
+      "id": "planner-onboarding",
+      "layout": "stacked"
     }
   ],
-  "scaling": "auto"
+  "scaling": "auto",
+  "image": "assets/screenshots/guest-task-board_detailHero.png"
 }

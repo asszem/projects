@@ -3,30 +3,19 @@
   "category": "Game",
   "status": "Abandoned, but playable",
   "card": {
-    "summary": "Vectorion is an early prototype of a simple simulation game. Different shapes move around the board and connect to each other according to a set of rules.\nYou can change how each entity behaves and group entities so they act together.\nYou can pause the simulation at any time"
+    "summary": "Vectorion is an early prototype of a simple simulation game. Different shapes move around the board and connect to each other according to a set of rules.\n\nYou can change how each entity behaves and group entities so they act together.\n\nYou can pause the simulation at any time"
   },
   "page": {
     "description": null,
     "sections": {
-      "feature-one": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-two": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-three": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-four": {
-        "title": null,
-        "text": null,
-        "image": null
+      "simulation-settings": {
+        "title": "Simulation settings",
+        "text": [
+          "The setup panel lets you configure a new simulation before starting it."
+        ],
+        "image": "assets/screenshots/new-simulation-settings_sectionStacked.png",
+        "alt": "New simulation settings panel in front of the playfield.",
+        "scaling": "auto"
       }
     }
   }

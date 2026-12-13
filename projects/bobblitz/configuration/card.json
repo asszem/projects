@@ -5,7 +5,7 @@
   "displayUrl": true,
   "screenshots": [
     {
-      "image": "assets/screenshots/Game-Screen.png",
+      "image": "assets/screenshots/game-rules_sectionStacked.png",
       "scaling": "auto"
     }
   ],
@@ -13,5 +13,6 @@
   "featured": false,
   "cardSize": "auto",
   "initialPosition": 4,
-  "scaling": "auto"
+  "scaling": "auto",
+  "image": "assets/screenshots/word-hunt-board_coverLeft.png"
 }

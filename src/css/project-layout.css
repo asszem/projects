@@ -35,46 +35,29 @@
   color: var(--panel);
 }
 
-.card-accordion-heading, .card-accordion-detail { display: none; }
-.dashboard:has(> .is-accordion) { overflow-y: auto; }
-.project-grid.is-accordion {
-  display: flex;
-  flex-direction: column;
-  width: min(100%, 44rem);
-  margin-inline: auto;
-  align-self: start;
-  gap: .4rem;
+body:has(.project-grid.is-positioned) {
+  height: 100dvh;
+  overflow: clip;
 }
-.is-accordion > .project-card {
+.dashboard:has(> .is-positioned) {
   width: 100%;
-  max-width: none;
-  align-self: stretch;
-  cursor: auto;
-  touch-action: auto;
+  min-height: 0;
+  align-content: start;
+  padding-inline: 1rem;
+  overflow: hidden auto;
+  scrollbar-gutter: stable both-edges;
+  overflow-anchor: none;
 }
-.is-accordion .card-accordion-heading { display: block; }
-.card-accordion-toggle {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: .65rem 1rem;
-  border: 0;
-  background: transparent;
-  color: #b8ccff;
-  text-align: left;
-  font: 700 1rem/1.35 var(--display);
-  cursor: pointer;
+.project-grid.is-positioned {
+  display: block;
+  position: relative;
+  height: var(--board-height);
 }
-.card-accordion-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: -3px; }
-.card-accordion-toggle > span::after { content: "+"; }
-.card-accordion-toggle[aria-expanded="true"] > span::after { content: "−"; }
-.is-accordion > .project-card:not(.is-expanded) > :not(.card-accordion-heading) { display: none; }
-.is-accordion .card-project-title { display: none; }
-.is-accordion .card-accordion-detail { display: inline; }
-.is-accordion .project-detail-link { font-size: .95rem; }
-.is-accordion .project-detail-link::after { content: none; }
+.is-positioned > .project-card {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+
 .project-card.is-opening { visibility: hidden; }
 .project-book { position: fixed; z-index: 4; pointer-events: none; }
 .detail-page.is-book-revealing { visibility: hidden; }

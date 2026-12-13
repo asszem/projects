@@ -44,7 +44,6 @@ function createProjectBook(card, detail, previousView) {
 
   const cover = document.createElement('div');
   cover.className = 'project-book-cover';
-  cover.classList.toggle('is-accordion', card.parentElement.classList.contains('is-accordion'));
   if (mobilePortfolio.matches) {
     const aboveMidpoint = bounds.top + bounds.height / 2 < window.innerHeight / 2;
     cover.classList.add(aboveMidpoint ? 'opens-down' : 'opens-up');
@@ -55,7 +54,6 @@ function createProjectBook(card, detail, previousView) {
   front.style.cssText = '';
   front.style.width = `${card.offsetWidth}px`;
   front.style.height = `${card.offsetHeight}px`;
-  front.style.scale = String(bounds.width / card.offsetWidth);
   for (const element of front.querySelectorAll('[id]')) element.removeAttribute('id');
   for (const image of front.querySelectorAll('[src]')) {
     image.src = new URL(image.getAttribute('src'), projectBookDashboardUrl).href;

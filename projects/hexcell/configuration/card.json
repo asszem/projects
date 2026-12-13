@@ -5,13 +5,14 @@
   "displayUrl": true,
   "screenshots": [
     {
-      "image": "assets/screenshots/HexCell-Full-Game-Screen.png",
+      "image": "assets/screenshots/planning-board-and-command-panels_sectionStacked.png",
       "scaling": "auto"
     }
   ],
   "artworkPosition": "top",
   "featured": false,
-  "cardSize": "medium",
+  "cardSize": "auto",
   "initialPosition": 5,
-  "scaling": "auto"
+  "scaling": "auto",
+  "image": "assets/screenshots/hex-grid-planning_coverTop.png"
 }

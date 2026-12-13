@@ -3,30 +3,19 @@
   "category": "Tanulás",
   "status": "Kész",
   "card": {
-    "summary": "A Mátrixszorzás egy egyszerű, de hatékony eszköz a mátrixok szorzásának vizualizálására.\nA felhasználó két mátrixot adhat meg, és a program kiszámítja a szorzatukat, miközben vizuálisan is bemutatja a folyamatot.\nEz az eszköz különösen hasznos lehet a lineáris algebra tanulásában és megértésében."
+    "summary": "A Mátrixszorzás egy egyszerű, de hatékony eszköz a mátrixok szorzásának vizualizálására.\n\nA felhasználó két mátrixot adhat meg, és a program kiszámítja a szorzatukat, miközben vizuálisan is bemutatja a folyamatot.\n\nEz az eszköz különösen hasznos lehet a lineáris algebra tanulásában és megértésében."
   },
   "page": {
     "description": null,
     "sections": {
-      "feature-one": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-two": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-three": {
-        "title": null,
-        "text": null,
-        "image": null
-      },
-      "feature-four": {
-        "title": null,
-        "text": null,
-        "image": null
+      "practice-mode": {
+        "title": "Gyakorló mód",
+        "text": [
+          "A gyakorló módban két mátrix szorzatát számolhatod ki, majd ellenőrizheted az eredményt."
+        ],
+        "image": "assets/screenshots/matrix-practice-mode_sectionStacked.png",
+        "alt": "Két bemeneti mátrix és a kitölthető eredménymátrix.",
+        "scaling": "auto"
       }
     }
   }

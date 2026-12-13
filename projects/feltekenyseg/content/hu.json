@@ -15,7 +15,7 @@
         "text": [
           "A kezdőlap három kiindulópontot kínál: az érzés megértését, a saját helyzet átgondolását és egy gyakorlat kiválasztását."
         ],
-        "image": "assets/screenshots/Full-Main-Page.png",
+        "image": "assets/screenshots/guide-home_sectionStacked.png",
         "alt": "A Féltékenység kezdőlapja eligazító kártyákkal és gyors segítséget kínáló hivatkozásokkal.",
         "scaling": "auto"
       },
@@ -24,7 +24,7 @@
         "text": [
           "Egy hétköznapi példa mutatja be, milyen érzések társulhatnak a féltékenységhez. Az önismereti kérdések az első érzésekre, testi jelzésekre és gondolatokra irányítják a figyelmet."
         ],
-        "image": "assets/screenshots/Understanding-jealousy.png",
+        "image": "assets/screenshots/understanding-jealousy_sectionStacked.png",
         "alt": "Magyarázó kártya és az első érzésekről szóló önismereti kérdések egymás mellett.",
         "scaling": "auto"
       },
@@ -33,7 +33,7 @@
         "text": [
           "A hét lépésből álló útmutató az érzés megnevezésével kezdődik, majd segít átgondolni, hogyan adj magadnak időt a reakció előtt."
         ],
-        "image": "assets/screenshots/If-I-Am-Jealous.png",
+        "image": "assets/screenshots/when-i-am-jealous_sectionStacked.png",
         "alt": "Az útmutató első két lépése önismereti kérdésekkel és válaszmezőkkel.",
         "scaling": "auto"
       },
@@ -42,7 +42,7 @@
         "text": [
           "A fejezet példákat ad arra, hogyan hallgasd meg a partneredet és ismerd el az érzését, miközben a saját szükségleteidre és határaidra is figyelsz."
         ],
-        "image": "assets/screenshots/If-My-Partner-Is-Jealous.png",
+        "image": "assets/screenshots/when-my-partner-is-jealous_sectionStacked.png",
         "alt": "A meghallgatásról és az érzés elismeréséről szóló lépések, mellettük válaszmezők.",
         "scaling": "auto"
       },
@@ -51,7 +51,7 @@
         "text": [
           "A rövid egyéni és páros gyakorlatok témák, időtartam és részvételi forma szerint segítenek választani."
         ],
-        "image": "assets/screenshots/Gyakorlatok-lista.png",
+        "image": "assets/screenshots/exercise-library_sectionStacked.png",
         "alt": "Gyakorlatkártyák két oszlopban, időtartammal és rövid leírással.",
         "scaling": "auto"
       },
@@ -60,7 +60,7 @@
         "text": [
           "A páros eszköztárban heti kapcsolati check-in, visszakapcsolódási rituálék és a közös megállapodások áttekintése is helyet kap."
         ],
-        "image": "assets/screenshots/Kozos-kapcsolati-technikak.png",
+        "image": "assets/screenshots/shared-relationship-techniques_sectionStacked.png",
         "alt": "Páros technikák kártyái a biztonságos használatról szóló figyelmeztetés alatt.",
         "scaling": "auto"
       }
