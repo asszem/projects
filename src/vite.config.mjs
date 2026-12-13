@@ -11,7 +11,7 @@ const sourceDirectories = ['src/', 'configuration/', 'content/', 'projects/'].ma
 ));
 
 export default defineConfig({
-  root: fileURLToPath(new URL('../_site/', import.meta.url)),
+  root: fileURLToPath(new URL('../_site-dev/', import.meta.url)),
   appType: 'mpa',
   plugins: [{
     name: 'portfolio-content',
@@ -21,7 +21,8 @@ export default defineConfig({
 
       async function rebuild() {
         try {
-          await run(process.execPath, ['src/build.mjs'], { cwd: repository });
+          await run(process.execPath, ['src/build.mjs', '--dev'], { cwd: repository });
+          server.environments.client.moduleGraph.invalidateAll();
           server.ws.send({ type: 'full-reload', path: '*' });
         } catch (error) {
           server.config.logger.error(error.stderr?.trim() || error.message);
@@ -45,6 +46,6 @@ export default defineConfig({
     },
   }],
   server: {
-    watch: { ignored: ['**/index.html'] },
+    watch: { ignored: ['**/_site-dev/**'] },
   },
 });

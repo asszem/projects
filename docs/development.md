@@ -3,8 +3,10 @@
 ## Start the site
 
 Run `npm install` once to install the development dependencies. Start the live
-preview with `npm run dev`, then open the local URL printed by Vite. Save a JSON
-or template file to rebuild the pages and refresh the browser automatically.
+preview with `npm run dev`, then open the local URL printed by Vite. Changes
+to source files, content, configuration, or project assets rebuild the preview
+and refresh open tabs after a successful build. The preview uses `_site-dev/`.
+A standalone `npm run build` writes the publishable site to `_site/`.
 
 ## Portfolio maintenance
 
@@ -57,6 +59,12 @@ press Shift+F10 while it has focus to open the layout menu.
 - **Reset positions** gives each card a random position in its configured square, matching the `Initial` loading option. Set a unique `initialPosition` from 1 to 9, numbered left to right and top to bottom.
 
 The desktop board scrolls when the arrangement needs more vertical space.
+The `projectCardOpeningAnimation` settings in `configuration/main-page.json`
+define the opening timing for `mobile` and `desktop`. The total opening time
+is the sum of `centerMs`, `turnMs`, `holdMs`, and `expandMs`. Use positive
+durations in milliseconds, or zero to skip the hold.
+Closing has its own timing.
+
 Layout changes move cards at their existing size. With reduced motion
 enabled, cards appear directly in their new positions. Drag a card or use
 Alt+Arrow keys on its title link to move it in Spread, Circle, or Initial.
@@ -110,8 +118,9 @@ project JSON files in the source tree.
 In the project's `configuration/page.json`, the `sections` array controls
 which sections appear below the main artwork and in what order. Each section
 has an `id` unique within that project and a `layout` of `image-left`,
-`image-right`, `stacked` (image above text), or `text-only`. Side-by-side
-layouts stack on narrow screens. Use an empty `sections` array for a page
+`image-right`, `stacked`, or `text-only`. Every section starts with its
+heading. Stacked sections and narrow screens show the text before the image.
+Use an empty `sections` array for a page
 without extra sections. Set the shared category, status, and summary visibility
 in the root `configuration/project-pages.json`.
 

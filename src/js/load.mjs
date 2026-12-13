@@ -51,6 +51,15 @@ for (const [key, value] of Object.entries({ defaultRem, cardRem, avatarPercent, 
 export const photoRounding = { roundedCornersForPhotos, defaultRem, cardRem, avatarPercent, socialIconRem };
 
 export const initialCardLoading = mainPageSettings?.initialCardLoading;
+export const projectCardOpeningAnimation = mainPageSettings.projectCardOpeningAnimation;
+for (const viewport of ['mobile', 'desktop']) {
+  for (const stage of ['centerMs', 'turnMs', 'holdMs', 'expandMs']) {
+    const duration = projectCardOpeningAnimation?.[viewport]?.[stage];
+    const valid = Number.isFinite(duration) && (stage === 'holdMs' ? duration >= 0 : duration > 0);
+    requireValue(valid, `configuration/main-page.json → projectCardOpeningAnimation.${viewport}.${stage}`,
+      stage === 'holdMs' ? 'a non-negative duration in milliseconds' : 'a positive duration in milliseconds');
+  }
+}
 requireValue(
   ['Circle', 'Spread', 'Stacked', 'Initial'].includes(initialCardLoading),
   'configuration/main-page.json → initialCardLoading', 'Circle, Spread, Stacked, or Initial',

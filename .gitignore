@@ -22,3 +22,4 @@ Thumbs.db
 
 # Generated static site
 /_site/
+/_site-dev/

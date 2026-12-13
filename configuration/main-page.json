@@ -1,5 +1,19 @@
 {
   "initialCardLoading": "Spread",
+  "projectCardOpeningAnimation": {
+    "mobile": {
+      "centerMs": 380,
+      "turnMs": 420,
+      "holdMs": 100,
+      "expandMs": 520
+    },
+    "desktop": {
+      "centerMs": 280,
+      "turnMs": 420,
+      "holdMs": 0,
+      "expandMs": 520
+    }
+  },
   "projectOrder": [
     "feltekenyseg",
     "ma-megcsinalom",

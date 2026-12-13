@@ -1,7 +1,8 @@
-.site-header { position: static; }
 .header-inner { width: calc(100% - 1.5rem); gap: .25rem .625rem; }
 .header-identity { flex: 1 1 0; min-height: 2.75rem; }
 .header-title { overflow-wrap: anywhere; }
+.project-page-header { justify-content: space-between; }
+.project-page-header .header-title { display: none; }
 .header-subtitle, .header-quote { display: none; }
 .header-nav { gap: .25rem .625rem; line-height: 1.375rem; }
 .header-nav > a { display: inline-flex; align-items: center; min-height: 2.75rem; }

@@ -1,10 +1,10 @@
 import { copyFile, cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { headerFilters, initialCardLoading, languages, photoRounding, projectPage, profile, projects, showHeaderAvatar } from './js/load.mjs';
+import { headerFilters, initialCardLoading, languages, photoRounding, projectCardOpeningAnimation, projectPage, profile, projects, showHeaderAvatar } from './js/load.mjs';
 
 import { contactPage, contactPath } from './pages/contact.mjs';
 import { copyText, escape, paragraph, plainText } from './pages/html.mjs';
 
-const outputRoot = new URL('../_site/', import.meta.url);
+const outputRoot = new URL(process.argv.includes('--dev') ? '../_site-dev/' : '../_site/', import.meta.url);
 const starfield = JSON.parse(await readFile(new URL('../configuration/starfield.json', import.meta.url), 'utf8'));
 const socialPreview = JSON.parse(await readFile(new URL('../configuration/social-preview.json', import.meta.url), 'utf8'));
 const socialImageUrl = new URL(socialPreview.image, socialPreview.siteUrl).href;
@@ -65,7 +65,7 @@ function header(language, base, path, project) {
   }).join('');
 
   return `<header class="site-header">
-    <div class="header-inner${path ? ' subpage-header' : ''}">
+    <div class="header-inner${path ? ' subpage-header' : ''}${project ? ' project-page-header' : ''}">
 ${path ? `      ${projectsLink(language, base, isContact)}
       <span class="header-title">${pageHeading}</span>` : avatar || copy ? `      <a class="header-identity" href="${contactHref}" data-contact-link aria-label="${identityLabel}">${avatar}${copy}</a>` : ''}
 ${filters ? `      ${filters}\n` : ''}      <nav class="header-nav" aria-label="${escape(words.navigation)}">
@@ -126,7 +126,8 @@ function homePage(language, base) {
   const words = languages[language];
   const orderedProjects = projects.toSorted((a, b) => Number(b.featured) - Number(a.featured));
   return `<main id="content" class="container dashboard" tabindex="-1">
-    <section class="project-grid" id="projects" aria-label="${escape(words.projects)}" data-initial-card-loading="${escape(initialCardLoading)}">
+    <section class="project-grid" id="projects" aria-label="${escape(words.projects)}" data-initial-card-loading="${escape(initialCardLoading)}"
+      data-project-card-opening-animation="${escape(JSON.stringify(projectCardOpeningAnimation))}">
       ${orderedProjects.map((project) => projectCard(project, language, base)).join('\n      ')}
     </section>
     <p class="filter-empty" role="status">${escape(words.noFilteredProjects)}</p>
@@ -149,11 +150,11 @@ function detailSection(section, language, base) {
   const { layout, title, images, alt, text, scaling } = section;
   const image = `<img src="${base}${escape(images[language])}" alt="${escape(alt[language] ?? '')}" loading="lazy">`;
   const artwork = layout === 'text-only' ? '' : `
-      <div class="detail-section-art" data-scaling="${scaling[language]}">${image}</div>`;
-  return `<section class="detail-section layout-${layout}">${artwork}
-      <div class="detail-section-copy">
-        <h2>${escape(title[language])}</h2>
-        ${paragraph(text, language)}
+        <div class="detail-section-art" data-scaling="${scaling[language]}">${image}</div>`;
+  return `<section class="detail-section layout-${layout}">
+      <h2>${escape(title[language])}</h2>
+      <div class="detail-section-body">
+        <div class="detail-section-copy">${paragraph(text, language)}</div>${artwork}
       </div>
     </section>`;
 }

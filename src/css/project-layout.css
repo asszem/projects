@@ -60,19 +60,27 @@ body:has(.project-grid.is-positioned) {
 
 .project-card.is-opening { visibility: hidden; }
 .project-book { position: fixed; z-index: 4; pointer-events: none; }
-.detail-page.is-book-revealing { visibility: hidden; }
+.project-book-mobile { z-index: 6; }
+body:has(> .project-book-mobile.is-covering-header) > .site-header { visibility: hidden; }
+.project-book-measure {
+  position: fixed;
+  inset: 0;
+  visibility: hidden;
+  overflow: hidden auto;
+}
 .project-book-page, .project-book-cover, .project-book-back { position: absolute; inset: 0; }
 .project-book-page {
   border: 1px solid #52648b;
   border-radius: .8125rem;
-  background-color: #171f33;
+  background-color: var(--paper);
   box-shadow: inset 12px 0 18px -8px #11192f, 0 8px 26px #0008;
 }
 .project-book-page-clip { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; clip-path: inset(0); }
+.project-book-mobile :is(.project-book-page, .project-book-back) { border-radius: 0; }
+.project-book-mobile .project-book-page { border-width: 0; }
 .project-book-preview, .project-book-backdrop { transform-origin: top left; }
 .project-book-backdrop { position: absolute; inset: 0 auto auto 0; }
 .project-book-cover { transform-origin: left center; transform-style: preserve-3d; }
-.project-book-cover.opens-up { transform-origin: center top; }
 .project-book-cover.opens-down { transform-origin: center bottom; }
 .project-book .project-book-front, .project-book-back {
   position: absolute;
@@ -89,4 +97,4 @@ body:has(.project-grid.is-positioned) {
   border-radius: .8125rem;
   background: linear-gradient(90deg, #1d273e, #131b2d 14%);
 }
-.project-book-cover:is(.opens-up, .opens-down) > .project-book-back { transform: rotateX(180deg); }
+.project-book-cover.opens-down > .project-book-back { transform: rotateX(180deg); }

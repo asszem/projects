@@ -2,7 +2,7 @@
   "url": "https://asszem.github.io/feltekenyseg/",
   "categoryDisplay": "on",
   "statusDisplay": "on",
-  "displayUrl": false,
+  "displayUrl": true,
   "screenshots": [
     {
       "image": "assets/screenshots/guide-home_sectionStacked.png",

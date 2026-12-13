@@ -84,15 +84,15 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -.0
 .primary-button:hover { background: var(--blue-dark); }
 .primary-button > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .project-description { margin-top: 1.5rem; }
-:is(.project-description, .detail-section-copy) h2 { margin-bottom: .75rem; font-size: clamp(1.5rem, 3vw, 2.25rem); overflow-wrap: anywhere; }
+:is(.project-description, .detail-section) > h2 { margin-bottom: .75rem; font-size: clamp(1.5rem, 3vw, 2.25rem); overflow-wrap: anywhere; }
 :is(.project-description, .detail-section-copy) p { max-width: 64ch; color: var(--muted); font-size: 1.0625rem; }
 :is(.project-description, .detail-section-copy) p + p { margin-top: .75rem; }
-.detail-section { display: grid; align-items: center; gap: clamp(1rem, 4vw, 3rem); padding-block: clamp(1.25rem, 4vw, 2.5rem); border-top: 1px solid var(--line); }
+.detail-section { padding-block: clamp(1.25rem, 4vw, 2.5rem); border-top: 1px solid var(--line); }
+.detail-section-body { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: clamp(1rem, 4vw, 3rem); }
 .detail-section img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--panel); }
 @media (width > 43rem) {
-  .detail-section:is(.layout-image-left, .layout-image-right) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .detail-section.layout-image-right .detail-section-art { grid-area: 1 / 2; }
-  .detail-section.layout-image-right .detail-section-copy { grid-area: 1 / 1; }
+  :is(.layout-image-left, .layout-image-right) > .detail-section-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .layout-image-left .detail-section-art { order: -1; }
 }
 
 .project-art {
