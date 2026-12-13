@@ -1,0 +1,17 @@
+{
+  "url": "https://hexcell.hu/",
+  "categoryDisplay": "on",
+  "statusDisplay": "on",
+  "displayUrl": true,
+  "screenshots": [
+    {
+      "image": "assets/screenshots/HexCell-Full-Game-Screen.png",
+      "scaling": "auto"
+    }
+  ],
+  "artworkPosition": "top",
+  "featured": false,
+  "cardSize": "medium",
+  "initialPosition": 5,
+  "scaling": "auto"
+}

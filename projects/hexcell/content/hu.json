@@ -1,0 +1,33 @@
+{
+  "project-title": "Hexcell",
+  "category": "Játék",
+  "status": "Fejlesztés alatt",
+  "card": {
+    "summary": "A Hexcell egy körökre osztott stratégiai játék, amiben egy hexagonális pályán különböző sejteket tudunk irányítani.\nA játék célja abszolút testreszabható, sokféle win conditiont állíthatunk be magunknak. 1-6 ember vagy AI játékos játszhatja.\nA játékban a sejtek különböző képességekkel rendelkeznek, és a játékosoknak stratégiát kell kidolgozniuk a győzelemhez."
+  },
+  "page": {
+    "description": null,
+    "sections": {
+      "feature-one": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-two": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-three": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-four": {
+        "title": null,
+        "text": null,
+        "image": null
+      }
+    }
+  }
+}

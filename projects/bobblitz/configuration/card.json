@@ -1,0 +1,17 @@
+{
+  "url": "https://asszem.github.io/bobblitz/",
+  "categoryDisplay": "on",
+  "statusDisplay": "on",
+  "displayUrl": true,
+  "screenshots": [
+    {
+      "image": "assets/screenshots/Game-Screen.png",
+      "scaling": "auto"
+    }
+  ],
+  "artworkPosition": "left",
+  "featured": false,
+  "cardSize": "auto",
+  "initialPosition": 4,
+  "scaling": "auto"
+}

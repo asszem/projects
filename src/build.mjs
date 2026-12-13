@@ -1,5 +1,5 @@
 import { copyFile, cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { headerFilters, initialCardLoading, languages, projectPage, profile, projects, showHeaderAvatar } from './js/load.mjs';
+import { headerFilters, initialCardLoading, languages, photoRounding, projectPage, profile, projects, showHeaderAvatar } from './js/load.mjs';
 
 import { contactPage, contactPath } from './pages/contact.mjs';
 import { copyText, escape, paragraph } from './pages/html.mjs';
@@ -9,17 +9,22 @@ const starfield = JSON.parse(await readFile(new URL('../configuration/starfield.
 const socialPreview = JSON.parse(await readFile(new URL('../configuration/social-preview.json', import.meta.url), 'utf8'));
 const socialImageUrl = new URL(socialPreview.image, socialPreview.siteUrl).href;
 const mobileMedia = '(max-width: 43rem), (max-width: 56rem) and (hover: none) and (pointer: coarse)';
+const { roundedCornersForPhotos, defaultRem, cardRem, avatarPercent, socialIconRem } = photoRounding;
+const photoStyles = roundedCornersForPhotos
+  ? `--photo-radius:${defaultRem}rem;--card-photo-radius:${cardRem}rem;--avatar-radius:${avatarPercent}%;--social-icon-radius:${socialIconRem}rem`
+  : '';
 
 function projectTitle(project, language) {
   return escape(project.title[language]);
 }
 
 function projectArt(project, base, isCard = false) {
-  const mobileArt = isCard
-    ? 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
-    : project.artworkPreview && `${base}${escape(project.artworkPreview)}`;
+  const scaling = isCard ? project.scaling : project.pageScaling;
+  const mobileArt = scaling === 'auto' && project.artworkPreview
+    ? `${base}${escape(project.artworkPreview)}`
+    : isCard && scaling === 'off' && 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   const mobileSource = mobileArt ? `<source media="${mobileMedia}" srcset="${mobileArt}">` : '';
-  return `<picture class="project-art project-art-${project.projectId}">${mobileSource}<img src="${base}${escape(project.coverImage)}" alt=""></picture>`;
+  return `<picture class="project-art project-art-${project.projectId}" data-scaling="${scaling}">${mobileSource}<img src="${base}${escape(project.coverImage)}" alt=""></picture>`;
 }
 
 function projectFilters(language) {
@@ -43,7 +48,7 @@ function header(language, base, path, project) {
     quote && `<blockquote class="header-quote">${escape(quote)}</blockquote>`,
   ].filter(Boolean).join('');
   const avatar = showHeaderAvatar
-    ? `<img class="header-avatar" src="${base}${escape(profile.avatar)}" width="36" height="36" alt="${title ? '' : escape(words.name)}">`
+    ? `<img class="header-avatar" data-scaling="${profile.scaling}" src="${base}${escape(profile.avatar)}" width="36" height="36" alt="${title ? '' : escape(words.name)}">`
     : '';
   const copy = heading ? `<div class="header-copy">${heading}</div>` : '';
   const isContact = path === contactPath;
@@ -139,10 +144,11 @@ function projectsLink(language, base, isContact) {
 }
 
 function detailSection(section, language, base) {
-  const { layout, title, images, alt, text } = section;
-  const image = layout === 'text-only' ? '' : `
-      <img src="${base}${escape(images[language])}" alt="${escape(alt[language] ?? '')}" loading="lazy">`;
-  return `<section class="detail-section layout-${layout}">${image}
+  const { layout, title, images, alt, text, scaling } = section;
+  const image = `<img src="${base}${escape(images[language])}" alt="${escape(alt[language] ?? '')}" loading="lazy">`;
+  const artwork = layout === 'text-only' ? '' : `
+      <div class="detail-section-art" data-scaling="${scaling[language]}">${image}</div>`;
+  return `<section class="detail-section layout-${layout}">${artwork}
       <div class="detail-section-copy">
         <h2>${escape(title[language])}</h2>
         ${paragraph(text, language)}
@@ -208,7 +214,7 @@ async function writePage(path = '', project) {
   const output = new URL(`${path}index.html`, outputRoot);
   await mkdir(new URL('./', output), { recursive: true });
   await writeFile(output, `<!doctype html>
-<html lang="en" prefix="og: https://ogp.me/ns#">
+<html lang="en" prefix="og: https://ogp.me/ns#"${photoStyles ? ` style="${escape(photoStyles)}"` : ''}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -252,7 +258,11 @@ await mkdir(new URL('src/js/', outputRoot), { recursive: true });
 const scripts = await readdir(new URL('./js/', import.meta.url));
 await Promise.all([
   copyFile(new URL('./.nojekyll', import.meta.url), new URL('.nojekyll', outputRoot)),
-  cp(new URL('../assets/', import.meta.url), new URL('assets/', outputRoot), { recursive: true }),
+  ...projects.map(({ projectId }) => cp(
+    new URL(`../projects/${projectId}/assets/`, import.meta.url),
+    new URL(`assets/projects/${projectId}/`, outputRoot),
+    { recursive: true },
+  )),
   ...['assets', 'css'].map((directory) => (
     cp(new URL(`./${directory}/`, import.meta.url), new URL(`src/${directory}/`, outputRoot), { recursive: true })
   )),

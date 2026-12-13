@@ -1,0 +1,30 @@
+{
+  "urlType": "button",
+  "sections": [
+    {
+      "id": "main-page",
+      "layout": "stacked"
+    },
+    {
+      "id": "understanding-jealousy",
+      "layout": "stacked"
+    },
+    {
+      "id": "if-i-am-jealous",
+      "layout": "stacked"
+    },
+    {
+      "id": "if-my-partner-is-jealous",
+      "layout": "stacked"
+    },
+    {
+      "id": "exercise-list",
+      "layout": "stacked"
+    },
+    {
+      "id": "shared-relationship-techniques",
+      "layout": "stacked"
+    }
+  ],
+  "scaling": "auto"
+}

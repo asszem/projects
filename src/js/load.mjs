@@ -27,13 +27,28 @@ function validateUrl(value, path) {
   requireValue(url && ['https:', 'http:'].includes(url.protocol), path, 'an HTTP or HTTPS URL');
 }
 
+function imageScaling(value = 'auto', path) {
+  requireValue(value === 'auto' || value === 'off', path, 'auto or off');
+  return value;
+}
+
 const labels = ['featured', 'portfolio', 'projects', 'noFilteredProjects', 'allProjects', 'open', 'about', 'contact', 'navigation', 'language', 'skip',
   'spreadCards', 'stacked', 'circle', 'resetPositions'];
-const [profileCard, catalog, placeholders, headerSettings, mainPageSettings, projectPageSettings, en, hu] = await Promise.all(
-  ['configuration/profile-card.json', 'configuration/project-cards.json', 'configuration/placeholders.json',
+const [profileCard, placeholders, headerSettings, mainPageSettings, projectPageSettings, en, hu] = await Promise.all(
+  ['configuration/profile-card.json', 'configuration/placeholders.json',
     'configuration/header.json', 'configuration/main-page.json', 'configuration/project-pages.json', 'content/en.json', 'content/hu.json'].map(readJson),
 );
 const locales = { en, hu };
+
+const sitePath = 'configuration/site.json';
+const { roundedCornersForPhotos = true, photoCornerRadius } = await readJson(sitePath);
+requireValue(typeof roundedCornersForPhotos === 'boolean', `${sitePath} → roundedCornersForPhotos`, 'true or false');
+requireValue(photoCornerRadius && typeof photoCornerRadius === 'object' && !Array.isArray(photoCornerRadius), `${sitePath} → photoCornerRadius`, 'an object');
+const { defaultRem, cardRem, avatarPercent, socialIconRem } = photoCornerRadius;
+for (const [key, value] of Object.entries({ defaultRem, cardRem, avatarPercent, socialIconRem })) {
+  requireValue(Number.isFinite(value) && value >= 0, `${sitePath} → photoCornerRadius.${key}`, 'a non-negative number');
+}
+export const photoRounding = { roundedCornersForPhotos, defaultRem, cardRem, avatarPercent, socialIconRem };
 
 export const initialCardLoading = mainPageSettings?.initialCardLoading;
 requireValue(
@@ -46,21 +61,23 @@ for (const setting of ['showCategory', 'showStatus', 'showSummary']) {
 }
 export const projectPage = projectPageSettings;
 
-function localizedCopy(path, fields, fallback, validate) {
+function localizedCopy(path, fields, fallback, validate, directory = 'content') {
   for (const [locale, value] of Object.entries(fields)) {
-    if (value !== null) validate(value, `content/${locale}.json → ${path}`);
+    if (value !== null) validate(value, `${directory}/${locale}.json → ${path}`);
   }
   return { ...fields, la: fallback };
 }
 
 validateText(profileCard.email, 'configuration/profile-card.json → email');
 validateText(profileCard.avatar, 'configuration/profile-card.json → avatar');
+const avatarScaling = imageScaling(profileCard.scaling, 'configuration/profile-card.json → scaling');
 requireValue(Array.isArray(profileCard.socials), 'configuration/profile-card.json → socials', 'an array');
 for (const [index, social] of profileCard.socials.entries()) {
   const path = `configuration/profile-card.json → socials[${index}]`;
   validateText(social?.name, `${path}.name`);
   validateUrl(social?.url, `${path}.url`);
   validateText(social?.icon, `${path}.icon`);
+  imageScaling(social?.scaling, `${path}.scaling`);
 }
 
 validateText(placeholders.intro, 'configuration/placeholders.json → intro');
@@ -102,60 +119,53 @@ export const languages = Object.fromEntries(Object.entries(locales).map(([locale
 
 export const profile = {
   ...profileCard,
+  scaling: avatarScaling,
   intro: localizedCopy('profile.intro', { en: en.profile.intro, hu: hu.profile.intro }, placeholders.intro, validateText),
 };
 
-const catalogPath = 'configuration/project-cards.json';
-requireValue(Array.isArray(catalog), catalogPath, 'an array of projects');
-const catalogIds = new Set();
-for (const [index, project] of catalog.entries()) {
-  const id = project?.['project-id'];
-  requireValue(typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && !catalogIds.has(id), `${catalogPath} → [${index}].project-id`, 'a unique lowercase hyphen-separated project ID such as ma-megcsinalom');
-  catalogIds.add(id);
+const orderPath = 'configuration/main-page.json → projectOrder';
+const { projectOrder } = mainPageSettings;
+requireValue(Array.isArray(projectOrder), orderPath, 'an array of project IDs');
+const projectIds = new Set();
+for (const [index, id] of projectOrder.entries()) {
+  requireValue(typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && !projectIds.has(id), `${orderPath}[${index}]`, 'a unique lowercase hyphen-separated project ID such as ma-megcsinalom');
+  projectIds.add(id);
 }
-for (const [locale, copy] of Object.entries(locales)) {
-  const path = `content/${locale}.json → projects`;
-  requireValue(copy.projects && typeof copy.projects === 'object' && !Array.isArray(copy.projects), path, 'an object keyed by project ID');
-  for (const id of Object.keys(copy.projects)) {
-    requireValue(catalogIds.has(id), `${path}.${id}`, 'a project ID from project-cards.json');
-  }
-}
-const projectPagesPath = 'configuration/project-pages.json → projects';
-requireValue(Array.isArray(projectPage.projects), projectPagesPath, 'an array of projects');
-const projectPagesById = new Map();
-for (const [index, project] of projectPage.projects.entries()) {
-  const path = `${projectPagesPath}[${index}]`;
-  const projectId = project?.['project-id'];
-  requireValue(catalogIds.has(projectId) && !projectPagesById.has(projectId), `${path}.project-id`, 'a unique project ID from project-cards.json');
+
+async function loadProjectPage(file) {
+  const project = await readJson(file);
+  const path = `${file} → `;
   const { urlType = 'button' } = project;
-  requireValue(['button', 'link'].includes(urlType), `${path}.urlType`, 'button or link');
-  requireValue(Array.isArray(project.sections), `${path}.sections`, 'an array of sections');
+  requireValue(['button', 'link'].includes(urlType), `${path}urlType`, 'button or link');
+  requireValue(Array.isArray(project.sections), `${path}sections`, 'an array of sections');
   const sectionIds = new Set();
   for (const [sectionIndex, section] of project.sections.entries()) {
-    const sectionPath = `${path}.sections[${sectionIndex}]`;
+    const sectionPath = `${path}sections[${sectionIndex}]`;
     const id = section?.id;
     requireValue(typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && !sectionIds.has(id), `${sectionPath}.id`, 'a unique lowercase hyphen-separated ID');
     requireValue(sectionLayouts.includes(section.layout), `${sectionPath}.layout`, 'image-left, image-right, stacked, or text-only');
     sectionIds.add(id);
   }
-  projectPagesById.set(projectId, { urlType, sections: project.sections });
+  return { urlType, sections: project.sections, scaling: imageScaling(project.scaling, `${path}scaling`) };
 }
 
-async function validateImage(image, field, directory) {
+async function validateImage(image, field, projectDirectory) {
+  const directory = 'assets/screenshots/';
   requireValue(
     typeof image === 'string' && image.startsWith(directory) &&
       /^[\w.-]+\.(?:png|jpe?g|webp|avif|svg)$/i.test(image.slice(directory.length)),
     field, `an image file in ${directory}`,
   );
-  await access(new URL(`../../${image}`, import.meta.url)).catch((error) => {
+  await access(new URL(`../../${projectDirectory}/${image}`, import.meta.url)).catch((error) => {
     throw new Error(`${field}: ${error.message}`, { cause: error });
   });
 }
 
-async function loadSectionCopy(section, path, imageDirectory) {
+async function loadSectionCopy(section, path, projectDirectory) {
   if (section == null) return {};
   requireValue(typeof section === 'object' && !Array.isArray(section), path, 'an object or null');
-  if (section.image != null) await validateImage(section.image, `${path}.image`, imageDirectory);
+  if (section.image != null) await validateImage(section.image, `${path}.image`, projectDirectory);
+  imageScaling(section.scaling, `${path}.scaling`);
   if (section.alt != null) requireValue(typeof section.alt === 'string', `${path}.alt`, 'text');
   if (section.title != null) validateText(section.title, `${path}.title`);
   if (section.text != null) validateParagraphs(section.text, `${path}.text`);
@@ -175,70 +185,88 @@ async function findCoverImage(directory) {
     .map((entry) => entry.name)
     .sort();
   requireValue(filenames.length, directory, 'an image file');
-  return `${directory}/${encodeURIComponent(filenames[0])}`;
+  return encodeURIComponent(filenames[0]);
 }
 
-export const projects = await Promise.all(catalog.map(async (project, index) => {
-  const path = `${catalogPath} → [${index}]`;
-  const projectId = project['project-id'];
+export const projects = await Promise.all(projectOrder.map(async (projectId) => {
+  const projectDirectory = `projects/${projectId}`;
+  const cardFile = `${projectDirectory}/configuration/card.json`;
+  const path = `${cardFile} → `;
+  const copyDirectory = `${projectDirectory}/content`;
+  const [project, { urlType, sections: sectionSettings, scaling: pageScaling }, english, hungarian] = await Promise.all([
+    readJson(cardFile),
+    loadProjectPage(`${projectDirectory}/configuration/page.json`),
+    readJson(`${copyDirectory}/en.json`),
+    readJson(`${copyDirectory}/hu.json`),
+  ]);
+  const scaling = imageScaling(project.scaling, `${path}scaling`);
   requireValue(
     Number.isInteger(project.initialPosition) && project.initialPosition >= 1 && project.initialPosition <= 9,
-    `${path}.initialPosition`, 'an integer from 1 to 9',
+    `${path}initialPosition`, 'an integer from 1 to 9',
   );
-  requireValue(!initialPositions.has(project.initialPosition), `${path}.initialPosition`, 'a unique starting square');
+  requireValue(!initialPositions.has(project.initialPosition), `${path}initialPosition`, 'a unique starting square');
   initialPositions.add(project.initialPosition);
-  validateUrl(project.url, `${path}.url`);
-  requireValue(typeof project.displayUrl === 'boolean', `${path}.displayUrl`, 'true or false');
+  validateUrl(project.url, `${path}url`);
+  requireValue(typeof project.displayUrl === 'boolean', `${path}displayUrl`, 'true or false');
   const { categoryDisplay = 'on', statusDisplay = 'on' } = project;
-  requireValue(['on', 'off'].includes(categoryDisplay), `${path}.categoryDisplay`, 'on or off');
-  requireValue(['on', 'off'].includes(statusDisplay), `${path}.statusDisplay`, 'on or off');
+  requireValue(['on', 'off'].includes(categoryDisplay), `${path}categoryDisplay`, 'on or off');
+  requireValue(['on', 'off'].includes(statusDisplay), `${path}statusDisplay`, 'on or off');
   requireValue(
     ['top', 'bottom', 'left', 'right', 'none'].includes(project.artworkPosition),
-    `${path}.artworkPosition`, 'top, bottom, left, right, or none',
+    `${path}artworkPosition`, 'top, bottom, left, right, or none',
   );
-  requireValue(typeof project.featured === 'boolean', `${path}.featured`, 'true or false');
+  requireValue(typeof project.featured === 'boolean', `${path}featured`, 'true or false');
   requireValue(
     ['small', 'medium', 'big', 'auto'].includes(project.cardSize),
-    `${path}.cardSize`, 'small, medium, big, or auto',
+    `${path}cardSize`, 'small, medium, big, or auto',
   );
-  const assetFolder = `assets/projects/${projectId}`;
-  const coverImage = await findCoverImage(`${assetFolder}/cover-images`);
-  const previewPath = `${assetFolder}/preview.webp`;
-  const artworkPreview = await access(new URL(`../../${previewPath}`, import.meta.url)).then(
-    () => previewPath,
+  const assetDirectory = `${projectDirectory}/assets`;
+  const publicAsset = (path) => `assets/projects/${projectId}/${path.slice('assets/'.length)}`;
+  const coverImage = publicAsset(`assets/cover-images/${await findCoverImage(`${assetDirectory}/cover-images`)}`);
+  const artworkPreview = await access(new URL(`../../${assetDirectory}/preview.webp`, import.meta.url)).then(
+    () => publicAsset('assets/preview.webp'),
     (error) => {
       if (error.code !== 'ENOENT') throw error;
       return null;
     },
   );
-  requireValue(Array.isArray(project.screenshots), `${path}.screenshots`, 'an array of screenshot paths');
-  for (const [imageIndex, screenshot] of project.screenshots.entries()) {
-    await validateImage(screenshot, `${path}.screenshots[${imageIndex}]`, `${assetFolder}/screenshots/`);
-  }
+  requireValue(Array.isArray(project.screenshots), `${path}screenshots`, 'an array of screenshot paths');
+  const screenshots = await Promise.all(project.screenshots.map(async (screenshot, index) => {
+    const field = `${path}screenshots[${index}]`;
+    const image = typeof screenshot === 'string' ? screenshot : screenshot?.image;
+    await validateImage(image, field, projectDirectory);
+    return { image: publicAsset(image), scaling: imageScaling(screenshot?.scaling, `${field}.scaling`) };
+  }));
 
-  const copyPath = `projects.${projectId}`;
-  const english = en.projects[projectId];
-  const hungarian = hu.projects[projectId];
-  validateText(english?.['project-title'], `content/en.json → ${copyPath}.project-title`);
-  validateText(hungarian?.['project-title'], `content/hu.json → ${copyPath}.project-title`);
+  validateText(english?.['project-title'], `${copyDirectory}/en.json → project-title`);
+  validateText(hungarian?.['project-title'], `${copyDirectory}/hu.json → project-title`);
 
-  const { urlType = 'button', sections: sectionSettings = [] } = projectPagesById.get(projectId) ?? {};
   const sections = await Promise.all(sectionSettings.map(async ({ id, layout }) => {
-    const [enSection, huSection] = await Promise.all(Object.entries(locales).map(([locale, copy]) => (
-      loadSectionCopy(copy.projects[projectId].page?.sections?.[id], `content/${locale}.json → ${copyPath}.page.sections.${id}`, `${assetFolder}/screenshots/`)
+    const [enSection, huSection] = await Promise.all(Object.entries({ en: english, hu: hungarian }).map(([locale, copy]) => (
+      loadSectionCopy(copy.page?.sections?.[id], `${copyDirectory}/${locale}.json → page.sections.${id}`, projectDirectory)
     )));
     const fallback = placeholders.sections[layout];
     return {
       layout,
       title: { en: enSection.title ?? fallback.en.title, hu: huSection.title ?? fallback.hu.title },
-      images: { en: enSection.image ?? coverImage, hu: huSection.image ?? coverImage },
+      images: {
+        en: enSection.image ? publicAsset(enSection.image) : coverImage,
+        hu: huSection.image ? publicAsset(huSection.image) : coverImage,
+      },
       alt: { en: enSection.alt, hu: huSection.alt },
+      scaling: {
+        en: enSection.scaling ?? (enSection.image ? 'auto' : pageScaling),
+        hu: huSection.scaling ?? (huSection.image ? 'auto' : pageScaling),
+      },
       text: { en: enSection.text ?? fallback.en.text, hu: huSection.text ?? fallback.hu.text },
     };
   }));
 
   return {
     ...project,
+    screenshots,
+    scaling,
+    pageScaling,
     projectId,
     categoryDisplay,
     statusDisplay,
@@ -247,9 +275,9 @@ export const projects = await Promise.all(catalog.map(async (project, index) => 
     urlType,
     sections,
     title: { en: english['project-title'], hu: hungarian['project-title'] },
-    category: localizedCopy(`${copyPath}.category`, { en: english.category ?? null, hu: hungarian.category ?? null }, null, validateText),
-    status: localizedCopy(`${copyPath}.status`, { en: english.status ?? null, hu: hungarian.status ?? null }, null, validateText),
-    summary: localizedCopy(`${copyPath}.card.summary`, { en: english.card?.summary, hu: hungarian.card?.summary }, placeholders.summary, validateText),
-    description: localizedCopy(`${copyPath}.page.description`, { en: english.page?.description, hu: hungarian.page?.description }, placeholders.description, validateParagraphs),
+    category: localizedCopy('category', { en: english.category ?? null, hu: hungarian.category ?? null }, null, validateText, copyDirectory),
+    status: localizedCopy('status', { en: english.status ?? null, hu: hungarian.status ?? null }, null, validateText, copyDirectory),
+    summary: localizedCopy('card.summary', { en: english.card?.summary, hu: hungarian.card?.summary }, placeholders.summary, validateText, copyDirectory),
+    description: localizedCopy('page.description', { en: english.page?.description, hu: hungarian.page?.description }, placeholders.description, validateParagraphs, copyDirectory),
   };
 }));

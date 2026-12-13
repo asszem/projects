@@ -1,0 +1,33 @@
+{
+  "project-title": "Böbblitz",
+  "category": "Game",
+  "status": "Complete",
+  "card": {
+    "summary": "Böbblitz is a WordBlitz clone where the goal is to find every hidden word on the board, with no emphasis on speed.\nYou can also create your own puzzles and send them to friends to solve.\nHiding and finding words can both be challenging, since words can follow different directions and shapes across the board."
+  },
+  "page": {
+    "description": null,
+    "sections": {
+      "feature-one": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-two": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-three": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-four": {
+        "title": null,
+        "text": null,
+        "image": null
+      }
+    }
+  }
+}

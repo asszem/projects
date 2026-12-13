@@ -6,7 +6,7 @@ import { defineConfig } from 'vite';
 
 const run = promisify(execFile);
 const repository = fileURLToPath(new URL('../', import.meta.url));
-const sourceDirectories = ['src/', 'configuration/', 'content/', 'assets/'].map((directory) => (
+const sourceDirectories = ['src/', 'configuration/', 'content/', 'projects/'].map((directory) => (
   fileURLToPath(new URL(`../${directory}`, import.meta.url))
 ));
 

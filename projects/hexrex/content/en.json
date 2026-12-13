@@ -1,0 +1,33 @@
+{
+  "project-title": "Hexrex",
+  "category": "Game",
+  "status": "Complete",
+  "card": {
+    "summary": "Hexrex is a simple puzzle game in which you place pieces of different colors and shapes on a hexagonal grid according to a set of rules.\nThe goal is to cover as much of the grid as possible while following those rules.\nThe game offers several difficulty levels, so everyone can find a suitable challenge."
+  },
+  "page": {
+    "description": null,
+    "sections": {
+      "feature-one": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-two": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-three": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-four": {
+        "title": null,
+        "text": null,
+        "image": null
+      }
+    }
+  }
+}

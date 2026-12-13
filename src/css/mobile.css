@@ -37,6 +37,12 @@
 :is(.project-grid, .project-book) .project-card::after,
 :is(.project-grid, .project-book) .project-card .project-art { display: none; }
 :is(.project-grid, .project-book) .project-card .card-main { display: flex; }
+.project-grid > .project-card:has(.project-art[data-scaling="auto"]) { width: 100%; }
+.project-grid .project-card .project-art[data-scaling="auto"] {
+  display: block;
+  align-self: stretch;
+}
+.project-grid .project-card .project-art[data-scaling="auto"] img { max-height: 7rem; }
 :is(.project-grid, .project-book) .project-card .card-content {
   display: flex;
   min-height: 2.75rem;

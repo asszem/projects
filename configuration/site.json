@@ -1,0 +1,9 @@
+{
+  "roundedCornersForPhotos": true,
+  "photoCornerRadius": {
+    "defaultRem": 0.8125,
+    "cardRem": 0.5,
+    "avatarPercent": 24,
+    "socialIconRem": 0.125
+  }
+}

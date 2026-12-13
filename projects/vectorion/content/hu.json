@@ -1,0 +1,33 @@
+{
+  "project-title": "Vectorion",
+  "category": "Játék",
+  "status": "Félbehagyva (játszható)",
+  "card": {
+    "summary": "A Vectorion egy egyszerű szimulációs játékkezdemény, ahol a pályán különböző formájú alakzatok a megadott szabályok szerint mozognak és kapcsolódnak egymással.\nMinden entitás viselkedése megváltoztatható, az entitások csoportosíthatóak, ekkor csoportként viselkednek.\nA szimuláció bármikor megállítható"
+  },
+  "page": {
+    "description": null,
+    "sections": {
+      "feature-one": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-two": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-three": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-four": {
+        "title": null,
+        "text": null,
+        "image": null
+      }
+    }
+  }
+}

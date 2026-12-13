@@ -1,0 +1,33 @@
+{
+  "project-title": "Matrix multiplication",
+  "category": "Learning",
+  "status": "Complete",
+  "card": {
+    "summary": "Matrix Multiplication is a simple, effective tool for visualizing how matrices are multiplied.\nEnter two matrices and the program calculates their product while showing how it gets the result.\nThe tool can be especially helpful for learning and understanding linear algebra."
+  },
+  "page": {
+    "description": null,
+    "sections": {
+      "feature-one": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-two": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-three": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-four": {
+        "title": null,
+        "text": null,
+        "image": null
+      }
+    }
+  }
+}

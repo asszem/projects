@@ -1,0 +1,22 @@
+{
+  "urlType": "button",
+  "sections": [
+    {
+      "id": "feature-one",
+      "layout": "image-right"
+    },
+    {
+      "id": "feature-two",
+      "layout": "image-left"
+    },
+    {
+      "id": "feature-three",
+      "layout": "image-left"
+    },
+    {
+      "id": "feature-four",
+      "layout": "stacked"
+    }
+  ],
+  "scaling": "auto"
+}

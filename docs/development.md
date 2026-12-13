@@ -8,17 +8,33 @@ or template file to rebuild the pages and refresh the browser automatically.
 
 ## Portfolio maintenance
 
+Use `configuration/site.json` for site-wide appearance settings. Set
+`roundedCornersForPhotos` to `false` for square image corners. It defaults
+to `true`. Under `photoCornerRadius`, set `defaultRem` for general images
+and detail artwork, `cardRem` for card artwork, `avatarPercent` for
+portraits, and `socialIconRem` for social icons. Each radius accepts a
+non-negative number in its named unit.
+
 Edit `configuration/profile-card.json` for the profile card’s email, avatar,
 and social links on the Contact page. In `configuration/header.json`, toggle
 which header fields are visible. Edit the localized `header.title`,
 `header.subtitle`, and `header.quote` fields in the language files. A `null`
-value hides that field. Edit
-`configuration/project-cards.json` for project order, URLs, asset paths, and
-the `displayUrl` card option. Set `displayUrl` to `true` to show a project's URL
-at the bottom of its card. Each project has `cover-images/` and `screenshots/` folders under
-`assets/projects/<project-id>/`. The build uses the first image in `cover-images/`
-by filename.
-List screenshot paths separately. Set `artworkPosition` to `top`, `bottom`,
+value hides that field.
+
+Set the shared `projectOrder` list in `configuration/main-page.json` to choose
+which project folders to build and their default card order. Each project
+lives in `projects/<project-id>/` and contains:
+
+- `configuration/card.json` for the live URL, card options, and screenshot list.
+- `configuration/page.json` for the live-link label style and page section order.
+- `content/hu.json` and `content/en.json` for localized card and page copy.
+- `assets/cover-images/` and `assets/screenshots/` for artwork. The build uses
+  the first cover image by filename.
+
+Set `displayUrl` to `true` to show the URL at the bottom of the card. List
+screenshots as objects with an `image` path relative to the project folder,
+such as `assets/screenshots/example.png`, and a `scaling` value.
+Set `artworkPosition` to `top`, `bottom`,
 `left`, `right`, or `none` to control how the image appears on the homepage pill.
 
 Set `featured` to `true` to move a card ahead of the other projects and show
@@ -66,25 +82,30 @@ Use `\n` inside a JSON string to start a new paragraph in an introduction or
 summary, for example `"intro": "First line.\nSecond line."`. Project descriptions
 can use an array of strings, with each item rendered as a separate paragraph.
 
-Write new copy in `content/hu.json`. Replace `null` with a quoted string for an
-introduction or summary, or an array of strings for a project description. Use
-the project ID to find the matching entry under `projects` in `content/en.json`.
-Each language uses `configuration/placeholders.json` for its own `null` fields.
+Keep shared header, profile, metadata, and UI copy in `content/hu.json` and
+`content/en.json`. Write project copy in `projects/<project-id>/content/hu.json` and
+keep the matching English translation in `projects/<project-id>/content/en.json`.
+Replace `null` with a quoted string for an introduction or summary, or an
+array of strings for a project description. Supported `null` fields fall back
+to `configuration/placeholders.json`.
 
 Within each project, edit `card.summary` for the main dashboard card and
 `page.description` for the dedicated project page. Keep `project-title`
 alongside those sections.
 
-Assign each project a unique, stable `project-id` such as `ma-megcsinalom` in
-`configuration/project-cards.json`. Use the same `project-id` in
-`configuration/project-pages.json` and as the key under `projects` in both
-locale files. This ID also sets the page path and asset folder. In the page
-configuration, the project's
-`sections` array controls which sections appear below the main artwork and
-in what order. Each section has an `id` unique within that project and a
-`layout` of `image-left`, `image-right`, `stacked` (image above text), or
-`text-only`. Side-by-side layouts stack on narrow screens. Use an empty
-`sections` array or omit the project entry to show the page without extra sections.
+Name each project folder with a unique, stable, lowercase, hyphen-separated ID
+such as `ma-megcsinalom`. Add that ID to `projectOrder` and use the folder
+structure above. The ID determines the public page path `projects/<project-id>/`.
+The build publishes artwork under `assets/projects/<project-id>/` and keeps the
+project JSON files in the source tree.
+
+In the project's `configuration/page.json`, the `sections` array controls
+which sections appear below the main artwork and in what order. Each section
+has an `id` unique within that project and a `layout` of `image-left`,
+`image-right`, `stacked` (image above text), or `text-only`. Side-by-side
+layouts stack on narrow screens. Use an empty `sections` array for a page
+without extra sections. Set the shared category, status, and summary visibility
+in the root `configuration/project-pages.json`.
 
 Set the project's `urlType` to `button` for the localized Open project label
 or `link` to label the same button with the URL without `https://`. The
@@ -92,16 +113,36 @@ default is `button`.
 
 For each project and language, put the section content under
 `page.sections.<id>`. Set `title` to the section heading, `text` to an array
-of paragraphs, and `image` to a repository-relative path in
-`assets/projects/<project-id>/screenshots/`. Add `alt` for localized image
+of paragraphs, and `image` to a project-relative path in
+`assets/screenshots/`. Add `alt` for localized image
 alternative text. A missing or `null` image uses the project's cover image.
 Missing or `null` title and text fields use localized copy for the selected
 layout.
 
-Ask Codex: "Translate the Hungarian copy I changed in `content/hu.json` into
-natural English. Update only the matching fields in `content/en.json`. Preserve
-project names unless I give an English title." Review the English wording before
-building. The build reports the JSON path when a field is omitted or invalid.
+Set `scaling` to `auto` to fit artwork to its existing image area, or
+`off` to use the image's natural size. Oversized project artwork and section
+images scroll within their image area in `off` mode. Avatars and social icons
+keep their existing slots, which crop oversized images in `off` mode.
+
+- Set `scaling` in the project’s `card.json` for the card cover and in
+  `page.json` for the detail-page cover. In `auto` mode, card artwork keeps
+  its aspect ratio and contributes to the card’s dimensions within its
+  configured grid span. The board lays out cards using their resulting sizes.
+  On mobile, cards use the available width and limit the artwork height.
+- Set it beside `image` in a localized `page.sections.<id>` entry to control
+  that section’s image. Sections that use the cover inherit the page setting
+  unless they specify their own.
+- Set it beside `avatar` in `configuration/profile-card.json` for the
+  profile and header portraits, or beside each social link’s `icon`.
+
+An omitted setting defaults to `auto` unless inherited. Social platforms
+control the sizing of the Open Graph preview image.
+
+Ask Codex: "Translate the Hungarian copy I changed in this project's `hu.json`
+into natural English. Update only the matching fields in the same folder's
+`en.json`. Preserve project names unless I give an English title." Review the
+English wording before building. The build reports the JSON path for invalid
+values.
 
 Each generated page includes both languages. The language switch remembers the
 selection in the browser and keeps the current URL. Edit
@@ -115,7 +156,7 @@ error. The preview keeps serving the last successful build until you fix it.
 
 Run `npm run build` or `node src/build.mjs` to generate the complete static
 site in `_site/`. The Vite preview serves this directory and watches `src/`,
-`configuration/`, `content/`, and `assets/`.
+`configuration/`, `content/`, and `projects/`.
 Commit the source changes. The generated output is ignored by Git.
 
 Keep every code file at or below 500 lines. Refactor files into smaller modules

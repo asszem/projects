@@ -1,3 +1,13 @@
 {
-  "initialCardLoading": "Spread"
+  "initialCardLoading": "Spread",
+  "projectOrder": [
+    "feltekenyseg",
+    "ma-megcsinalom",
+    "hexcell",
+    "bobblitz",
+    "matrix-multiplication",
+    "hexrex",
+    "vectorion",
+    "games-sandbox"
+  ]
 }

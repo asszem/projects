@@ -1,31 +1,37 @@
 {
   "email": "asszem78@gmail.com",
-  "avatar": "src/assets/andras-avatar-small.webp",
+  "avatar": "src/assets/ProfilPhotoAndras.webp",
   "socials": [
     {
       "name": "Bluesky",
       "url": "https://bsky.app/profile/asszem.bsky.social",
-      "icon": "src/assets/bluesky.svg"
+      "icon": "src/assets/bluesky.svg",
+      "scaling": "auto"
     },
     {
       "name": "Threads",
       "url": "https://www.threads.com/@asszem",
-      "icon": "src/assets/threads.svg"
+      "icon": "src/assets/threads.svg",
+      "scaling": "auto"
     },
     {
       "name": "Facebook",
       "url": "https://www.facebook.com/olahandras78/",
-      "icon": "src/assets/facebook.svg"
+      "icon": "src/assets/facebook.svg",
+      "scaling": "auto"
     },
     {
       "name": "LinkedIn",
       "url": "https://www.linkedin.com/in/olahandras78/",
-      "icon": "src/assets/linkedin.svg"
+      "icon": "src/assets/linkedin.svg",
+      "scaling": "auto"
     },
     {
       "name": "GitHub",
       "url": "https://github.com/asszem",
-      "icon": "src/assets/github.svg"
+      "icon": "src/assets/github.svg",
+      "scaling": "auto"
     }
-  ]
+  ],
+  "scaling": "auto"
 }

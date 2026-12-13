@@ -1,0 +1,33 @@
+{
+  "project-title": "Hexcell",
+  "category": "Game",
+  "status": "In development, but playable",
+  "card": {
+    "summary": "Hexcell is a turn-based strategy game in which you control different cells on a hexagonal board.\nYou can fully customize the objective by choosing from a range of victory conditions. The game supports one to six human or AI players.\nCells have different abilities, and players must develop a strategy to win."
+  },
+  "page": {
+    "description": null,
+    "sections": {
+      "feature-one": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-two": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-three": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-four": {
+        "title": null,
+        "text": null,
+        "image": null
+      }
+    }
+  }
+}

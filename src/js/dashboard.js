@@ -17,6 +17,7 @@ if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const cardSelector = '.project-grid > .project-card';
+const cardArtworkSelector = `${cardSelector} .project-art[data-scaling="auto"] img`;
 const initialCardLoading = document.querySelector('.project-grid').dataset.initialCardLoading;
 const destinations = new Map();
 const startingOffsets = new Map();
@@ -141,7 +142,7 @@ function applyPlacements(grid, introPhase, arrangement) {
     });
     const arrange = circle ? circleCardPositions : spreadCardPositions;
     for (const [slug, position] of arrange(dimensions, area)) {
-      destinations.set(slug, circle ? { ...position, layout: 'circle' } : position);
+      destinations.set(slug, { ...position, layout: circle ? 'circle' : 'spread' });
     }
   }
 
@@ -236,7 +237,10 @@ function restoreLayout(arrangement = startupArrangement) {
     clearPlacements(grid);
     updateAccordion(grid);
   } else {
-    applyPlacements(grid, introPending ? 'stage' : undefined, arrangement);
+    const saved = destinations.get(grid.firstElementChild?.dataset.project)?.layout;
+    const savedArrangement = saved && [...grid.children].every((card) => destinations.get(card.dataset.project)?.layout === saved)
+      ? saved : undefined;
+    applyPlacements(grid, introPending ? 'stage' : undefined, arrangement ?? savedArrangement);
   }
 }
 
@@ -352,6 +356,14 @@ window.addEventListener('blur', () => {
   endDrag();
 });
 window.addEventListener('resize', () => restoreLayout());
+let artworkLayoutFrame;
+document.addEventListener('load', (event) => {
+  if (!destinationsReady || mobilePortfolio.matches || !event.target.matches?.(cardArtworkSelector)) return;
+  cancelAnimationFrame(artworkLayoutFrame);
+  artworkLayoutFrame = requestAnimationFrame(() => {
+    if (!drag && !accordionMode && !introGrid) restoreLayout();
+  });
+}, { capture: true });
 
 document.addEventListener('click', (event) => {
   if (!suppressClick || !event.detail) return;
@@ -393,7 +405,8 @@ document.addEventListener('keydown', (event) => {
 
 restoreLayout();
 document.addEventListener('DOMContentLoaded', async () => {
-  await document.fonts.ready;
+  const artwork = [...document.querySelectorAll(cardArtworkSelector)];
+  await Promise.allSettled([document.fonts.ready, ...artwork.map((image) => image.decode())]);
   const grid = document.querySelector('.project-grid');
   const motion = introPending && !reducedMotion.matches;
   introPending = false;

@@ -1,0 +1,35 @@
+{
+  "project-title": "Ma Megcsinálom!",
+  "category": "Produktivitás",
+  "status": "Kész",
+  "card": {
+    "summary": "A Ma megcsinálom! egy egyszerű napi fókuszalkalmazás. Ellentétben a hagyományos todo appokkal, a Ma Megcsinálom! szándékosan napi maximum öt feladatra van korlátozva.\nMiután eldöntötted, milyen feladatokat vállalsz aznapra, a listát lezárod és aznap már nem módosíthatod.\nEzáltal a legfontosabb feladatok maradnak fókuszban. Másnap újra megnyithatod a listát, és új feladatokat adhatsz hozzá vagy áthozhatod a korábbi feladatokat.\nA Ma Megcsinálom! egy egyszerű, de hatékony eszköz a napi fókusz és produktivitás növelésére."
+  },
+  "page": {
+    "description": [
+      "Ez egy description, ami a projektről szól. Ez a leírás lehet hosszabb is, akár több bekezdésnyi is. A leírásban elmondhatod, hogy miért készítetted a projektet, milyen technológiákat használtál, és egyéb érdekességeket."
+    ],
+    "sections": {
+      "feature-one": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-two": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-three": {
+        "title": null,
+        "text": null,
+        "image": null
+      },
+      "feature-four": {
+        "title": null,
+        "text": null,
+        "image": null
+      }
+    }
+  }
+}

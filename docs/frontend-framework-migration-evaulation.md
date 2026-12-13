@@ -8,7 +8,7 @@
 ## What the repository already supports
 
 - The [generator](../src/build.mjs) builds the homepage, contact page, and one static page per project at `projects/<slug>/`. The current build was verified in a temporary directory and produced nine pages, including seven project pages.
-- The [project catalog](../configuration/project-cards.json) controls project order, URLs, and presentation. Hungarian and reviewed English copy live in [the Hungarian locale](../content/hu.json) and [the English locale](../content/en.json). Both languages are included in each generated page, and the language switch keeps the current URL. [Language switching](../src/js/language.js)
+- The [homepage configuration](../configuration/main-page.json) controls project order. Each [project folder](../projects/) contains its URLs, presentation settings, and localized copy. The shared Hungarian and English locale files hold site-wide copy. Both languages are included in each generated page, and the language switch keeps the current URL. [Language switching](../src/js/language.js)
 - Projects that use the shared detail template can be added through configuration, copy, and assets. The existing template already supports descriptions, screenshots, and a live-project link. The output is static and deploys to GitHub Pages. [Development and deployment guide](development.md)
 
 ## First scaling constraint
