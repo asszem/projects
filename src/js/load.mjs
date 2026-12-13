@@ -162,7 +162,7 @@ async function validateImage(image, field, projectDirectory) {
   const directory = 'assets/screenshots/';
   requireValue(
     typeof image === 'string' && image.startsWith(directory) &&
-      /^[\w.-]+\.(?:png|jpe?g|webp|avif|svg)$/i.test(image.slice(directory.length)),
+      /^[\w.-]+\.(?:png|jpe?g|webp|avif|svg|gif)$/i.test(image.slice(directory.length)),
     field, `an image file in ${directory}`,
   );
   await access(new URL(`../../${projectDirectory}/${image}`, import.meta.url)).catch((error) => {
