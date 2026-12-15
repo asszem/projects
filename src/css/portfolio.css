@@ -323,6 +323,12 @@ body { isolation: isolate; display: flex; min-height: 100dvh; flex-direction: co
   text-underline-offset: .25em;
 }
 .project-card.is-filtered-out { filter: brightness(.32) saturate(.55); }
+.project-grid > .is-category-hidden { display: none; }
+.project-grid:not(:has(> .project-card:not(.is-category-hidden))) + .filter-empty {
+  display: block;
+  padding-block: .5rem;
+  color: var(--muted);
+}
 @media (min-width: 56rem) {
   .header-inner:has(> .header-filters) {
     display: grid;

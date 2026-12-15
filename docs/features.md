@@ -1,3 +1,4 @@
 # Todo
 
-Social sharing image, link preview image, or most commonly the Open Graph image (OG image).
+Filtering by category remove unfiltered cards.
+Filtering by status just dim them (as now)

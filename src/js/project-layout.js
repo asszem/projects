@@ -91,10 +91,11 @@ function animateCardLayout(cards, origins) {
   return cards.map((card) => {
     const before = origins.get(card);
     const after = card.getBoundingClientRect();
-    return card.animate([
+    const keyframes = before ? [
       { transform: `translate(${before.left - after.left}px, ${before.top - after.top}px)` },
       { transform: 'none' },
-    ], { duration: 600, easing: 'cubic-bezier(.25,.65,.25,1)', fill: 'both' });
+    ] : [{ opacity: 0 }, { opacity: 1 }];
+    return card.animate(keyframes, { duration: 600, easing: 'cubic-bezier(.25,.65,.25,1)', fill: 'both' });
   });
 }
 
@@ -148,8 +149,7 @@ function animateCardLayout(cards, origins) {
       context.fill();
     }
 
-    const bounds = [...document.querySelectorAll('.project-grid > .project-card')]
-      .map((card) => card.getBoundingClientRect());
+    const bounds = visibleProjectCards(grid).map((card) => card.getBoundingClientRect());
     for (const box of bounds) {
       dot(box.left + box.width / 2, box.top + box.height / 2, 7, '#ff2929');
     }

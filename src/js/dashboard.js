@@ -96,13 +96,24 @@ function stopIntro() {
   introGrid = null;
 }
 
+function visibleProjectCards(grid) {
+  return [...grid.querySelectorAll(':scope > .project-card:not(.is-category-hidden)')];
+}
+
+function captureCardBounds(grid) {
+  return new Map(visibleProjectCards(grid).map((card) => [card, card.getBoundingClientRect()]));
+}
+
 function applyPlacements(grid, stageIntro) {
   grid.classList.add('is-positioned');
   const area = availableArea(grid);
-  const cards = [...grid.children].map((element) => ({
+  const cards = visibleProjectCards(grid).map((element) => ({
     element, slug: element.dataset.project, width: element.offsetWidth, height: element.offsetHeight,
   }));
-  if (!cards.length) return;
+  if (!cards.length) {
+    grid.style.setProperty('--board-height', '0px');
+    return;
+  }
   const maxHeight = Math.max(...cards.map((card) => card.height));
   const initialArea = { ...area, height: Math.max(area.height, (maxHeight + area.gap) * positionGridSize) };
   const arrange = {
@@ -115,7 +126,7 @@ function applyPlacements(grid, stageIntro) {
   ]));
   const layers = new Map([...manualPositions.keys()].map((slug, index) => [slug, index + 1]));
   let boardHeight = layoutMode === 'initial' ? initialArea.height : area.height;
-  grid.style.setProperty('--card-layer-count', cards.length + 1);
+  grid.style.setProperty('--card-layer-count', grid.children.length + 1);
   for (const card of cards) {
     const { element, slug } = card;
     const saved = manualPositions.get(slug);
@@ -175,7 +186,7 @@ document.addEventListener('portfolio:layout', (event) => {
   const grid = document.querySelector('.project-grid');
   if (mobilePortfolio.matches || !grid) return;
 
-  const origins = new Map([...grid.children].map((card) => [card, card.getBoundingClientRect()]));
+  const origins = captureCardBounds(grid);
   introPending = false;
   layoutMode = event.detail === 'reset' ? 'initial' : event.detail;
   manualPositions.clear();
@@ -185,14 +196,21 @@ document.addEventListener('portfolio:layout', (event) => {
   animateLayout(grid, origins, grid.parentElement);
 });
 
+function relayoutFilteredCards(grid, origins) {
+  introPending = false;
+  restoreLayout();
+  animateLayout(grid, origins);
+}
+
 function animateLayout(grid, origins, focusTarget) {
-  if (reducedMotion.matches || typeof Element.prototype.animate !== 'function') {
+  const cards = visibleProjectCards(grid);
+  if (!cards.length || reducedMotion.matches || typeof Element.prototype.animate !== 'function') {
     focusTarget?.focus({ preventScroll: true });
     return;
   }
   introGrid = grid;
   grid.inert = true;
-  const animations = animateCardLayout([...grid.children], origins);
+  const animations = animateCardLayout(cards, origins);
   introAnimations = animations;
   Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
     if (introAnimations !== animations) return;
@@ -317,7 +335,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const motion = introPending && !reducedMotion.matches;
   introPending = false;
   if (!grid || drag) return;
-  const origins = motion && new Map([...grid.children].map((card) => [card, card.getBoundingClientRect()]));
+  const origins = motion && captureCardBounds(grid);
   restoreLayout();
   if (projectBookHistoryReturn) {
     grid.parentElement.scrollTop = projectBookHistoryReturn.scrollTop;

@@ -177,6 +177,11 @@ site in `_site/`. The Vite preview serves this directory and watches `src/`,
 `configuration/`, `content/`, and `projects/`.
 Commit the source changes. The generated output is ignored by Git.
 
+On the desktop dashboard, changing a category filter rearranges the visible
+cards using the current layout. The board starts with `initialCardLoading`
+from `configuration/main-page.json`. Manually placed cards keep their saved
+coordinates through filter changes. Status filters dim cards in place.
+
 Keep every code file at or below 500 lines. Refactor files into smaller modules
 when they reach the limit. See [AGENTS.md](../AGENTS.md) for contributor guidance.
 
