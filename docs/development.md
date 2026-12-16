@@ -2,8 +2,8 @@
 
 ## Start the site
 
-Run `npm install` once to install the development dependencies. Start the live
-preview with `npm run dev`, then open the local URL printed by Vite. Changes
+Run `./start.sh` to install missing development dependencies and start the
+live preview, then open the local URL printed by Vite. Changes
 to source files, content, configuration, or project assets rebuild the preview
 and refresh open tabs after a successful build. The preview uses `_site-dev/`.
 A standalone `npm run build` writes the publishable site to `_site/`.
