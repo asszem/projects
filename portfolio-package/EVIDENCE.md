@@ -1,0 +1,8 @@
+# Evidence and limitations
+
+- User-provided screenshots: task journal, history, Someday, yesterday review. Journal shows released status, 11 days, two returns, creation date and a partial scrollable timeline. The supplied image does not show the complete timeline.
+- User-confirmed functionality: swipe between relevant lists during review, return from Someday subject to five-task limit, every task can open its history.
+- App repository documentation inspected: https://github.com/asszem/mamegcsinalom/blob/master/README.md (daily lock, guest persistence, synchronization, import/export, installability); https://github.com/asszem/mamegcsinalom/blob/master/AGENTS.md (Vue/Vite, PHP/MariaDB, cache/outbox, transaction/version/idempotency architecture); https://github.com/asszem/mamegcsinalom/blob/master/package.json (dependencies and verification script definitions). These are documentation/configuration evidence, not an audit of implementation or passing tests. README may lag latest feature release.
+- Portfolio repository: https://github.com/asszem/projects/blob/main/README.md accessible, but describes /projects/ rather than requested /asszem/. Requested asszem/asszem README fetch failed. Confirm target checkout before editing. Layout is a proposed integration, not verified against current source.
+- Authenticated live browsing previously blocked by hosting. No new live screenshots captured. Current assets are cropped originals; no synthetic UI.
+- Pending: Today poster, portrait animation, full lifecycle screenshot, optional English screenshots, theme gallery and gesture recording. Technical claims specific to new lifecycle internals require local source verification. No efficacy or performance claims made.

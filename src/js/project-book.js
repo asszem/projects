@@ -237,8 +237,8 @@ function getProjectBookPage(slug, href) {
         .querySelector('.project-book-content');
     const nodes = [...template.content.cloneNode(true).children];
     for (const node of nodes) {
-      for (const element of [node, ...node.querySelectorAll('[href], [src], source[srcset]')]) {
-        for (const attribute of ['href', 'src', 'srcset']) {
+      for (const element of [node, ...node.querySelectorAll('[href], [src], [poster], source[srcset]')]) {
+        for (const attribute of ['href', 'src', 'poster', 'srcset']) {
           const value = element.getAttribute(attribute);
           if (value && !value.startsWith('#')) element.setAttribute(attribute, new URL(value, href).href);
         }
@@ -264,9 +264,14 @@ async function openProjectBook(card, page, href) {
   };
   projectBookDetail = card?.dataset.project ?? contactRoute;
   const reveal = () => {
-    if (href) history.pushState({ projectBookRoute: projectBookDetail }, '', href);
+    if (href) {
+      // Keep the dashboard's favicon URL stable when history changes the document URL.
+      const icon = document.querySelector('link[rel="icon"]');
+      if (icon) icon.href = icon.href;
+      history.pushState({ projectBookRoute: projectBookDetail }, '', href);
+    }
     showProjectBookDetail(page);
-    if (!card) detail.focus({ preventScroll: true });
+    detail.focus({ preventScroll: true });
   };
   if (!card?.offsetWidth || !canAnimateProjectBook()) {
     reveal();
@@ -300,6 +305,7 @@ async function closeProjectBook() {
   }
   const card = [...document.querySelectorAll('.project-grid > .project-card')]
     .find((candidate) => candidate.dataset.project === slug);
+  card?.querySelector('.project-detail-link')?.focus({ preventScroll: true });
   if (!card?.offsetWidth || !canAnimateProjectBook()) return;
 
   activeProjectBook = createProjectBook(card, detail, header, previousView);
@@ -318,7 +324,7 @@ document.addEventListener('click', async (event) => {
   if (event.target.closest('.subpage-header .back-link') && history.state?.projectBookRoute) {
     event.preventDefault();
     if (!projectBookBusy) {
-      if (projectBookDetail === contactRoute) projectBookDashboardScroll = { page: 0, board: 0 };
+      projectBookDashboardScroll = { page: 0, board: 0 };
       history.back();
     }
     return;

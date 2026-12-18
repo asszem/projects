@@ -1,0 +1,50 @@
+.detail-composed .detail-hero {
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.detail-media { margin: 0; min-width: 0; }
+.detail-hero > .detail-media { justify-self: center; width: 100%; }
+.detail-hero-portrait > .detail-media { max-width: 380px; }
+.detail-section-body > .detail-media { width: 100%; max-width: 480px; justify-self: center; }
+.detail-section-copy > .detail-media { max-width: 374px; margin-top: 1.25rem; }
+
+.detail-media-link { display: block; cursor: zoom-in; }
+.detail-media figcaption { margin-top: .5rem; color: var(--muted); font-size: .875rem; }
+.detail-composed .detail-media :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: var(--photo-radius, 0);
+}
+.detail-composed .detail-media video[hidden] { display: none; }
+.detail-video-play[hidden] { display: none; }
+
+.detail-image-dialog {
+  max-width: calc(100% - 1rem);
+  max-height: calc(100% - 1rem);
+  margin: auto;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--photo-radius, 0);
+  background: var(--panel);
+  color: var(--ink);
+}
+.detail-image-dialog::backdrop { background: rgb(0 0 0 / 80%); }
+.detail-image-dialog form { display: flex; justify-content: flex-end; margin-bottom: .75rem; }
+.detail-image-dialog .primary-button { margin: 0; cursor: pointer; }
+.detail-image-dialog img { display: block; max-width: 100%; max-height: 78dvh; margin-inline: auto; object-fit: contain; }
+
+@media (width > 43rem) {
+  .detail-composed .layout-image-left .detail-section-body > .detail-media { order: -1; }
+}
+
+@media (width <= 43rem), (width <= 56rem) and (hover: none) and (pointer: coarse) {
+  .detail-composed .detail-hero { grid-template-columns: minmax(0, 1fr); }
+  .detail-hero-portrait > .detail-media { max-width: 340px; }
+  .detail-composed .detail-section-body { grid-template-columns: minmax(0, 1fr); }
+  .detail-composed .layout-image-left .detail-section-body > .detail-media { order: 0; }
+}
+
+.detail-media-link[hidden] { display: none; }

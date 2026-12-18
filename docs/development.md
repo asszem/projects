@@ -111,7 +111,11 @@ alongside those sections.
 
 Name each project folder with a unique, stable, lowercase, hyphen-separated ID
 such as `ma-megcsinalom`. Add that ID to `projectOrder` and use the folder
-structure above. The ID determines the public page path `projects/<project-id>/`.
+structure above. A detail page lives at `<project-id>/` relative to the
+portfolio homepage, for example `/projects/ma-megcsinalom/` on GitHub Pages.
+The build redirects the former `projects/<project-id>/` relative routes.
+The IDs `contact`, `projects`, `assets`, and `src` are reserved.
+The back link targets the homepage. Its `#projects` anchor remains available.
 The build publishes artwork under `assets/projects/<project-id>/` and keeps the
 project JSON files in the source tree.
 
@@ -123,6 +127,44 @@ heading. Stacked sections and narrow screens show the text before the image.
 Use an empty `sections` array for a page
 without extra sections. Set the shared category, status, and summary visibility
 in the root `configuration/project-pages.json`.
+
+### Language-specific artwork
+
+Keep the shared file directly in `assets/screenshots/` or
+`assets/cover-images/`. To override it, add a file with the same filename
+and extension in that folder's `en/` or `hu/` subfolder. Keep the configured
+path pointing to the shared file. For example, an English version of
+`assets/screenshots/history.webp` goes in
+`assets/screenshots/en/history.webp`. Any language without an override
+uses the shared file. Create the language subfolders as needed.
+
+This applies to card covers, detail heroes, and section images. For composed
+media with different intrinsic dimensions, put `width` and `height` in the
+corresponding language's `page.media.<id>` entry. Update that entry's alt text
+and caption to describe the image visitors will see.
+
+### Composed detail pages
+
+Add `hero` to a project's `configuration/page.json` to enable the composed
+layout. Set `hero.orientation` to `portrait` or `landscape`, and
+`hero.poster` to an ID from the same file's `media` map. Each media entry
+contains a project-relative `image` under `assets/screenshots/` and its
+intrinsic pixel `width` and `height`. In each localized content file, set
+`page.introTitle`, `page.description`, `page.liveLabel`, the section copy,
+and `page.media.<id>.alt` with an optional `caption`.
+
+For image sections, reference the primary image with `media` and add a
+`supportingMedia` ID to place a second image below the copy. A section can
+show the same live-app link as the hero by setting `showLiveLink` to `true`.
+The URL comes from the project's `card.json`.
+
+Optionally add `hero.videoSources` with project-relative WebM or MP4 paths in
+`assets/` or `assets/screenshots/`. Add the files before referencing them.
+The poster is available immediately and stays visible when playback is
+unavailable or the visitor prefers reduced motion. Visitors can start playback
+manually. See Ma Megcsinálom's project configuration for a complete example.
+
+### Existing detail pages
 
 Set the project's `urlType` to `button` for the localized Open project label
 or `link` to label the same button with the URL without `https://`. The

@@ -1,6 +1,7 @@
 import { copyFile, cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { headerFilters, initialCardLoading, languages, photoRounding, projectCardOpeningAnimation, projectPage, profile, projects, showHeaderAvatar } from './js/load.mjs';
 
+import { composedDetail } from './pages/project-detail.mjs';
 import { contactPage, contactPath } from './pages/contact.mjs';
 import { copyText, escape, paragraph, plainText } from './pages/html.mjs';
 
@@ -18,10 +19,10 @@ function projectTitle(project, language) {
   return escape(project.title[language]);
 }
 
-function projectArt(project, base, isCard = false) {
+function projectArt(project, language, base, isCard = false) {
   const scaling = isCard ? project.scaling : project.pageScaling;
-  const image = isCard ? project.coverImage : project.heroImage;
-  const preview = isCard ? project.cardPreview : project.heroPreview;
+  const image = (isCard ? project.coverImage : project.heroImage)[language];
+  const preview = (isCard ? project.cardPreview : project.heroPreview)[language];
   const mobileArt = scaling === 'auto' && preview
     ? `${base}${escape(preview)}`
     : isCard && scaling === 'off' && 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
@@ -66,7 +67,7 @@ function header(language, base, path, project) {
 
   return `<header class="site-header">
     <div class="header-inner${path ? ' subpage-header' : ''}${project ? ' project-page-header' : ''}">
-${path ? `      ${projectsLink(language, base, isContact)}
+${path ? `      ${projectsLink(language, base)}
       <span class="header-title">${pageHeading}</span>` : avatar || copy ? `      <a class="header-identity" href="${contactHref}" data-contact-link aria-label="${identityLabel}">${avatar}${copy}</a>` : ''}
 ${filters ? `      ${filters}\n` : ''}      <nav class="header-nav" aria-label="${escape(words.navigation)}">
 ${isContact ? '' : `        <a href="${contactHref}"${path ? '' : ' data-contact-link'}>${escape(words.contact)}</a>\n`}        <div class="language-switch" role="group" aria-label="${escape(words.language)}">${localizedLinks}</div>
@@ -98,7 +99,7 @@ function projectCard(project, language, base) {
   const name = projectTitle(project, language);
   const featured = project.featured ? ' project-card-featured' : '';
   const badge = project.featured ? `      <span class="featured-badge">${escape(languages[language].featured)}</span>\n` : '';
-  const artwork = project.artworkPosition === 'none' ? '' : `      ${projectArt(project, base, true)}\n`;
+  const artwork = project.artworkPosition === 'none' ? '' : `      ${projectArt(project, language, base, true)}\n`;
   const filterAttributes = Object.keys(headerFilters)
     .filter((field) => headerFilters[field] && project[field][language] !== null)
     .map((field) => ` data-${field}="${escape(project[field][language])}"`).join('');
@@ -112,7 +113,7 @@ function projectCard(project, language, base) {
   return `<article class="project-card${featured} card-size-${project.cardSize} artwork-${project.artworkPosition}" data-project="${project.projectId}" data-initial-position="${project.initialPosition}"${filterAttributes}>
     <div class="card-main">
       <div class="card-content">
-${badge}        <h3><a class="project-detail-link" href="projects/${project.projectId}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">${name}</a></h3>
+${badge}        <h3><a class="project-detail-link" href="${project.projectId}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">${name}</a></h3>
 ${metadata}      </div>
       <div class="card-body">
 ${artwork}        <div class="card-summary">${paragraph(project.summary, language)}</div>
@@ -141,9 +142,8 @@ function homePage(language, base) {
   </main>`;
 }
 
-function projectsLink(language, base, isContact) {
-  const href = isContact ? base : `${base}#projects`;
-  return `<a class="back-link" href="${href}"><span aria-hidden="true">←</span>${escape(languages[language].allProjects)}</a>`;
+function projectsLink(language, base) {
+  return `<a class="back-link" href="${base}"><span aria-hidden="true">←</span>${escape(languages[language].allProjects)}</a>`;
 }
 
 function detailSection(section, language, base) {
@@ -159,12 +159,15 @@ function detailSection(section, language, base) {
     </section>`;
 }
 
-function detailContent(language, base, project) {
-  const words = languages[language];
-  const metadata = projectMetadata(project, language, {
+function detailMetadata(project, language) {
+  return projectMetadata(project, language, {
     category: projectPage.showCategory,
     status: projectPage.showStatus,
   }, 'detail');
+}
+
+function detailContent(language, base, project) {
+  const words = languages[language];
   const summary = projectPage.showSummary ? `        ${paragraph(project.summary, language, 'intro-copy')}
 ` : '';
   const urlLabel = project.urlType === 'link' ? projectUrlText(project.url) : words.open;
@@ -172,19 +175,19 @@ function detailContent(language, base, project) {
     <h1 class="detail-title">${projectTitle(project, language)}</h1>
     <div class="detail-hero">
       <div class="detail-intro">
-${metadata}        <section class="project-description" aria-labelledby="about-heading">
+${detailMetadata(project, language)}        <section class="project-description" aria-labelledby="about-heading">
           <h2 id="about-heading">${escape(words.about)}</h2>
           ${paragraph(project.description, language)}
         </section>
 ${summary}        <a class="primary-button" href="${escape(project.url)}"><span class="icon-link" aria-hidden="true"></span><span>${escape(urlLabel)}</span></a>
       </div>
-      ${projectArt(project, base)}
+      ${projectArt(project, language, base)}
     </div>
     ${project.sections.map((section) => detailSection(section, language, base)).join('\n    ')}`;
 }
 
 function detailPage(language, base, project) {
-  return `<main id="content" class="container detail-page" tabindex="-1">${detailContent(language, base, project)}
+  return `<main id="content" class="container detail-page" tabindex="-1">${project.detail ? composedDetail(project, language, base, detailMetadata(project, language)) : detailContent(language, base, project)}
   </main>`;
 }
 
@@ -200,8 +203,8 @@ function pageCopy(language, base, path, project) {
 }
 
 function projectBookTemplate(project, language) {
-  const path = `projects/${project.projectId}/`;
-  return pageTemplate('project-book-content', pageCopy(language, '../../', path, project));
+  const path = `${project.projectId}/`;
+  return pageTemplate('project-book-content', pageCopy(language, '../', path, project));
 }
 
 function pageTemplate(className, page) {
@@ -237,7 +240,9 @@ async function writePage(path = '', project) {
   <link rel="icon" href="${base}${escape(profile.avatar)}" type="image/webp">
   <link rel="stylesheet" href="${base}src/css/portfolio.css">${path ? '' : `
   <link rel="stylesheet" href="${base}src/css/project-layout.css">`}
-  <link id="mobile-styles" rel="stylesheet" href="${base}src/css/mobile.css" media="${mobileMedia}">
+${(!path || project?.detail) ? `  <link rel="stylesheet" href="${base}src/css/project-detail.css">
+  <script src="${base}src/js/project-detail.js" defer></script>
+` : ''}  <link id="mobile-styles" rel="stylesheet" href="${base}src/css/mobile.css" media="${mobileMedia}">
 ${path ? '' : `  <link rel="stylesheet" href="${base}src/css/card-artwork.css">
 `}  <script src="${base}src/js/galaxy.js" defer></script>
 ${path === contactPath ? '' : `  <script src="${base}src/js/project-book.js" defer></script>
@@ -274,4 +279,22 @@ await Promise.all([
     copyFile(new URL(`./js/${script}`, import.meta.url), new URL(`src/js/${script}`, outputRoot))
   )),
 ]);
-await Promise.all([writePage(), writePage(contactPath), ...projects.map((project) => writePage(`projects/${project.projectId}/`, project))]);
+async function writeProject(project) {
+  const { projectId } = project;
+  const legacy = new URL(`projects/${projectId}/`, outputRoot);
+  const destination = `../../${projectId}/`;
+  await Promise.all([writePage(`${projectId}/`, project), mkdir(legacy, { recursive: true })]);
+  await writeFile(new URL('index.html', legacy), `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url=${destination}">
+  <link rel="canonical" href="${escape(new URL(`${projectId}/`, socialPreview.siteUrl).href)}">
+  <title>${projectTitle(project, 'en')}</title>
+</head>
+<body><a href="${destination}">${projectTitle(project, 'en')}</a></body>
+</html>
+`);
+}
+
+await Promise.all([writePage(), writePage(contactPath), ...projects.map(writeProject)]);

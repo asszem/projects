@@ -135,7 +135,7 @@ export const profile = {
 const orderPath = 'configuration/main-page.json → projectOrder';
 const { projectOrder } = mainPageSettings;
 requireValue(Array.isArray(projectOrder), orderPath, 'an array of project IDs');
-const projectIds = new Set();
+const projectIds = new Set(['contact', 'projects', 'assets', 'src']);
 for (const [index, id] of projectOrder.entries()) {
   requireValue(typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && !projectIds.has(id), `${orderPath}[${index}]`, 'a unique lowercase hyphen-separated project ID such as ma-megcsinalom');
   projectIds.add(id);
@@ -155,11 +155,12 @@ async function loadProjectPage(file) {
     requireValue(sectionLayouts.includes(section.layout), `${sectionPath}.layout`, 'image-left, image-right, stacked, or text-only');
     sectionIds.add(id);
   }
-  return { urlType, sections: project.sections, image: project.image, scaling: imageScaling(project.scaling, `${path}scaling`) };
+  return { urlType, hero: project.hero, media: project.media, sections: project.sections, image: project.image, scaling: imageScaling(project.scaling, `${path}scaling`) };
 }
 
-async function validateImage(image, field, projectDirectory) {
-  const directory = 'assets/screenshots/';
+async function validateImage(image, field, projectDirectory, allowCover = false) {
+  const directory = allowCover && typeof image === 'string' && image.startsWith('assets/cover-images/')
+    ? 'assets/cover-images/' : 'assets/screenshots/';
   requireValue(
     typeof image === 'string' && image.startsWith(directory) &&
       /^[\w.-]+\.(?:png|jpe?g|webp|avif|svg|gif)$/i.test(image.slice(directory.length)),
@@ -168,6 +169,90 @@ async function validateImage(image, field, projectDirectory) {
   await access(new URL(`../../${projectDirectory}/${image}`, import.meta.url)).catch((error) => {
     throw new Error(`${field}: ${error.message}`, { cause: error });
   });
+}
+
+async function localizedImage(image, locale, projectDirectory, publicAsset) {
+  const slash = image.lastIndexOf('/');
+  const candidate = `${image.slice(0, slash)}/${locale}/${image.slice(slash + 1)}`;
+  try {
+    await access(new URL(`../../${projectDirectory}/${candidate}`, import.meta.url));
+    return publicAsset(candidate);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return publicAsset(image);
+  }
+}
+
+async function loadDetailMedia(hero, media, sections, copies, pageFile, projectDirectory, publicAsset) {
+  if (hero === undefined) return null;
+  const path = `${pageFile} → `;
+  requireValue(['portrait', 'landscape'].includes(hero?.orientation), `${path}hero.orientation`, 'portrait or landscape');
+  requireValue(media && typeof media === 'object' && !Array.isArray(media), `${path}media`, 'a media map');
+  const images = new Map(await Promise.all(Object.entries(media).map(async ([id, item]) => {
+    const field = `${path}media.${id}`;
+    await validateImage(item?.image, `${field}.image`, projectDirectory);
+    for (const dimension of ['width', 'height']) {
+      requireValue(Number.isInteger(item[dimension]) && item[dimension] > 0, `${field}.${dimension}`, 'a positive integer');
+    }
+    const localized = Object.fromEntries(await Promise.all(Object.entries(copies).map(async ([locale, copy]) => {
+      const words = copy.page?.media?.[id];
+      validateText(words?.alt, `${field}.${locale}.alt`);
+      if (words.caption !== undefined) validateText(words.caption, `${field}.${locale}.caption`);
+      const image = await localizedImage(item.image, locale, projectDirectory, publicAsset);
+      const hasVariant = image !== publicAsset(item.image);
+      const width = hasVariant ? words.width ?? item.width : item.width;
+      const height = hasVariant ? words.height ?? item.height : item.height;
+      requireValue([width, height].every((value) => Number.isInteger(value) && value > 0),
+        `${field}.${locale}`, 'positive integer image dimensions');
+      return [locale, { ...words, image, width, height }];
+    })));
+    return [id, localized];
+  })));
+  const resolve = (id, field) => {
+    requireValue(images.has(id), `${path}${field}`, 'a declared media ID');
+    return images.get(id);
+  };
+  const poster = resolve(hero.poster, 'hero.poster');
+  requireValue(Object.values(poster).every(({ width, height }) => hero.orientation === (height > width ? 'portrait' : 'landscape')),
+    `${path}hero.poster`, 'an image matching the hero orientation');
+  const sources = hero.videoSources ?? [];
+  requireValue(Array.isArray(sources), `${path}hero.videoSources`, 'an array of video paths');
+  const videoSources = await Promise.all(sources.map(async (source, index) => {
+    const field = `${path}hero.videoSources[${index}]`;
+    requireValue(typeof source === 'string' && /^assets\/(?:screenshots\/)?[\w.-]+\.(?:webm|mp4)$/i.test(source),
+      field, 'a WebM or MP4 path under assets or assets/screenshots');
+    await access(new URL(`../../${projectDirectory}/${source}`, import.meta.url)).catch((error) => {
+      throw new Error(`${field}: ${error.message}`, { cause: error });
+    });
+    return { url: publicAsset(source), type: source.toLowerCase().endsWith('.webm') ? 'video/webm' : 'video/mp4' };
+  }));
+  for (const [locale, copy] of Object.entries(copies)) {
+    validateText(copy.page?.introTitle, `${pageFile} → ${locale} introTitle`);
+    validateText(copy.page?.liveLabel, `${pageFile} → ${locale} liveLabel`);
+    for (const { id } of sections) {
+      validateText(copy.page?.sections?.[id]?.title, `${pageFile} → ${locale} sections.${id}.title`);
+      validateParagraphs(copy.page?.sections?.[id]?.text, `${pageFile} → ${locale} sections.${id}.text`);
+    }
+  }
+  return {
+    orientation: hero.orientation,
+    poster,
+    videoSources,
+    labels: Object.fromEntries(Object.entries(copies).map(([locale, { page }]) => (
+      [locale, { introTitle: page.introTitle, liveLabel: page.liveLabel }]
+    ))),
+    sections: sections.map(({ id, media, supportingMedia, layout, showLiveLink }) => {
+      requireValue(showLiveLink === undefined || typeof showLiveLink === 'boolean',
+        `${path}sections.${id}.showLiveLink`, 'a boolean');
+      requireValue((layout === 'text-only') === (media === undefined) && (media !== undefined || supportingMedia === undefined),
+        `${path}sections.${id}.media`, 'a primary image for media layouts and no images for text-only layouts');
+      return {
+        media: media === undefined ? null : resolve(media, `sections.${id}.media`),
+        supportingMedia: supportingMedia === undefined ? null : resolve(supportingMedia, `sections.${id}.supportingMedia`),
+        showLiveLink,
+      };
+    }),
+  };
 }
 
 async function loadSectionCopy(section, path, projectDirectory) {
@@ -203,7 +288,7 @@ export const projects = await Promise.all(projectOrder.map(async (projectId) => 
   const path = `${cardFile} → `;
   const copyDirectory = `${projectDirectory}/content`;
   const pageFile = `${projectDirectory}/configuration/page.json`;
-  const [project, { urlType, sections: sectionSettings, image: heroImagePath, scaling: pageScaling }, english, hungarian] = await Promise.all([
+  const [project, { urlType, sections: sectionSettings, image: heroImagePath, scaling: pageScaling, hero, media }, english, hungarian] = await Promise.all([
     readJson(cardFile),
     loadProjectPage(pageFile),
     readJson(`${copyDirectory}/en.json`),
@@ -232,10 +317,14 @@ export const projects = await Promise.all(projectOrder.map(async (projectId) => 
   );
   const assetDirectory = `${projectDirectory}/assets`;
   const publicAsset = (path) => `assets/projects/${projectId}/${path.slice('assets/'.length)}`;
-  if (project.image !== undefined) await validateImage(project.image, `${path}image`, projectDirectory);
-  if (heroImagePath !== undefined) await validateImage(heroImagePath, `${pageFile} → image`, projectDirectory);
-  const coverImage = publicAsset(project.image ?? `assets/cover-images/${await findCoverImage(`${assetDirectory}/cover-images`)}`);
-  const heroImage = heroImagePath === undefined ? coverImage : publicAsset(heroImagePath);
+  if (project.image !== undefined) await validateImage(project.image, `${path}image`, projectDirectory, true);
+  if (heroImagePath !== undefined) await validateImage(heroImagePath, `${pageFile} → image`, projectDirectory, true);
+  const coverPath = project.image ?? `assets/cover-images/${await findCoverImage(`${assetDirectory}/cover-images`)}`;
+  const resolveArtwork = (image) => Promise.all(['en', 'hu'].map(async (locale) => (
+    [locale, await localizedImage(image, locale, projectDirectory, publicAsset)]
+  ))).then(Object.fromEntries);
+  const coverImage = await resolveArtwork(coverPath);
+  const heroImage = heroImagePath === undefined ? coverImage : await resolveArtwork(heroImagePath);
   const artworkPreview = await access(new URL(`../../${assetDirectory}/preview.webp`, import.meta.url)).then(
     () => publicAsset('assets/preview.webp'),
     (error) => {
@@ -254,17 +343,19 @@ export const projects = await Promise.all(projectOrder.map(async (projectId) => 
   validateText(english?.['project-title'], `${copyDirectory}/en.json → project-title`);
   validateText(hungarian?.['project-title'], `${copyDirectory}/hu.json → project-title`);
 
-  const sections = await Promise.all(sectionSettings.map(async ({ id, layout }) => {
+  const detail = await loadDetailMedia(hero, media, sectionSettings, { en: english, hu: hungarian }, pageFile, projectDirectory, publicAsset);
+  const sections = await Promise.all(sectionSettings.map(async ({ id, layout }, index) => {
     const [enSection, huSection] = await Promise.all(Object.entries({ en: english, hu: hungarian }).map(([locale, copy]) => (
       loadSectionCopy(copy.page?.sections?.[id], `${copyDirectory}/${locale}.json → page.sections.${id}`, projectDirectory)
     )));
     const fallback = placeholders.sections[layout];
     return {
       layout,
+      ...detail?.sections[index],
       title: { en: enSection.title ?? fallback.en.title, hu: huSection.title ?? fallback.hu.title },
       images: {
-        en: enSection.image ? publicAsset(enSection.image) : coverImage,
-        hu: huSection.image ? publicAsset(huSection.image) : coverImage,
+        en: enSection.image ? await localizedImage(enSection.image, 'en', projectDirectory, publicAsset) : coverImage.en,
+        hu: huSection.image ? await localizedImage(huSection.image, 'hu', projectDirectory, publicAsset) : coverImage.hu,
       },
       alt: { en: enSection.alt, hu: huSection.alt },
       scaling: {
@@ -285,9 +376,14 @@ export const projects = await Promise.all(projectOrder.map(async (projectId) => 
     statusDisplay,
     coverImage,
     heroImage,
-    cardPreview: project.image === undefined ? artworkPreview : null,
-    heroPreview: heroImagePath === undefined && project.image === undefined ? artworkPreview : null,
+    cardPreview: Object.fromEntries(Object.entries(coverImage).map(([locale, image]) => [
+      locale, project.image === undefined && image === publicAsset(coverPath) ? artworkPreview : null,
+    ])),
+    heroPreview: Object.fromEntries(Object.entries(heroImage).map(([locale, image]) => [
+      locale, heroImagePath === undefined && project.image === undefined && image === publicAsset(coverPath) ? artworkPreview : null,
+    ])),
     urlType,
+    detail,
     sections,
     title: { en: english['project-title'], hu: hungarian['project-title'] },
     category: localizedCopy('category', { en: english.category ?? null, hu: hungarian.category ?? null }, null, validateText, copyDirectory),

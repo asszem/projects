@@ -1,0 +1,19 @@
+# Codex implementation prompt
+
+Implement the flagship Ma Megcsinálom project detail page using this package. Read the portfolio's AGENTS.md and applicable shared skills first. Inspect existing project data, routing, localization, design tokens, deployment base path and detail placeholders. Confirm the correct repository locally: the requested public URL is https://asszem.github.io/asszem/#projects; a separate accessible repository `asszem/projects` documents https://asszem.github.io/projects/. Do not assume they are interchangeable.
+
+## Phase 1 — discovery and plan
+Report the current architecture, existing reusable components, proposed file changes, conflicts and missing assets. Inspect the local mamegcsinalom checkout if available, read-only, to verify the latest task lifecycle implementation and English UI terminology. Do not copy private source into the public portfolio. Wait for approval before implementation.
+
+## Phase 2 — implementation
+Use the approved bilingual content and manifest. Integrate with existing project cards and detail routing; preserve other projects and landing-page appearance. Use the existing language mechanism and theme tokens. Prefer configuration-driven reusable detail components over a hardcoded project page. Keep source files around 500 lines or less; follow existing src/assets/config conventions. No new framework or dependencies unless justified and approved.
+
+Desktop: intro and CTA left, portrait hero right (roughly 55/45 split, portrait media max width 340–400px). Use generous spacing and existing typography. Mobile: stack intro then hero, media width min(100%, 340px), no horizontal overflow. Hero must accept portrait or landscape media via config, with poster and optional WebM/MP4 sources. For video use muted, playsinline, loop, and autoplay only when reduced motion is not requested; offer pause/play and poster fallback. Never load nonexistent media. Use the supplied lifecycle preview as interim poster, with accurate alt text; replace later with Today poster and animation without layout changes.
+
+After hero: philosophy text; flagship lifecycle feature with tall screenshot on left and text/statistics crop on right; Today/Someday feature with medium portrait; daily review and history in alternating media/text rows; personalization and engineering sections; closing journey and live-app CTA. Omit missing gallery assets until supplied. On small screens stack in reading order. Preserve image aspect ratios and avoid cropping UI content. Use explicit dimensions, responsive image sizing, lazy loading below fold, keyboard-accessible click-to-enlarge dialog with focus return and Escape. Use descriptive localized alt text. Keep screenshot captions truthful. Do not artificially translate or redraw UI. Do not add a public link to the private app repository.
+
+## Phase 3 — verification
+Run the repository's applicable build, lint and tests; verify both locales, supported themes, 320/390/768/1440px widths, navigation and direct refresh under the GitHub Pages base path. Verify keyboard interaction, reduced-motion fallback, no broken asset URLs, no overflow and no console errors. Capture desktop and mobile previews. Report exact commands and results, remaining assets and any deviations. Wait for user acceptance. No git write operations, commits, pushes or deployment; user handles these.
+
+## Future media capture
+Use a local seeded demo or approved live demo account; avoid modifying production data. Capture consistent 390x844 or comparable mobile viewport, clean English and Hungarian UI where practical, and a complete lifecycle via the scroll container's full content (do not stitch misleading states). Record 6–12 seconds of actual Today text animation, no credentials or private data. Encode WebM and MP4, provide static poster; target a small web-friendly payload. Capture themes and swipe sequence only if they add information. Update manifest and captions after replacement.

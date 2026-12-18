@@ -1,0 +1,150 @@
+{
+  "projectId": "mamegcsinalom",
+  "liveUrl": "https://mamegcsinalom.hu/",
+  "content": {
+    "en": "content/en.md",
+    "hu": "content/hu.md"
+  },
+  "hero": {
+    "orientation": "portrait",
+    "poster": "task-lifecycle-preview",
+    "videoSources": [],
+    "futurePoster": "today",
+    "futureVideoSources": [
+      "hero-mobile-webm",
+      "hero-mobile-mp4"
+    ]
+  },
+  "sections": [
+    {
+      "id": "philosophy",
+      "layout": "text"
+    },
+    {
+      "id": "lifecycle",
+      "layout": "media-left",
+      "media": [
+        "task-lifecycle-preview",
+        "task-lifecycle-summary"
+      ],
+      "futureMedia": [
+        "task-lifecycle-full"
+      ]
+    },
+    {
+      "id": "today-someday",
+      "layout": "media-right",
+      "media": [
+        "someday"
+      ],
+      "futureMedia": [
+        "today"
+      ]
+    },
+    {
+      "id": "review",
+      "layout": "media-left",
+      "media": [
+        "daily-review"
+      ]
+    },
+    {
+      "id": "history",
+      "layout": "media-right",
+      "media": [
+        "history"
+      ]
+    },
+    {
+      "id": "personality",
+      "layout": "text",
+      "futureMedia": [
+        "themes",
+        "swipe-sequence"
+      ]
+    },
+    {
+      "id": "engineering",
+      "layout": "text"
+    },
+    {
+      "id": "journey",
+      "layout": "text"
+    }
+  ],
+  "assets": {
+    "task-lifecycle-preview": {
+      "path": "assets/task-lifecycle-preview.webp",
+      "width": 404,
+      "height": 877,
+      "locale": "hu",
+      "status": "available",
+      "alt": {
+        "en": "Task journal showing released status and a partial timeline",
+        "hu": "Feladatnapló elengedett állapottal és részleges idővonallal"
+      }
+    },
+    "someday": {
+      "path": "assets/someday.webp",
+      "width": 402,
+      "height": 875,
+      "locale": "hu",
+      "status": "available",
+      "alt": {
+        "en": "Deferred tasks with waiting times",
+        "hu": "Félretett feladatok várakozási idővel"
+      }
+    },
+    "history": {
+      "path": "assets/history.webp",
+      "width": 403,
+      "height": 875,
+      "locale": "hu",
+      "status": "available",
+      "alt": {
+        "en": "Historical tasks grouped by day",
+        "hu": "Korábbi feladatok napok szerint"
+      }
+    },
+    "task-lifecycle-summary": {
+      "path": "assets/task-lifecycle-summary.webp",
+      "width": 374,
+      "height": 153,
+      "locale": "hu",
+      "status": "available",
+      "alt": {
+        "en": "Task summary: 11 days and two returns",
+        "hu": "Feladatösszesítő: 11 nap és két visszahozás"
+      }
+    },
+    "daily-review": {
+      "path": "assets/daily-review.webp",
+      "width": 404,
+      "height": 877,
+      "locale": "hu",
+      "status": "available",
+      "alt": {
+        "en": "Yesterday review with carryover, defer and release actions",
+        "hu": "Tegnapi áttekintés újravállalási, halasztási és elengedési lehetőségekkel"
+      }
+    },
+    "today": {
+      "status": "pending"
+    },
+    "hero-mobile-webm": {
+      "status": "pending"
+    },
+    "hero-mobile-mp4": {
+      "status": "pending"
+    },
+    "task-lifecycle-full": {
+      "status": "pending"
+    },
+    "themes": {
+      "status": "pending"
+    },
+    "swipe-sequence": {
+      "status": "pending"
+    }
+  }
+}

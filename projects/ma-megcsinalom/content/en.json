@@ -6,27 +6,83 @@
     "summary": "I'll Do It Today! is a simple app for staying focused each day. Unlike traditional to-do apps, it deliberately limits you to five tasks a day.\n\nOnce you decide which tasks to commit to for the day, you lock the list and can no longer edit it until the next day.\n\nThis keeps your most important tasks in focus. The next day, you can reopen the list, add new tasks, or carry over tasks from earlier days.\n\nI'll Do It Today! is a simple, effective tool for improving your daily focus and productivity."
   },
   "page": {
+    "introTitle": "From intention to commitment",
     "description": [
-      "This description is about the project. It can be longer, even several paragraphs. You can explain why you made the project, what technologies you used, and share any other interesting details."
+      "A mindful productivity app that turns a short daily plan into a meaningful personal commitment. Its latest evolution connects today's priorities with future intentions and a visual record of every task's journey."
     ],
+    "liveLabel": "Open the live app",
     "sections": {
-      "guest-task-board": {
-        "title": "Guest daily plan",
+      "philosophy": {
+        "title": "Making fewer commitments",
         "text": [
-          "The guest view opens on the daily plan with a task field and bottom navigation for the plan and history."
-        ],
-        "image": "assets/screenshots/guest-task-board_sectionStacked.png",
-        "alt": "Guest task field and bottom navigation.",
-        "scaling": "auto"
+          "A growing backlog can make it difficult to decide what genuinely matters today. I'll Do It Today! introduces a deliberate constraint: a maximum of five daily tasks. Once the plan is locked, task names stay fixed, while users can complete or reopen tasks. The design encourages realistic expectations and a sense of commitment to the day."
+        ]
       },
-      "planner-onboarding": {
-        "title": "Daily planning walkthrough",
+      "lifecycle": {
+        "title": "Every task has a story",
         "text": [
-          "The onboarding cards explain how to choose priorities and lock in the daily plan."
-        ],
-        "image": "assets/screenshots/planner-onboarding_sectionStacked.png",
-        "alt": "Onboarding card about choosing daily priorities.",
-        "scaling": "auto"
+          "A dedicated task journal reconstructs the recorded lifecycle of an individual task as a chronological flowchart. Creation, postponement, renewed commitments and eventual resolution become visible steps in its journey. Summary statistics show its current status, creation date, elapsed days and return count. Previous and next controls support exploration of other task journals.",
+          "The journal offers an opportunity to reflect on patterns of postponement and changing priorities. The illustrated example, Complex Task Lifecycle, was eventually released after 11 days and two returns."
+        ]
+      },
+      "today-someday": {
+        "title": "Today and Someday",
+        "text": [
+          "Today holds up to five immediate commitments. Someday gives future intentions a dedicated space, showing how long each task has been waiting. Swipe gestures make it easy to reconsider priorities and bring a deferred task back into today's plan when the plan is open and capacity permits."
+        ]
+      },
+      "review": {
+        "title": "A conscious daily review",
+        "text": [
+          "Unfinished tasks from yesterday can be brought forward, deferred or deliberately released. Individual gestures and bulk actions make the review efficient. Letting go is a meaningful outcome when an earlier intention no longer deserves attention."
+        ]
+      },
+      "history": {
+        "title": "A history with context",
+        "text": [
+          "The historical overview groups previous outcomes by day, distinguishing completed, deferred and released tasks. Transition counts add context, and individual entries open their task journals. The history becomes a personal record of decisions and accomplishments."
+        ]
+      },
+      "personality": {
+        "title": "Productivity with personality",
+        "text": [
+          "A mobile-first interface combines animated text decorations, gesture-based interactions and configurable visual and audio feedback. Colour themes, motivational styles, sound themes and Hungarian and English language options let users personalize their experience."
+        ]
+      },
+      "engineering": {
+        "title": "Engineering the experience",
+        "text": [
+          "The application uses Vue 3 and Vite for its mobile-first PWA frontend, with PHP and MariaDB supporting signed-in state. Guests can keep their plans in the browser; signed-in users can synchronize across devices. The documented architecture includes a browser cache and retry outbox, version checks, transactional operations and idempotent client mutation retries. The repository provides targeted verification scripts for state transitions, synchronization, conflict handling and portable data operations.",
+          "The task journal adds an interesting engineering challenge: preserving task identity across days and translating recorded transitions into a readable visual history."
+        ]
+      },
+      "journey": {
+        "title": "An evolving product",
+        "text": [
+          "The project began with a focused idea about daily commitments and has grown into a system for managing intentions over time. Its development reflects my approach to AI-enabled product engineering: establish a clear product philosophy, build a working experience and expand its capabilities while preserving the simplicity of the core routine."
+        ]
+      }
+    },
+    "media": {
+      "task-lifecycle-preview": {
+        "alt": "Task journal showing released status and a partial timeline",
+        "caption": "Hungarian UI"
+      },
+      "someday": {
+        "alt": "Deferred tasks with waiting times",
+        "caption": "Hungarian UI"
+      },
+      "history": {
+        "alt": "Historical tasks grouped by day",
+        "caption": "Hungarian UI"
+      },
+      "task-lifecycle-summary": {
+        "alt": "Task summary: 11 days and two returns",
+        "caption": "Hungarian UI"
+      },
+      "daily-review": {
+        "alt": "Yesterday review with carryover, defer and release actions",
+        "caption": "Hungarian UI"
       }
     }
   }

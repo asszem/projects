@@ -1,15 +1,74 @@
 {
-  "urlType": "link",
+  "hero": {
+    "orientation": "portrait",
+    "poster": "task-lifecycle-preview",
+    "videoSources": []
+  },
+  "media": {
+    "task-lifecycle-preview": {
+      "image": "assets/screenshots/task-lifecycle-preview.webp",
+      "width": 404,
+      "height": 877
+    },
+    "someday": {
+      "image": "assets/screenshots/someday.webp",
+      "width": 402,
+      "height": 875
+    },
+    "history": {
+      "image": "assets/screenshots/history.webp",
+      "width": 403,
+      "height": 875
+    },
+    "task-lifecycle-summary": {
+      "image": "assets/screenshots/task-lifecycle-summary.webp",
+      "width": 374,
+      "height": 153
+    },
+    "daily-review": {
+      "image": "assets/screenshots/daily-review.webp",
+      "width": 404,
+      "height": 877
+    }
+  },
   "sections": [
     {
-      "id": "guest-task-board",
-      "layout": "stacked"
+      "id": "philosophy",
+      "layout": "text-only"
     },
     {
-      "id": "planner-onboarding",
-      "layout": "stacked"
+      "id": "lifecycle",
+      "layout": "image-left",
+      "media": "task-lifecycle-preview",
+      "supportingMedia": "task-lifecycle-summary"
+    },
+    {
+      "id": "today-someday",
+      "layout": "image-right",
+      "media": "someday"
+    },
+    {
+      "id": "review",
+      "layout": "image-left",
+      "media": "daily-review"
+    },
+    {
+      "id": "history",
+      "layout": "image-right",
+      "media": "history"
+    },
+    {
+      "id": "personality",
+      "layout": "text-only"
+    },
+    {
+      "id": "engineering",
+      "layout": "text-only"
+    },
+    {
+      "id": "journey",
+      "layout": "text-only",
+      "showLiveLink": true
     }
-  ],
-  "scaling": "auto",
-  "image": "assets/screenshots/guest-task-board_detailHero.png"
+  ]
 }
