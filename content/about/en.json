@@ -1,0 +1,40 @@
+[
+  {
+    "title": "A brief introduction",
+    "paragraphs": [
+      "I've never enjoyed software development as much as I do today. AI has opened up creative possibilities I never dreamed of.",
+      "I like writing code, but as a self-taught developer, I never felt I was particularly good at it. I reached my limits fairly quickly, when the work a project needed outweighed the joy of seeing it through.",
+      "AI fills that gap for me. It feels like leading a team of professional developers who can work in any language and take on any task. My job is to make the most of that expertise and bring what I had in mind to life."
+    ]
+  },
+  {
+    "title": "How I became a developer",
+    "paragraphs": [
+      "I trained as a psychologist and worked as a school psychologist for a few years. Even then, I built myself a PHP site to help enter and analyze data from sociometric assessments. I kept the source code on a CD that has since gone missing. GitHub didn't exist yet, and I'd love to see that old code again for nostalgia's sake.",
+      "After our first child was born, I realized we couldn't make a living on my salary as a public-sector psychologist, so I moved into the private sector. I spent years working in product development at a training company and then became a Scrum Master at a startup. That's where I first met working developers, fell in love with Vim, and realized software development was what really interested me.",
+      "That led to my current job at a large multinational, with all the good and bad that comes with it. My first job was making sure internal applications met compliance requirements. I was much more interested in how they worked, so I moved into software testing as soon as I had the chance.",
+      "I started learning Java to write automated end-to-end tests, and I became increasingly interested in development itself. For a while, I worked half as a tester and half as a developer. Eventually, development became my full-time role. In time, I was the only Java developer left on the project. I looked after the application's frontend and backend, then handled its cloud migration, which also gave me plenty of DevOps work.",
+      "As the legacy application approached the end of its life, I joined the team building its replacement. We use more modern technologies there, and that's when I started learning Angular for frontend development.",
+      "Around the same time, AI began finding its way into software development. At first, it was a VS Code extension that completed code and occasionally made a pretty good suggestion. It was nice to have.",
+      "Later came a version that integrated more deeply with VS Code, could understand the whole codebase, and could handle increasingly complex tasks. At first, I asked questions in the chat window and incorporated the parts of its answers that seemed right. Later, I started handing off small tasks. Today, it does most of the implementation, and I review the results.",
+      "When I started writing automated tests, it took about six months before we could run them through the application for the first time. We had to come up with all sorts of XPath tricks for the locators because the code followed no conventions. Several of us worked on it, and even later, a single test scenario could take weeks to develop.",
+      "Today, AI built the whole framework in an afternoon, designed a minimal set of tests, and can turn the step definitions from automatically recorded browser clicks into Gherkin with one prompt. To me, that's magic."
+    ]
+  },
+  {
+    "title": "My relationship with AI",
+    "paragraphs": [
+      "AI is an enormous help and relief. It codes faster and better than I do, and it can keep track of more considerations than would even occur to me. I make mistakes and misunderstand things, and AI sometimes hallucinates. I'm fine with that.",
+      "I'm ultimately responsible for what I put out into the world. I may trust AI with the implementation, but I need to be able to judge for myself whether the result works the way I want it to. With that arrangement, I can finally focus on what I really love doing, which is creating.",
+      "My creative process unfolds as I work with what's already there. I see how something works and start thinking about what else I could change. I follow the flow as ideas take shape. The best moments are when I throw out ideas and AI brings them to life almost as fast as I can think of them. Those are my creative spikes.",
+      "Afterward, I still do my homework and check things systematically. I check how accurately the specification captures the need and how closely the finished behavior follows the specification."
+    ]
+  },
+  {
+    "title": "About the projects",
+    "paragraphs": [
+      "I build these projects as a hobby. Sometimes, especially with games, making something is the whole point. Even if I never finish a game, the time I spent building it was what I wanted out of it. Other projects are things I actually use, like the Ma Megcsinálom! to-do app, JSON Explorer, and this very site.",
+      "I built the Féltékenység site for people attending a talk I gave about jealousy and for anyone else dealing with it. It felt fantastic to put it together from scratch in two days. The content drew on years of experience, which helped me know what to ask AI and how to check its answers. I left the technical implementation entirely to AI."
+    ]
+  }
+]

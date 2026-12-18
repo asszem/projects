@@ -32,7 +32,7 @@ function imageScaling(value = 'auto', path) {
   return value;
 }
 
-const labels = ['featured', 'portfolio', 'projects', 'noFilteredProjects', 'allProjects', 'open', 'about', 'contact', 'navigation', 'language', 'skip',
+const labels = ['featured', 'portfolio', 'projects', 'noFilteredProjects', 'allProjects', 'open', 'about', 'aboutMe', 'contact', 'navigation', 'language', 'skip',
   'spreadCards', 'stacked', 'circle', 'resetPositions'];
 const [profileCard, placeholders, headerSettings, mainPageSettings, projectPageSettings, en, hu] = await Promise.all(
   ['configuration/profile-card.json', 'configuration/placeholders.json',
@@ -135,7 +135,7 @@ export const profile = {
 const orderPath = 'configuration/main-page.json → projectOrder';
 const { projectOrder } = mainPageSettings;
 requireValue(Array.isArray(projectOrder), orderPath, 'an array of project IDs');
-const projectIds = new Set(['contact', 'projects', 'assets', 'src']);
+const projectIds = new Set(['about', 'contact', 'projects', 'assets', 'src']);
 for (const [index, id] of projectOrder.entries()) {
   requireValue(typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && !projectIds.has(id), `${orderPath}[${index}]`, 'a unique lowercase hyphen-separated project ID such as ma-megcsinalom');
   projectIds.add(id);

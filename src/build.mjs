@@ -2,6 +2,7 @@ import { copyFile, cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/p
 import { headerFilters, initialCardLoading, languages, photoRounding, projectCardOpeningAnimation, projectPage, profile, projects, showHeaderAvatar } from './js/load.mjs';
 
 import { composedDetail } from './pages/project-detail.mjs';
+import { aboutPage, aboutPath } from './pages/about.mjs';
 import { contactPage, contactPath } from './pages/contact.mjs';
 import { copyText, escape, paragraph, plainText } from './pages/html.mjs';
 
@@ -42,6 +43,13 @@ function projectFilters(language) {
   return rows ? `<div class="header-filters">${rows}</div>` : '';
 }
 
+function pageHeading(language, path) {
+  const words = languages[language];
+  if (path === aboutPath) return words.aboutMe;
+  if (path === contactPath) return words.contact;
+  return words.portfolio;
+}
+
 function header(language, base, path, project) {
   const words = languages[language];
   const { title, subtitle, quote } = words.header;
@@ -55,9 +63,9 @@ function header(language, base, path, project) {
     : '';
   const copy = heading ? `<div class="header-copy">${heading}</div>` : '';
   const isContact = path === contactPath;
-  const pageHeading = project ? projectTitle(project, language) : isContact ? escape(words.contact) : '';
+  const headingLabel = project ? projectTitle(project, language) : escape(pageHeading(language, path));
   const contactHref = `${base}${contactPath}`;
-  const identityLabel = escape(`${words.contact} · ${words.name}`);
+  const identityLabel = escape(`${words.aboutMe} · ${words.name}`);
   const filters = path ? '' : projectFilters(language);
   const localizedLinks = Object.keys(languages).map((locale) => {
     const label = locale === 'en' ? 'English' : 'Magyar';
@@ -68,7 +76,7 @@ function header(language, base, path, project) {
   return `<header class="site-header">
     <div class="header-inner${path ? ' subpage-header' : ''}${project ? ' project-page-header' : ''}">
 ${path ? `      ${projectsLink(language, base)}
-      <span class="header-title">${pageHeading}</span>` : avatar || copy ? `      <a class="header-identity" href="${contactHref}" data-contact-link aria-label="${identityLabel}">${avatar}${copy}</a>` : ''}
+      <span class="header-title">${headingLabel}</span>` : avatar || copy ? `      <a class="header-identity" href="${base}${aboutPath}" aria-label="${identityLabel}">${avatar}${copy}</a>` : ''}
 ${filters ? `      ${filters}\n` : ''}      <nav class="header-nav" aria-label="${escape(words.navigation)}">
 ${isContact ? '' : `        <a href="${contactHref}"${path ? '' : ' data-contact-link'}>${escape(words.contact)}</a>\n`}        <div class="language-switch" role="group" aria-label="${escape(words.language)}">${localizedLinks}</div>
       </nav>
@@ -191,14 +199,20 @@ function detailPage(language, base, project) {
   </main>`;
 }
 
+function standalonePage(language, base, path) {
+  if (path === aboutPath) return aboutPage(language, base);
+  if (path === contactPath) return contactPage(language, base);
+  return homePage(language, base);
+}
+
 function pageCopy(language, base, path, project) {
   const words = languages[language];
-  const title = project ? `${project.title[language]} · ${words.name}` : `${words.name} · ${path === contactPath ? words.contact : words.portfolio}`;
+  const title = project ? `${project.title[language]} · ${words.name}` : `${words.name} · ${pageHeading(language, path)}`;
   const description = (project ? plainText(copyText(project.summary, language)) : words.meta)
     .replace(/\s+/g, ' ').trim();
   const body = `<a class="skip-link" href="#content">${escape(words.skip)}</a>
   ${header(language, base, path, project)}
-  ${project ? detailPage(language, base, project) : path === contactPath ? contactPage(language, base) : homePage(language, base)}`;
+  ${project ? detailPage(language, base, project) : standalonePage(language, base, path)}`;
   return { title, description, body };
 }
 
@@ -245,7 +259,7 @@ ${(!path || project?.detail) ? `  <link rel="stylesheet" href="${base}src/css/pr
 ` : ''}  <link id="mobile-styles" rel="stylesheet" href="${base}src/css/mobile.css" media="${mobileMedia}">
 ${path ? '' : `  <link rel="stylesheet" href="${base}src/css/card-artwork.css">
 `}  <script src="${base}src/js/galaxy.js" defer></script>
-${path === contactPath ? '' : `  <script src="${base}src/js/project-book.js" defer></script>
+${path && !project ? '' : `  <script src="${base}src/js/project-book.js" defer></script>
 `}${path ? '' : `  <script src="${base}src/js/project-layout.js" defer></script>
   <script src="${base}src/js/dashboard.js" defer></script>
   <script src="${base}src/js/project-filters.js" defer></script>`}
@@ -297,4 +311,4 @@ async function writeProject(project) {
 `);
 }
 
-await Promise.all([writePage(), writePage(contactPath), ...projects.map(writeProject)]);
+await Promise.all([writePage(), writePage(contactPath), writePage(aboutPath), ...projects.map(writeProject)]);

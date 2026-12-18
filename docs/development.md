@@ -114,7 +114,7 @@ such as `ma-megcsinalom`. Add that ID to `projectOrder` and use the folder
 structure above. A detail page lives at `<project-id>/` relative to the
 portfolio homepage, for example `/projects/ma-megcsinalom/` on GitHub Pages.
 The build redirects the former `projects/<project-id>/` relative routes.
-The IDs `contact`, `projects`, `assets`, and `src` are reserved.
+The IDs `about`, `contact`, `projects`, `assets`, and `src` are reserved.
 The back link targets the homepage. Its `#projects` anchor remains available.
 The build publishes artwork under `assets/projects/<project-id>/` and keeps the
 project JSON files in the source tree.
@@ -238,3 +238,5 @@ Set the repository's Pages source to **GitHub Actions** under **Settings →
 Pages → Build and deployment**. The workflow builds from the source files and
 publishes the static site on every push to `main`. You can also run it manually
 from the repository's **Actions** tab.
+
+The homepage header identity opens `about/`. Edit the About sections in `content/about/en.json` and `content/about/hu.json`. The portrait uses the same image as the header avatar, configured in `configuration/profile-card.json`.
