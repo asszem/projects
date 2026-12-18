@@ -2,7 +2,7 @@
 
 I’m András, a software developer, and these are my own ideas brought to life with the help of AI coding agents.
 
-[View my portfolio](https://asszem.github.io/asszem)
+[View my portfolio](https://asszem.github.io/projects/)
 
 ### Featured projects
 
