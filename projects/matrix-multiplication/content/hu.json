@@ -6,7 +6,11 @@
     "summary": "A Mátrixszorzás egy egyszerű, de hatékony eszköz a mátrixok szorzásának vizualizálására.\n\nA felhasználó két mátrixot adhat meg, és a program kiszámítja a szorzatukat, miközben vizuálisan is bemutatja a folyamatot.\n\nEz az eszköz különösen hasznos lehet a lineáris algebra tanulásában és megértésében."
   },
   "page": {
-    "description": null,
+    "description": [
+      "Ez a kis webalkalmazás átlátható felületet ad a mátrixszorzás gyakorlásához mindazoknak, akik szeretnék elmélyíteni vagy feleleveníteni a lineáris algebra alapjait. Két bemeneti mátrix mellett egy szerkeszthető eredménymátrix várja a megoldást, így a sor-szor-oszlop műveleteket közvetlenül a böngészőben lehet végigvinni.",
+      "A gyakorló mód a puszta olvasás helyett aktív felidézésre épít. Celláról cellára haladva könnyebb fejben tartani a dimenziókat, az előjeleket és a részeredményeket felesleges vizuális zaj nélkül.",
+      "Az azonnali ellenőrzés rögtön visszajelzést ad, amint összeáll a szorzat. Így időben kiderülnek a számolási hibák, és magabiztosabb tempó alakul ki a nehezebb feladatok előtt."
+    ],
     "sections": {
       "practice-mode": {
         "title": "Gyakorló mód",

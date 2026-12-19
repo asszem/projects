@@ -6,7 +6,11 @@
     "summary": "Matrix Multiplication is a simple, effective tool for visualizing how matrices are multiplied.\n\nEnter two matrices and the program calculates their product while showing how it gets the result.\n\nThe tool can be especially helpful for learning and understanding linear algebra."
   },
   "page": {
-    "description": null,
+    "description": [
+      "This web app gives students and anyone refreshing their linear algebra a focused space to practice matrix multiplication. Two input matrices sit beside an editable result grid, so you can work through the row-by-column dot products directly in the browser.",
+      "Practice mode turns the mechanics into active recall rather than passive reading. Entering values cell by cell forces you to track dimensions, signs, and intermediate sums without clutter.",
+      "Instant verification closes the loop as soon as you finish a calculation. You can spot mistakes early, adjust your approach, and build speed before moving on to larger problems."
+    ],
     "sections": {
       "practice-mode": {
         "title": "Practice mode",
