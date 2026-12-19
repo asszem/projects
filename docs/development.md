@@ -3,7 +3,8 @@
 ## Start the site
 
 Run `./start.sh` to install missing development dependencies and start the
-live preview, then open the local URL printed by Vite. Changes
+live preview, then open the local URL printed by Vite. If `.env.editor` exists,
+the script also starts the local publishing service. Changes
 to source files, content, configuration, or project assets rebuild the preview
 and refresh open tabs after a successful build. The preview uses `_site-dev/`.
 A standalone `npm run build` writes the publishable site to `_site/`.
@@ -243,8 +244,7 @@ The homepage header identity opens `about/`. Edit the About sections in `content
 
 ## Contextual content editor
 
-Type **`idkfaa`** on a portfolio page or add **`?edit`** to its URL.
-Change the keyboard sequence with `triggerSequence` in `configuration/editor.json`.
+Add **`?edit`** to a portfolio page URL to open edit mode.
 Choose a pencil to edit the text or replace the image you are looking at.
 Switch between English and Hungarian on the page to edit each translation.
 Apply changes to preview them, then use **Publish** to submit one batch.
