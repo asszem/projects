@@ -3,3 +3,4 @@ Review and plan every detail page with ChatGPT and then bring the implementation
 Do not use Codex for what ChatGPT can do
 
 # Todo
+Continue the online editor task in codex!

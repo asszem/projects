@@ -1,0 +1,7 @@
+{
+  "triggerSequence": "idkfaa",
+  "maxImageBytes": 2097152,
+  "maxTextLength": 12000,
+  "maxChanges": 30,
+  "maxRequestBytes": 10485760
+}

@@ -6,6 +6,16 @@ import { aboutPage, aboutPath } from './pages/about.mjs';
 import { contactPage, contactPath } from './pages/contact.mjs';
 import { copyText, escape, paragraph, plainText } from './pages/html.mjs';
 
+import { editable, editableImage, projectFile, sharedFile } from './editor/fields.mjs';
+import { editorOrigin } from './editor/loopback.mjs';
+
+const editorSettings = JSON.parse(await readFile(new URL('../configuration/editor.json', import.meta.url), 'utf8'));
+if (typeof editorSettings.triggerSequence !== 'string' || !/^[a-z]+$/.test(editorSettings.triggerSequence)) {
+  throw new Error('configuration/editor.json → triggerSequence must contain lowercase letters');
+}
+const editorEndpoint = process.env.PORTFOLIO_EDITOR_URL || '';
+if (editorEndpoint) editorOrigin(editorEndpoint);
+
 const outputRoot = new URL(process.argv.includes('--dev') ? '../_site-dev/' : '../_site/', import.meta.url);
 const starfield = JSON.parse(await readFile(new URL('../configuration/starfield.json', import.meta.url), 'utf8'));
 const socialPreview = JSON.parse(await readFile(new URL('../configuration/social-preview.json', import.meta.url), 'utf8'));
@@ -28,7 +38,7 @@ function projectArt(project, language, base, isCard = false) {
     ? `${base}${escape(preview)}`
     : isCard && scaling === 'off' && 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   const mobileSource = mobileArt ? `<source media="${mobileMedia}" srcset="${mobileArt}">` : '';
-  return `<picture class="project-art project-art-${project.projectId}" data-scaling="${scaling}">${mobileSource}<img src="${base}${escape(image)}" alt=""></picture>`;
+  return `<picture class="project-art project-art-${project.projectId}" data-scaling="${scaling}">${mobileSource}<img${editableImage(image, scaling === 'auto' && preview)} src="${base}${escape(image)}" alt=""></picture>`;
 }
 
 function projectFilters(language) {
@@ -54,12 +64,12 @@ function header(language, base, path, project) {
   const words = languages[language];
   const { title, subtitle, quote } = words.header;
   const heading = [
-    title && `<span class="header-title">${escape(title)}</span>`,
-    subtitle && `<p class="header-subtitle">${escape(subtitle)}</p>`,
-    quote && `<blockquote class="header-quote">${escape(quote)}</blockquote>`,
+    title && `<span class="header-title"${editable(sharedFile(language), ['header', 'title'], title)}>${escape(title)}</span>`,
+    subtitle && `<p class="header-subtitle"${editable(sharedFile(language), ['header', 'subtitle'], subtitle)}>${escape(subtitle)}</p>`,
+    quote && `<blockquote class="header-quote"${editable(sharedFile(language), ['header', 'quote'], quote)}>${escape(quote)}</blockquote>`,
   ].filter(Boolean).join('');
   const avatar = showHeaderAvatar
-    ? `<img class="header-avatar" data-scaling="${profile.scaling}" src="${base}${escape(profile.avatar)}" width="36" height="36" alt="${title ? '' : escape(words.name)}">`
+    ? `<img${editableImage(profile.avatar)} class="header-avatar" data-scaling="${profile.scaling}" src="${base}${escape(profile.avatar)}" width="36" height="36" alt="${title ? '' : escape(words.name)}">`
     : '';
   const copy = heading ? `<div class="header-copy">${heading}</div>` : '';
   const isContact = path === contactPath;
@@ -121,10 +131,10 @@ function projectCard(project, language, base) {
   return `<article class="project-card${featured} card-size-${project.cardSize} artwork-${project.artworkPosition}" data-project="${project.projectId}" data-initial-position="${project.initialPosition}"${filterAttributes}>
     <div class="card-main">
       <div class="card-content">
-${badge}        <h3><a class="project-detail-link" href="${project.projectId}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">${name}</a></h3>
+${badge}        <h3><a class="project-detail-link" href="${project.projectId}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"${editable(projectFile(project, language), ['project-title'], project.title[language])}>${name}</a></h3>
 ${metadata}      </div>
       <div class="card-body">
-${artwork}        <div class="card-summary">${paragraph(project.summary, language)}</div>
+${artwork}        <div class="card-summary"${editable(projectFile(project, language), ['card', 'summary'], copyText(project.summary, language), 'copy')}>${paragraph(project.summary, language)}</div>
       </div>
     </div>${url}
     ${projectBookTemplate(project, language)}
@@ -154,15 +164,18 @@ function projectsLink(language, base) {
   return `<a class="back-link" href="${base}"><span aria-hidden="true">←</span>${escape(languages[language].allProjects)}</a>`;
 }
 
-function detailSection(section, language, base) {
+function detailSection(section, language, base, project) {
   const { layout, title, images, alt, text, scaling } = section;
-  const image = `<img src="${base}${escape(images[language])}" alt="${escape(alt[language] ?? '')}" loading="lazy">`;
+  const file = projectFile(project, language);
+  const field = ['page', 'sections', section.id];
+  const altField = section.hasImage[language] ? { file, field: [...field, 'alt'], value: alt[language] ?? '' } : undefined;
+  const image = `<img${editableImage(images[language], null, altField)} src="${base}${escape(images[language])}" alt="${escape(alt[language] ?? '')}" loading="lazy">`;
   const artwork = layout === 'text-only' ? '' : `
         <div class="detail-section-art" data-scaling="${scaling[language]}">${image}</div>`;
   return `<section class="detail-section layout-${layout}">
-      <h2>${escape(title[language])}</h2>
+      <h2${editable(file, [...field, 'title'], title[language])}>${escape(title[language])}</h2>
       <div class="detail-section-body">
-        <div class="detail-section-copy">${paragraph(text, language)}</div>${artwork}
+        <div class="detail-section-copy"${editable(file, [...field, 'text'], text[language], 'paragraphs')}>${paragraph(text, language)}</div>${artwork}
       </div>
     </section>`;
 }
@@ -176,22 +189,22 @@ function detailMetadata(project, language) {
 
 function detailContent(language, base, project) {
   const words = languages[language];
-  const summary = projectPage.showSummary ? `        ${paragraph(project.summary, language, 'intro-copy')}
+  const summary = projectPage.showSummary ? `        <div${editable(projectFile(project, language), ['card', 'summary'], copyText(project.summary, language), 'copy')}>${paragraph(project.summary, language, 'intro-copy')}</div>
 ` : '';
   const urlLabel = project.urlType === 'link' ? projectUrlText(project.url) : words.open;
   return `
-    <h1 class="detail-title">${projectTitle(project, language)}</h1>
+    <h1 class="detail-title"${editable(projectFile(project, language), ['project-title'], project.title[language])}>${projectTitle(project, language)}</h1>
     <div class="detail-hero">
       <div class="detail-intro">
 ${detailMetadata(project, language)}        <section class="project-description" aria-labelledby="about-heading">
           <h2 id="about-heading">${escape(words.about)}</h2>
-          ${paragraph(project.description, language)}
+          <div${editable(projectFile(project, language), ['page', 'description'], copyText(project.description, language), 'paragraphs')}>${paragraph(project.description, language)}</div>
         </section>
 ${summary}        <a class="primary-button" href="${escape(project.url)}"><span class="icon-link" aria-hidden="true"></span><span>${escape(urlLabel)}</span></a>
       </div>
       ${projectArt(project, language, base)}
     </div>
-    ${project.sections.map((section) => detailSection(section, language, base)).join('\n    ')}`;
+    ${project.sections.map((section) => detailSection(section, language, base, project)).join('\n    ')}`;
 }
 
 function detailPage(language, base, project) {
@@ -264,6 +277,9 @@ ${path && !project ? '' : `  <script src="${base}src/js/project-book.js" defer><
   <script src="${base}src/js/dashboard.js" defer></script>
   <script src="${base}src/js/project-filters.js" defer></script>`}
   <script src="${base}src/js/language.js" defer></script>
+  <script type="module" src="${base}src/js/editor.js" data-portfolio-editor="${escape(JSON.stringify({
+    ...editorSettings, endpoint: editorEndpoint, revision: process.env.GITHUB_SHA ?? '', base,
+  }))}"></script>
 </head>
 <body>
   <canvas class="galaxy-map" data-starfield="${escape(JSON.stringify(starfield))}" aria-hidden="true"></canvas>

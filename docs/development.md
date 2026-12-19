@@ -240,3 +240,30 @@ publishes the static site on every push to `main`. You can also run it manually
 from the repository's **Actions** tab.
 
 The homepage header identity opens `about/`. Edit the About sections in `content/about/en.json` and `content/about/hu.json`. The portrait uses the same image as the header avatar, configured in `configuration/profile-card.json`.
+
+## Contextual content editor
+
+Type **`idkfaa`** on a portfolio page or add **`?edit`** to its URL.
+Change the keyboard sequence with `triggerSequence` in `configuration/editor.json`.
+Choose a pencil to edit the text or replace the image you are looking at.
+Switch between English and Hungarian on the page to edit each translation.
+Apply changes to preview them, then use **Publish** to submit one batch.
+The toolbar links to the deployment once GitHub Actions finishes.
+
+Text edits cover visible header copy, profile copy, About sections, project
+titles and summaries, and project detail text. Images can be replaced in
+place, with editable alternative text for supported project screenshots.
+Replacements preserve the existing dimensions and format. PNG, JPEG, and
+WebP uploads are fitted to the frame with a centered crop. Replace a GIF
+with another GIF of the same dimensions to preserve animation. A replacement
+updates every occurrence of the same source file, including shared images
+across languages. The public view remains the last successful deployment
+until publishing finishes. Pending edits live in the current tab.
+
+See [Enable publishing from your computer](editor-publishing.md) to set up
+the local editor service and GitHub App. Without publishing configured, you
+can still preview edits in the browser.
+
+Adjust editor payload limits in `configuration/editor.json`. Run
+`node --test tests/editor.test.mjs` to check the write allowlist and commit
+behavior against mock data.

@@ -206,14 +206,14 @@ async function loadDetailMedia(hero, media, sections, copies, pageFile, projectD
         `${field}.${locale}`, 'positive integer image dimensions');
       return [locale, { ...words, image, width, height }];
     })));
-    return [id, localized];
+    return [id, { ...localized, id }];
   })));
   const resolve = (id, field) => {
     requireValue(images.has(id), `${path}${field}`, 'a declared media ID');
     return images.get(id);
   };
   const poster = resolve(hero.poster, 'hero.poster');
-  requireValue(Object.values(poster).every(({ width, height }) => hero.orientation === (height > width ? 'portrait' : 'landscape')),
+  requireValue([poster.en, poster.hu].every(({ width, height }) => hero.orientation === (height > width ? 'portrait' : 'landscape')),
     `${path}hero.poster`, 'an image matching the hero orientation');
   const sources = hero.videoSources ?? [];
   requireValue(Array.isArray(sources), `${path}hero.videoSources`, 'an array of video paths');
@@ -352,12 +352,14 @@ export const projects = await Promise.all(projectOrder.map(async (projectId) => 
     return {
       layout,
       ...detail?.sections[index],
+      id,
       title: { en: enSection.title ?? fallback.en.title, hu: huSection.title ?? fallback.hu.title },
       images: {
         en: enSection.image ? await localizedImage(enSection.image, 'en', projectDirectory, publicAsset) : coverImage.en,
         hu: huSection.image ? await localizedImage(huSection.image, 'hu', projectDirectory, publicAsset) : coverImage.hu,
       },
       alt: { en: enSection.alt, hu: huSection.alt },
+      hasImage: { en: Boolean(enSection.image), hu: Boolean(huSection.image) },
       scaling: {
         en: enSection.scaling ?? (enSection.image ? 'auto' : pageScaling),
         hu: huSection.scaling ?? (huSection.image ? 'auto' : pageScaling),

@@ -4,6 +4,7 @@
   "scripts": {
     "predev": "node src/build.mjs --dev",
     "dev": "vite --config src/vite.config.mjs",
+    "editor": "node --env-file=.env.editor src/editor/server.mjs",
     "build": "node src/build.mjs"
   },
   "devDependencies": {
