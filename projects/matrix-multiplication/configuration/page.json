@@ -3,11 +3,9 @@
   "sections": [
     {
       "id": "practice-mode",
-      "layout": "stacked",
-      "displayInAPhoneScreen": false
+      "layout": "stacked"
     }
   ],
   "scaling": "auto",
-  "image": "assets/screenshots/step-by-step-matrix-product_detailHero.png",
-  "displayInAPhoneScreen": false
+  "image": "assets/screenshots/step-by-step-matrix-product_detailHero.png"
 }

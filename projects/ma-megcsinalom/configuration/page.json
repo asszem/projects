@@ -9,45 +9,98 @@
       "image": "assets/screenshots/task-lifecycle-preview.webp",
       "width": 404,
       "height": 877,
-      "displayInAPhoneScreen": true,
-      "phoneHighlights": [
-        {
-          "en": "Today and Someday",
-          "hu": "Ma és Egyszer"
+      "phoneView": "left-edge",
+      "presentationImages": {
+        "left-edge": {
+          "image": "assets/screenshots/task-lifecycle-preview-plinth-left-edge.webp",
+          "width": 1067,
+          "height": 1600
         },
-        {
-          "en": "Daily review",
-          "hu": "Napi áttekintés"
+        "right-edge": {
+          "image": "assets/screenshots/task-lifecycle-preview-plinth-right-edge.webp",
+          "width": 1067,
+          "height": 1600
         },
-        {
-          "en": "Task history",
-          "hu": "Feladatelőzmények"
+        "front": {
+          "image": "assets/screenshots/task-lifecycle-preview-plinth-front.webp",
+          "width": 1066,
+          "height": 1600
         }
-      ]
+      }
     },
     "someday": {
       "image": "assets/screenshots/someday.webp",
       "width": 402,
       "height": 875,
-      "displayInAPhoneScreen": true
+      "phoneView": "front",
+      "presentationImages": {
+        "left-edge": {
+          "image": "assets/screenshots/someday-plinth-left-edge.webp",
+          "width": 1067,
+          "height": 1600
+        },
+        "right-edge": {
+          "image": "assets/screenshots/someday-plinth-right-edge.webp",
+          "width": 1067,
+          "height": 1600
+        },
+        "front": {
+          "image": "assets/screenshots/someday-plinth-front.webp",
+          "width": 1066,
+          "height": 1600
+        }
+      }
     },
     "history": {
       "image": "assets/screenshots/history.webp",
       "width": 403,
       "height": 875,
-      "displayInAPhoneScreen": true
+      "phoneView": "right-edge",
+      "presentationImages": {
+        "left-edge": {
+          "image": "assets/screenshots/history-plinth-left-edge.webp",
+          "width": 1067,
+          "height": 1600
+        },
+        "right-edge": {
+          "image": "assets/screenshots/history-plinth-right-edge.webp",
+          "width": 1067,
+          "height": 1600
+        },
+        "front": {
+          "image": "assets/screenshots/history-plinth-front.webp",
+          "width": 1066,
+          "height": 1600
+        }
+      }
     },
     "task-lifecycle-summary": {
       "image": "assets/screenshots/task-lifecycle-summary.webp",
       "width": 374,
-      "height": 153,
-      "displayInAPhoneScreen": true
+      "height": 153
     },
     "daily-review": {
       "image": "assets/screenshots/daily-review.webp",
       "width": 404,
       "height": 877,
-      "displayInAPhoneScreen": true
+      "phoneView": "left-edge",
+      "presentationImages": {
+        "left-edge": {
+          "image": "assets/screenshots/daily-review-plinth-left-edge.webp",
+          "width": 1067,
+          "height": 1600
+        },
+        "right-edge": {
+          "image": "assets/screenshots/daily-review-plinth-right-edge.webp",
+          "width": 1067,
+          "height": 1600
+        },
+        "front": {
+          "image": "assets/screenshots/daily-review-plinth-front.webp",
+          "width": 1066,
+          "height": 1600
+        }
+      }
     }
   },
   "sections": [

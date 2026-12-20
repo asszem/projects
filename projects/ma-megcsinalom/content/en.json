@@ -65,24 +65,19 @@
     },
     "media": {
       "task-lifecycle-preview": {
-        "alt": "Task journal showing released status and a partial timeline",
-        "caption": "Hungarian UI"
+        "alt": "Task journal showing released status and a partial timeline"
       },
       "someday": {
-        "alt": "Deferred tasks with waiting times",
-        "caption": "Hungarian UI"
+        "alt": "Deferred tasks with waiting times"
       },
       "history": {
-        "alt": "Historical tasks grouped by day",
-        "caption": "Hungarian UI"
+        "alt": "Historical tasks grouped by day"
       },
       "task-lifecycle-summary": {
-        "alt": "Task summary: 11 days and two returns",
-        "caption": "Hungarian UI"
+        "alt": "Task summary: 11 days and two returns"
       },
       "daily-review": {
-        "alt": "Yesterday review with carryover, defer and release actions",
-        "caption": "Hungarian UI"
+        "alt": "Yesterday review with carryover, defer and release actions"
       }
     }
   }

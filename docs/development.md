@@ -165,18 +165,15 @@ The poster is available immediately and stays visible when playback is
 unavailable or the visitor prefers reduced motion. Visitors can start playback
 manually. See Ma Megcsinálom's project configuration for a complete example.
 
-### Phone display for project images
+### Plinth mockups for project images
 
-Set `displayInAPhoneScreen` to `true` to show an image in a phone frame.
-In composed pages, set it on each entry in `media`, including the hero
-poster and any supporting images. In existing detail pages, set it at the
-top level for the hero and on individual entries in `sections` for their
-images. If omitted or set to `false`, the image uses its regular layout.
-Dashboard card images keep their regular layout.
-
-An enabled image can also specify `phoneHighlights`, an array of up to
-three short callouts. Each entry supplies both languages, for example
-`{ "en": "Daily review", "hu": "Napi áttekintés" }`.
+Add a `presentationImages` map to a composed media entry. Each view takes
+an object with `image`, `width` and `height`. Set `phoneView` to
+`left-edge`, `right-edge`, or `front` to select an export. When omitted,
+the view defaults to `left-edge`. Enlarging the mockup opens the original
+screenshot. Media without an export and heroes with video sources use the
+original image or poster. The angle is baked into each export.
+The Ma Megcsinálom! stills were exported from [Plinth](https://plinthmockups.com/iphone-mockup).
 
 ### Existing detail pages
 

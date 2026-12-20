@@ -3,11 +3,9 @@
   "sections": [
     {
       "id": "planning-board",
-      "layout": "stacked",
-      "displayInAPhoneScreen": false
+      "layout": "stacked"
     }
   ],
   "scaling": "auto",
-  "image": "assets/screenshots/hex-grid-command-view_detailHero.png",
-  "displayInAPhoneScreen": false
+  "image": "assets/screenshots/hex-grid-command-view_detailHero.png"
 }

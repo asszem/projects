@@ -1,4 +1,3 @@
-import { phoneScreen } from './phone-screen.mjs';
 import { copyText, escape, paragraph } from './html.mjs';
 
 import { editable, editableImage, projectFile } from '../editor/fields.mjs';
@@ -9,7 +8,9 @@ const controls = {
 };
 
 function figure(media, language, base, file, eager = false, sources = []) {
-  const { image, width, height, alt, caption } = media[language];
+  const { image, width, height, alt, caption, presentationImage } = media[language];
+  const presentation = sources.length ? null : presentationImage;
+  const display = presentation ?? { image, width, height };
   const { enlarge, play } = controls[language];
   const url = escape(base + image);
   const altField = { file, field: ['page', 'media', media.id, 'alt'], value: alt };
@@ -17,12 +18,12 @@ function figure(media, language, base, file, eager = false, sources = []) {
   const video = sources.length ? `
     <video hidden muted playsinline loop controls preload="none" poster="${url}" ${dimensions} aria-label="${escape(play)}">
       ${sources.map((source) => `<source src="${escape(base + source.url)}" type="${source.type}">`).join('')}
-    </video>
-    <button class="primary-button detail-video-play" type="button" hidden>${escape(play)}</button>` : '';
+    </video>` : '';
+  const playButton = sources.length ? `<button class="primary-button detail-video-play" type="button" hidden>${escape(play)}</button>` : '';
   const imageLink = `<a class="detail-media-link" href="${url}" aria-label="${escape(`${enlarge} · ${alt}`)}">
-      <img${editableImage(image, null, altField)} src="${url}" ${dimensions} alt="${escape(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></a>`;
+      <img${editableImage(display.image, null, altField)} src="${escape(base + display.image)}" width="${display.width}" height="${display.height}" alt="${escape(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></a>`;
   return `<figure class="detail-media">
-    ${phoneScreen(imageLink, media.phone, language)}${video}
+    ${presentation ? `<div class="phone-screen-presentation">${imageLink}</div>` : imageLink}${video}${playButton}
     ${caption ? `<figcaption${editable(file, ['page', 'media', media.id, 'caption'], caption)}>${escape(caption)}</figcaption>` : ''}
   </figure>`;
 }

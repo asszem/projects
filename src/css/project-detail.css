@@ -48,3 +48,21 @@
 }
 
 .detail-media-link[hidden] { display: none; }
+
+.phone-screen-presentation .detail-media-link {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1.8;
+  overflow: clip;
+  position: relative;
+}
+
+.detail-composed .detail-media .phone-screen-presentation img {
+  position: absolute;
+  width: 142%;
+  max-width: none;
+  border-radius: 0;
+  background: transparent;
+  filter: drop-shadow(0 .55rem .5rem rgb(0 0 0 / 32%));
+  translate: 0 -.4rem;
+}

@@ -3,36 +3,29 @@
   "sections": [
     {
       "id": "main-page",
-      "layout": "stacked",
-      "displayInAPhoneScreen": false
+      "layout": "stacked"
     },
     {
       "id": "understanding-jealousy",
-      "layout": "stacked",
-      "displayInAPhoneScreen": false
+      "layout": "stacked"
     },
     {
       "id": "if-i-am-jealous",
-      "layout": "stacked",
-      "displayInAPhoneScreen": false
+      "layout": "stacked"
     },
     {
       "id": "if-my-partner-is-jealous",
-      "layout": "stacked",
-      "displayInAPhoneScreen": false
+      "layout": "stacked"
     },
     {
       "id": "exercise-list",
-      "layout": "stacked",
-      "displayInAPhoneScreen": false
+      "layout": "stacked"
     },
     {
       "id": "shared-relationship-techniques",
-      "layout": "stacked",
-      "displayInAPhoneScreen": false
+      "layout": "stacked"
     }
   ],
   "scaling": "auto",
-  "image": "assets/screenshots/jealousy-guide-overview_detailHero.png",
-  "displayInAPhoneScreen": false
+  "image": "assets/screenshots/jealousy-guide-overview_detailHero.png"
 }

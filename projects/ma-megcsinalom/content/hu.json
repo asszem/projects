@@ -69,24 +69,19 @@
     },
     "media": {
       "task-lifecycle-preview": {
-        "alt": "Napi feladatlista",
-        "caption": "Magyar nyelvű felület"
+        "alt": "Napi feladatlista"
       },
       "someday": {
-        "alt": "Félretett feladatok várakozási idővel",
-        "caption": "Magyar nyelvű felület"
+        "alt": "Félretett feladatok várakozási idővel"
       },
       "history": {
-        "alt": "Korábbi feladatok napok szerint",
-        "caption": "Magyar nyelvű felület"
+        "alt": "Korábbi feladatok napok szerint"
       },
       "task-lifecycle-summary": {
-        "alt": "Feladatösszesítő: 11 nap és két visszahozás",
-        "caption": "Magyar nyelvű felület"
+        "alt": "Feladatösszesítő: 11 nap és két visszahozás"
       },
       "daily-review": {
-        "alt": "Tegnapi áttekintés újravállalási, halasztási és elengedési lehetőségekkel",
-        "caption": "Magyar nyelvű felület"
+        "alt": "Tegnapi áttekintés újravállalási, halasztási és elengedési lehetőségekkel"
       }
     }
   }

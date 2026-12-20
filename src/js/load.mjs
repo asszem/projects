@@ -155,20 +155,10 @@ async function loadProjectPage(file) {
     requireValue(sectionLayouts.includes(section.layout), `${sectionPath}.layout`, 'image-left, image-right, stacked, or text-only');
     sectionIds.add(id);
   }
-  return { phone: phoneDisplay(project, file), urlType, hero: project.hero, media: project.media, sections: project.sections, image: project.image, scaling: imageScaling(project.scaling, `${path}scaling`) };
+  return { urlType, hero: project.hero, media: project.media, sections: project.sections, image: project.image, scaling: imageScaling(project.scaling, `${path}scaling`) };
 }
 
-function phoneDisplay({ displayInAPhoneScreen = false, phoneHighlights = [] }, path) {
-  requireValue(typeof displayInAPhoneScreen === 'boolean', `${path}.displayInAPhoneScreen`, 'a boolean');
-  requireValue(Array.isArray(phoneHighlights) && phoneHighlights.length <= 3,
-    `${path}.phoneHighlights`, 'an array of up to three highlights');
-  for (const [index, highlight] of phoneHighlights.entries()) {
-    for (const locale of ['en', 'hu']) {
-      validateText(highlight?.[locale], `${path}.phoneHighlights[${index}].${locale}`);
-    }
-  }
-  return displayInAPhoneScreen ? { highlights: phoneHighlights } : null;
-}
+const presentationViews = ['left-edge', 'right-edge', 'front'];
 
 async function validateImage(image, field, projectDirectory, allowCover = false) {
   const directory = allowCover && typeof image === 'string' && image.startsWith('assets/cover-images/')
@@ -203,6 +193,19 @@ async function loadDetailMedia(hero, media, sections, copies, pageFile, projectD
   const images = new Map(await Promise.all(Object.entries(media).map(async ([id, item]) => {
     const field = `${path}media.${id}`;
     await validateImage(item?.image, `${field}.image`, projectDirectory);
+    const presentations = item.presentationImages ?? {};
+    requireValue(presentations && typeof presentations === 'object' && !Array.isArray(presentations),
+      `${field}.presentationImages`, 'a map of phone views to presentation images');
+    for (const [view, presentation] of Object.entries(presentations)) {
+      requireValue(presentationViews.includes(view), `${field}.presentationImages.${view}`, 'a configured phone view');
+      const presentationPath = `${field}.presentationImages.${view}`;
+      await validateImage(presentation?.image, `${presentationPath}.image`, projectDirectory);
+      requireValue([presentation.width, presentation.height].every((value) => Number.isInteger(value) && value > 0),
+        presentationPath, 'positive integer image dimensions');
+    }
+    const presentation = presentations[item.phoneView ?? 'left-edge'];
+    requireValue(!Object.keys(presentations).length || presentation,
+      `${field}.phoneView`, 'a view with a presentation image');
     for (const dimension of ['width', 'height']) {
       requireValue(Number.isInteger(item[dimension]) && item[dimension] > 0, `${field}.${dimension}`, 'a positive integer');
     }
@@ -216,9 +219,12 @@ async function loadDetailMedia(hero, media, sections, copies, pageFile, projectD
       const height = hasVariant ? words.height ?? item.height : item.height;
       requireValue([width, height].every((value) => Number.isInteger(value) && value > 0),
         `${field}.${locale}`, 'positive integer image dimensions');
-      return [locale, { ...words, image, width, height }];
+      const presentationImage = presentation && {
+        ...presentation, image: await localizedImage(presentation.image, locale, projectDirectory, publicAsset),
+      };
+      return [locale, { ...words, image, width, height, presentationImage }];
     })));
-    return [id, { ...localized, id, phone: phoneDisplay(item, field) }];
+    return [id, { ...localized, id }];
   })));
   const resolve = (id, field) => {
     requireValue(images.has(id), `${path}${field}`, 'a declared media ID');
@@ -300,7 +306,7 @@ export const projects = await Promise.all(projectOrder.map(async (projectId) => 
   const path = `${cardFile} → `;
   const copyDirectory = `${projectDirectory}/content`;
   const pageFile = `${projectDirectory}/configuration/page.json`;
-  const [project, { urlType, phone, sections: sectionSettings, image: heroImagePath, scaling: pageScaling, hero, media }, english, hungarian] = await Promise.all([
+  const [project, { urlType, sections: sectionSettings, image: heroImagePath, scaling: pageScaling, hero, media }, english, hungarian] = await Promise.all([
     readJson(cardFile),
     loadProjectPage(pageFile),
     readJson(`${copyDirectory}/en.json`),
@@ -364,7 +370,6 @@ export const projects = await Promise.all(projectOrder.map(async (projectId) => 
     const fallback = placeholders.sections[layout];
     return {
       layout,
-      phone: phoneDisplay(section, `${pageFile} → sections.${id}`),
       ...detail?.sections[index],
       id,
       title: { en: enSection.title ?? fallback.en.title, hu: huSection.title ?? fallback.hu.title },
@@ -387,7 +392,6 @@ export const projects = await Promise.all(projectOrder.map(async (projectId) => 
     screenshots,
     scaling,
     pageScaling,
-    phone,
     projectId,
     categoryDisplay,
     statusDisplay,
