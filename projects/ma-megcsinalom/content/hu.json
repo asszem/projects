@@ -6,9 +6,13 @@
     "summary": "A Ma megcsinálom! egy egyszerű napi fókuszalkalmazás. Ellentétben a hagyományos todo appokkal, a Ma Megcsinálom! szándékosan napi maximum öt feladatra van korlátozva.\n\nMiután eldöntötted, milyen feladatokat vállalsz aznapra, a listát lezárod és aznap már nem módosíthatod.\n\nEzáltal a legfontosabb feladatok maradnak fókuszban. Másnap újra megnyithatod a listát, és új feladatokat adhatsz hozzá vagy áthozhatod a korábbi feladatokat.\n\nA Ma Megcsinálom! egy egyszerű, de hatékony eszköz a napi fókusz és produktivitás növelésére."
   },
   "page": {
-    "introTitle": "A szándéktól az elköteleződésig",
+    "introTitle": "Napi fókusz max. 5 feladattal",
     "description": [
-      "Tudatos feladatkezelést támogató alkalmazás, amely a rövid napi tervből személyes vállalást formál. Legújabb változata összekapcsolja a napi prioritásokat a későbbi szándékokkal és az egyes feladatok vizuális történetével."
+      "A Ma megcsinálom! egy speciálisan kialkított mobilközpontú fókuszalkalmazás. Nem egy újab todo app, hanem valami más. A meglévő feladatkezelők mellett és önállóan is használható.",
+      "A koncepció szándékosan egyszerű: naponta egyszerre **legfeljebb öt** feladatra fókuszálj, és adj magadnak teret a prioritásaid átgondolásához.",
+      "Így mérlegelned tudod, mi az, ami számodra igazán fontos. Ha döntöttél a feladatokról, lezárod a napot és onnantól nincs változtatás, csak a fókusz.",
+      "Másnap az előző nap áttekintésével kezded.",
+      "A nem elvégzett feladatokról eldöntheted, hogy visszateszed-e a mai napra, elengeded, vagy átküldöd az új Majd megcsinálom! kupacba"
     ],
     "liveLabel": "Az alkalmazás megnyitása",
     "sections": {
@@ -65,7 +69,7 @@
     },
     "media": {
       "task-lifecycle-preview": {
-        "alt": "Feladatnapló elengedett állapottal és részleges idővonallal",
+        "alt": "Napi feladatlista",
         "caption": "Magyar nyelvű felület"
       },
       "someday": {
