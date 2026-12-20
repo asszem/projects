@@ -1,3 +1,4 @@
+import { phoneScreen } from './pages/phone-screen.mjs';
 import { copyFile, cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { headerFilters, initialCardLoading, languages, photoRounding, projectCardOpeningAnimation, projectPage, profile, projects, showHeaderAvatar } from './js/load.mjs';
 
@@ -34,6 +35,9 @@ function projectArt(project, language, base, isCard = false) {
   const scaling = isCard ? project.scaling : project.pageScaling;
   const image = (isCard ? project.coverImage : project.heroImage)[language];
   const preview = (isCard ? project.cardPreview : project.heroPreview)[language];
+  if (!isCard && project.phone) {
+    return phoneScreen(`<img${editableImage(image)} src="${base}${escape(image)}" alt="">`, project.phone, language);
+  }
   const mobileArt = scaling === 'auto' && preview
     ? `${base}${escape(preview)}`
     : isCard && scaling === 'off' && 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
@@ -171,7 +175,7 @@ function detailSection(section, language, base, project) {
   const altField = section.hasImage[language] ? { file, field: [...field, 'alt'], value: alt[language] ?? '' } : undefined;
   const image = `<img${editableImage(images[language], null, altField)} src="${base}${escape(images[language])}" alt="${escape(alt[language] ?? '')}" loading="lazy">`;
   const artwork = layout === 'text-only' ? '' : `
-        <div class="detail-section-art" data-scaling="${scaling[language]}">${image}</div>`;
+        <div class="detail-section-art" data-scaling="${section.phone ? 'auto' : scaling[language]}">${phoneScreen(image, section.phone, language)}</div>`;
   return `<section class="detail-section layout-${layout}">
       <h2${editable(file, [...field, 'title'], title[language])}>${escape(title[language])}</h2>
       <div class="detail-section-body">
@@ -265,7 +269,8 @@ async function writePage(path = '', project) {
   <meta name="theme-color" content="#080b16">
   <title>${escape(english.title)}</title>
   <link rel="icon" href="${base}${escape(profile.avatar)}" type="image/webp">
-  <link rel="stylesheet" href="${base}src/css/portfolio.css">${path ? '' : `
+  <link rel="stylesheet" href="${base}src/css/portfolio.css">
+  <link rel="stylesheet" href="${base}src/css/phone-screen.css">${path ? '' : `
   <link rel="stylesheet" href="${base}src/css/project-layout.css">`}
 ${(!path || project?.detail) ? `  <link rel="stylesheet" href="${base}src/css/project-detail.css">
   <script src="${base}src/js/project-detail.js" defer></script>

@@ -8,27 +8,46 @@
     "task-lifecycle-preview": {
       "image": "assets/screenshots/task-lifecycle-preview.webp",
       "width": 404,
-      "height": 877
+      "height": 877,
+      "displayInAPhoneScreen": true,
+      "phoneHighlights": [
+        {
+          "en": "Today and Someday",
+          "hu": "Ma és Egyszer"
+        },
+        {
+          "en": "Daily review",
+          "hu": "Napi áttekintés"
+        },
+        {
+          "en": "Task history",
+          "hu": "Feladatelőzmények"
+        }
+      ]
     },
     "someday": {
       "image": "assets/screenshots/someday.webp",
       "width": 402,
-      "height": 875
+      "height": 875,
+      "displayInAPhoneScreen": true
     },
     "history": {
       "image": "assets/screenshots/history.webp",
       "width": 403,
-      "height": 875
+      "height": 875,
+      "displayInAPhoneScreen": true
     },
     "task-lifecycle-summary": {
       "image": "assets/screenshots/task-lifecycle-summary.webp",
       "width": 374,
-      "height": 153
+      "height": 153,
+      "displayInAPhoneScreen": true
     },
     "daily-review": {
       "image": "assets/screenshots/daily-review.webp",
       "width": 404,
-      "height": 877
+      "height": 877,
+      "displayInAPhoneScreen": true
     }
   },
   "sections": [

@@ -3,9 +3,11 @@
   "sections": [
     {
       "id": "simulation-settings",
-      "layout": "stacked"
+      "layout": "stacked",
+      "displayInAPhoneScreen": false
     }
   ],
   "scaling": "auto",
-  "image": "assets/screenshots/entity-simulation_detailHero.png"
+  "image": "assets/screenshots/entity-simulation_detailHero.png",
+  "displayInAPhoneScreen": false
 }

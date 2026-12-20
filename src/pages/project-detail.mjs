@@ -1,3 +1,4 @@
+import { phoneScreen } from './phone-screen.mjs';
 import { copyText, escape, paragraph } from './html.mjs';
 
 import { editable, editableImage, projectFile } from '../editor/fields.mjs';
@@ -18,9 +19,10 @@ function figure(media, language, base, file, eager = false, sources = []) {
       ${sources.map((source) => `<source src="${escape(base + source.url)}" type="${source.type}">`).join('')}
     </video>
     <button class="primary-button detail-video-play" type="button" hidden>${escape(play)}</button>` : '';
+  const imageLink = `<a class="detail-media-link" href="${url}" aria-label="${escape(`${enlarge} · ${alt}`)}">
+      <img${editableImage(image, null, altField)} src="${url}" ${dimensions} alt="${escape(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></a>`;
   return `<figure class="detail-media">
-    <a class="detail-media-link" href="${url}" aria-label="${escape(`${enlarge} · ${alt}`)}">
-      <img${editableImage(image, null, altField)} src="${url}" ${dimensions} alt="${escape(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></a>${video}
+    ${phoneScreen(imageLink, media.phone, language)}${video}
     ${caption ? `<figcaption${editable(file, ['page', 'media', media.id, 'caption'], caption)}>${escape(caption)}</figcaption>` : ''}
   </figure>`;
 }

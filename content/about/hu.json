@@ -26,8 +26,7 @@
     "title": "Viszonyom az AI-hoz",
     "paragraphs": [
       "Az AI hatalmas megkönnyebbülés és segítség nekem.",
-      "Nálam gyorsabban, jobban kódol, fejben tud tartani olyan szempontokat és annyit, ami nekem eszembe sem jutna.",
-      "Ahogy Én tévedek és félreértek dolgokat, ő néha hallucinál. Ezzel rendben vagyok.",
+      "Nálam gyorsabban, jobban kódol, fejben tud tartani olyan szempontokat és annyit, ami nekem eszembe sem jutna. Ahogy Én tévedek és félreértek dolgokat, ő néha hallucinál. Ezzel rendben vagyok.",
       "A végső felelős én vagyok azért, amit kiadok a kezemből.",
       "Így ha vakon megbízom az AI-ban, akkor az azt jelenti, hogy az implementációban bízom, de a végeredményről el kell tudjam biztosan dönteni, hogy az úgy működik-e, azt csinálja-e, amit szeretnék.",
       "Ebben a felállásban viszont végre arra tudok koncentrálni, amit igazán szeretek: alkotni.",
@@ -38,6 +37,11 @@
   },
   {
     "title": "A projektekről",
+    "links": {
+      "Ma Megcsinálom!": "ma-megcsinalom",
+      "Féltékenység": "feltekenyseg",
+      "ezt az oldalt": ""
+    },
     "paragraphs": [
       "Ezeket a projekteket hobbiból csinálom. Néha maga az alkotás öröme a cél, például a játékoknál, még ha nem is fejezem be őket, az idő, amit a fejlesztésükkel töltöttem, az volt maga a cél. Máskor viszont érdemben használom is őket, mint a Ma Megcsinálom! todo appot vagy a Json Explorert, vagy akár ezt az oldalt.",
       "A Féltékenység oldalt kifejezetten egy erről a témáról szóló előadásra készítettem a résztvevőknek, illetve mindenkinek, akit érint. Fantasztikus érzés volt 2 nap alatt a nulláról összerakni. Természetesen a tartalmi részhez kellett a sok év tapasztalat, hogy tudjam mire kérni az AI-t és ellenőrizni tudjam a válaszait, a technikai megvalósítást viszont teljes mértékben rábíztam."

@@ -1,10 +1,14 @@
 const detailMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let detailVideo;
 
+function detailVideoPoster(video) {
+  return video.parentElement.querySelector('.phone-screen, .detail-media-link');
+}
+
 function showVideoPoster(video) {
   video.pause();
   video.hidden = true;
-  video.parentElement.querySelector('.detail-media-link').hidden = false;
+  detailVideoPoster(video).hidden = false;
   video.parentElement.querySelector('.detail-video-play').hidden = false;
 }
 
@@ -16,7 +20,7 @@ async function playDetailVideo(video, trigger) {
       return;
     }
     video.hidden = false;
-    video.parentElement.querySelector('.detail-media-link').hidden = true;
+    detailVideoPoster(video).hidden = true;
     if (trigger === document.activeElement) video.focus();
     video.parentElement.querySelector('.detail-video-play').hidden = true;
   } catch {

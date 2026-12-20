@@ -1,0 +1,97 @@
+.phone-screen {
+  --phone-highlight: #98e3dd;
+  container-type: inline-size;
+  position: relative;
+  min-width: 0;
+  padding: clamp(.875rem, 3vw, 1.75rem);
+}
+
+.phone-screen[hidden] { display: none; }
+
+.phone-frame {
+  position: relative;
+  width: min(100%, 32rem);
+  margin-inline: auto;
+  padding: clamp(.5rem, 1vw, .75rem);
+  border: 1px solid #71838d;
+  border-radius: clamp(1.125rem, 3vw, 2rem);
+  background: linear-gradient(130deg, #48535d, #0d1117 40%, #34424c);
+  box-shadow: .25rem .25rem 0 #40505a, .75rem 1rem 1.5rem #070a1099;
+  transform: perspective(65rem) rotateY(-7deg) rotateZ(-2deg);
+}
+
+.phone-frame::before {
+  content: "";
+  position: absolute;
+  inset: 20% -.3rem auto auto;
+  width: .2rem;
+  height: 12%;
+  border-radius: .15rem;
+  background: #8998a1;
+}
+
+.phone-display {
+  border-radius: clamp(.7rem, 2.5vw, 1.5rem);
+  overflow: clip;
+}
+
+.phone-display::before {
+  content: "";
+  position: absolute;
+  inset: .35rem auto auto 50%;
+  width: 1.65rem;
+  height: .3rem;
+  border-radius: 1rem;
+  background: #080a0d;
+  transform: translateX(-50%);
+}
+
+.phone-screen .phone-display img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+.phone-highlights {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .45rem;
+  padding: 0;
+  margin: -.5rem 0 0;
+  list-style: none;
+}
+
+.phone-highlights li {
+  max-width: 100%;
+  padding: .35rem .7rem;
+  border: 1px solid #465d66;
+  border-radius: .65rem;
+  background: #10191e;
+  color: var(--phone-highlight);
+  font-size: .875rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+@container (min-width: 24rem) {
+  .phone-highlights {
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .phone-highlights li {
+    position: absolute;
+    max-width: 42%;
+    box-shadow: 0 .25rem .75rem #070a1066;
+  }
+
+  .phone-highlights li:nth-child(1) { inset: .6rem .5rem auto auto; }
+  .phone-highlights li:nth-child(2) { inset: 49% auto auto .5rem; }
+  .phone-highlights li:nth-child(3) { inset: auto .5rem .6rem auto; }
+}

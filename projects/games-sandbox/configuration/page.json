@@ -3,9 +3,11 @@
   "sections": [
     {
       "id": "basal-metabolism",
-      "layout": "stacked"
+      "layout": "stacked",
+      "displayInAPhoneScreen": false
     }
   ],
   "scaling": "auto",
-  "image": "assets/screenshots/cell-evolution-workspace_detailHero.png"
+  "image": "assets/screenshots/cell-evolution-workspace_detailHero.png",
+  "displayInAPhoneScreen": false
 }

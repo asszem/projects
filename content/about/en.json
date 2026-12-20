@@ -32,6 +32,11 @@
   },
   {
     "title": "About the projects",
+    "links": {
+      "Ma Megcsinálom!": "ma-megcsinalom",
+      "Féltékenység": "feltekenyseg",
+      "this very site": ""
+    },
     "paragraphs": [
       "I build these projects as a hobby. Sometimes, especially with games, making something is the whole point. Even if I never finish a game, the time I spent building it was what I wanted out of it. Other projects are things I actually use, like the Ma Megcsinálom! to-do app, JSON Explorer, and this very site.",
       "I built the Féltékenység site for people attending a talk I gave about jealousy and for anyone else dealing with it. It felt fantastic to put it together from scratch in two days. The content drew on years of experience, which helped me know what to ask AI and how to check its answers. I left the technical implementation entirely to AI."

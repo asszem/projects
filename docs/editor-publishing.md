@@ -33,11 +33,21 @@ In GitHub, go to **Settings → Developer settings → GitHub Apps → New GitHu
 - Enable expiring user authorization tokens and disable webhooks.
 - Under **Repository permissions**, grant **Contents** read/write and
   **Actions** read access.
-- Choose **Only on this account** for installation. After creating the app,
-  install it on the portfolio repository only.
+- Choose **Only on this account** for installation and create the app.
 - Copy the app's **Client ID** and generate a **Client secret**. Your GitHub
   account must have permission to publish to `main` under the repository's
   branch rules.
+
+After creating the app, install it on the portfolio repository.
+
+1. Open [Developer settings → GitHub Apps](https://github.com/settings/apps)
+   and click **Edit** beside the app you created.
+2. Click **Install App** in the sidebar, then click **Install** beside
+   `asszem`, the account that owns `asszem/projects`.
+3. Choose **Only select repositories**, select **projects**, and click
+   **Install**.
+4. Confirm the app appears under [Installed GitHub Apps](https://github.com/settings/installations)
+   with access to `asszem/projects`.
 
 [GitHub App registration and callbacks](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/about-the-user-authorization-callback-url)
 
@@ -102,5 +112,11 @@ If the browser cannot reach the editor, check the local health URL and
 the portfolio's site permissions in Chrome. If the editor reports that
 the repository changed, keep a copy of your draft and reload the latest
 deployment before applying it again.
+
+If GitHub returns `installation_missing_access`, open [Installed GitHub Apps](https://github.com/settings/installations),
+choose **Configure** beside your app, and add the portfolio repository under
+**Only select repositories**. If the app is missing from that list, open
+the app's settings and use **Install App** to install it on the account that
+owns the portfolio repository. Save the settings and sign in again.
 
 [Chrome local network permissions](https://developer.chrome.com/docs/modern-web-guidance/guides/security/local-network-access)

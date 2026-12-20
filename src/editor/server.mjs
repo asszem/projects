@@ -53,7 +53,7 @@ function finishLogin(response, data) {
     'Content-Security-Policy': `default-src 'none'; script-src 'nonce-${nonce}'; frame-ancestors 'none'; base-uri 'none'`,
     'Set-Cookie': `${stateCookie}=; Max-Age=0; Path=/auth; HttpOnly; SameSite=Lax`,
   });
-  const message = JSON.stringify({ type: 'portfolio-editor-login', ...data });
+  const message = JSON.stringify({ type: 'portfolio-editor-login', ...data }).replace(/</g, '\\u003c');
   response.end(`<!doctype html><meta charset="utf-8"><title>Portfolio editor</title><p>You can close this window.</p><script nonce="${nonce}">window.opener?.postMessage(${message}, ${JSON.stringify(site)}); window.close();</script>`);
 }
 
@@ -74,6 +74,14 @@ function authorize(response) {
   }).end();
 }
 
+const oauthErrors = new Map([
+  ['incorrect_client_credentials', 'GitHub rejected the app credentials. Check the Client ID and client secret in .env.editor, then restart the editor.'],
+  ['installation_missing_access', `The GitHub App installation cannot access ${repository}. Open GitHub Settings → Applications → Installed GitHub Apps and grant the app access to that repository. Then sign in again.`],
+  ['redirect_uri_mismatch', `Set the GitHub App callback URL to ${callback}, then sign in again.`],
+  ['bad_verification_code', 'The GitHub authorization code expired or was rejected. Start sign-in again.'],
+  ['unverified_user_email', 'Verify your primary email address on GitHub, then sign in again.'],
+]);
+
 async function completeLogin(request, response, search) {
   prune(pending);
   const state = search.get('state');
@@ -85,6 +93,7 @@ async function completeLogin(request, response, search) {
   pending.delete(state);
   const code = search.get('code');
   if (!code) return finishLogin(response, { error: 'GitHub authorization was cancelled.' });
+  let stage = 'authorization';
   try {
     const exchange = await fetch('https://github.com/login/oauth/access_token', {
       method: 'POST',
@@ -97,17 +106,36 @@ async function completeLogin(request, response, search) {
       signal: AbortSignal.timeout(15000),
     });
     const data = await exchange.json();
-    if (!exchange.ok || typeof data.access_token !== 'string') throw new Error('Token exchange failed');
+    if (!exchange.ok || typeof data.access_token !== 'string') {
+      const error = oauthErrors.get(data?.error);
+      const codeName = typeof data?.error === 'string' &&
+        /^(?!(?:gh[opsur]|github_pat)_)[a-z]{2,20}(?:_[a-z]{2,20}){1,5}$/.test(data.error) &&
+        data.error.length <= 48 && ![clientId, clientSecret, code, attempt.verifier].includes(data.error)
+        ? data.error : 'no_error_code';
+      const diagnostic = `HTTP ${exchange.status}, ${codeName}`;
+      console.warn(`GitHub sign-in: token exchange failed (${diagnostic}).`);
+      return finishLogin(response, { error: error ?? `GitHub rejected the token exchange (${diagnostic}).` });
+    }
     const token = data.access_token;
+    stage = 'account';
     const user = await (await github(token, 'user')).json();
     if (user.id !== userId) return finishLogin(response, { error: 'This GitHub account cannot edit the portfolio.' });
-    await github(token, `repos/${repository}`);
+    stage = 'repository';
+    const target = await (await github(token, `repos/${repository}`)).json();
+    if (String(target.id) !== repositoryId) {
+      return finishLogin(response, { error: 'EDITOR_REPOSITORY_ID in .env.editor does not match the repository. Correct it and restart the editor.' });
+    }
     prune(sessions);
     const session = random();
     sessions.set(session, { token, expires: Date.now() + 3600000, publishing: false });
     finishLogin(response, { session });
-  } catch {
-    finishLogin(response, { error: 'GitHub sign-in failed. Check the app installation and try again.' });
+  } catch (problem) {
+    const status = problem instanceof RequestError ? problem.status : null;
+    console.warn(`GitHub sign-in: ${stage} check failed${status ? ` (HTTP ${status})` : ''}.`);
+    const error = stage === 'repository' && [403, 404].includes(status)
+      ? 'GitHub denied access to the portfolio repository. Check EDITOR_REPOSITORY and the GitHub App installation.'
+      : `The local editor could not complete the GitHub ${stage} check. Try again and check the editor terminal if the error persists.`;
+    finishLogin(response, { error });
   }
 }
 

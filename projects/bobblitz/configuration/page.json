@@ -3,9 +3,25 @@
   "sections": [
     {
       "id": "game-rules",
-      "layout": "stacked"
+      "layout": "stacked",
+      "displayInAPhoneScreen": true
     }
   ],
   "scaling": "auto",
-  "image": "assets/screenshots/word-hunt-board_detailHero.png"
+  "image": "assets/screenshots/word-hunt-board_detailHero.png",
+  "displayInAPhoneScreen": true,
+  "phoneHighlights": [
+    {
+      "en": "Find hidden words",
+      "hu": "Találd meg a rejtett szavakat"
+    },
+    {
+      "en": "Create puzzles",
+      "hu": "Készíts feladványokat"
+    },
+    {
+      "en": "Share with friends",
+      "hu": "Oszd meg a barátaiddal"
+    }
+  ]
 }

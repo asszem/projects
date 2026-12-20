@@ -3,9 +3,11 @@
   "sections": [
     {
       "id": "game-setup",
-      "layout": "stacked"
+      "layout": "stacked",
+      "displayInAPhoneScreen": false
     }
   ],
   "scaling": "auto",
-  "image": "assets/screenshots/board-and-player-standings_detailHero.png"
+  "image": "assets/screenshots/board-and-player-standings_detailHero.png",
+  "displayInAPhoneScreen": false
 }
