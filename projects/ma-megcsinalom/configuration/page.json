@@ -1,7 +1,7 @@
 {
   "hero": {
     "orientation": "portrait",
-    "poster": "task-lifecycle-preview",
+    "poster": "history",
     "videoSources": []
   },
   "media": {
@@ -55,7 +55,7 @@
       "image": "assets/screenshots/history.webp",
       "width": 403,
       "height": 875,
-      "phoneView": "right-edge",
+      "phoneView": "left-edge",
       "presentationImages": {
         "left-edge": {
           "image": "assets/screenshots/history-plinth-left-edge.webp",
