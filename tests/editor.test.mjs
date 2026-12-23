@@ -42,16 +42,21 @@ test('combines edits to the same file and preserves unrelated fields', async () 
   assert.deepEqual(result, original);
 });
 
-test('edits supporting media and a shared hero poster at their section sources', async () => {
+test('edits the dedicated hero poster independently of section media', async () => {
   const original = JSON.parse(await readSource(composedPageFile));
-  const historyIndex = String(original.sections.findIndex(({ id }) => id === original.hero.poster));
+  const history = original.sections.find(({ id }) => id === 'history').media;
+  const hero = original.hero.poster;
+  assert.notEqual(hero.image, history.image);
+  for (const [view, presentation] of Object.entries(hero.presentationImages)) {
+    assert.notEqual(presentation.image, history.presentationImages[view].image);
+  }
   const lifecycleIndex = String(original.sections.findIndex(({ id }) => id === 'lifecycle'));
   const [addition] = await collectAdditions([
-    { file: composedPageFile, field: ['sections', historyIndex, 'media', 'content', 'en', 'alt'], value: 'History poster' },
+    { file: composedPageFile, field: ['hero', 'poster', 'content', 'en', 'alt'], value: 'History poster' },
     { file: composedPageFile, field: ['sections', lifecycleIndex, 'supportingMedia', 'content', 'hu', 'caption'], value: 'Feladatösszefoglaló' },
   ], readSource, readAsset);
   const result = JSON.parse(Buffer.from(addition.contents, 'base64'));
-  original.sections[historyIndex].media.content.en.alt = 'History poster';
+  original.hero.poster.content.en.alt = 'History poster';
   original.sections[lifecycleIndex].supportingMedia.content.hu.caption = 'Feladatösszefoglaló';
   assert.deepEqual(result, original);
 });

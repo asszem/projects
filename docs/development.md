@@ -177,7 +177,10 @@ inside a media translation to use a different screenshot path.
 Add `hero` to a project's `configuration/page.json` to enable the composed
 layout. Set `hero.orientation` to `portrait` or `landscape`. Set
 `hero.poster` to a section ID to reuse its primary image, or put a dedicated
-media object directly under `hero.poster`. For the hero introduction and
+media object directly under `hero.poster`. Give the poster its own image
+files, including any presentation exports, to replace them independently
+with the editor pencil. To select a different poster in configuration,
+update its image paths, dimensions, and localized alternative text. For the hero introduction and
 button, set `page.introTitle`, `page.description`, and `page.liveLabel` in
 each localized content file.
 

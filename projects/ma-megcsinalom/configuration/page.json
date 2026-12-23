@@ -1,7 +1,37 @@
 {
   "hero": {
     "orientation": "portrait",
-    "poster": "history",
+    "poster": {
+      "image": "assets/screenshots/hero-history.webp",
+      "width": 403,
+      "height": 875,
+      "phoneView": "left-edge",
+      "presentationImages": {
+        "left-edge": {
+          "image": "assets/screenshots/hero-history-plinth-left-edge.webp",
+          "width": 1067,
+          "height": 1600
+        },
+        "right-edge": {
+          "image": "assets/screenshots/hero-history-plinth-right-edge.webp",
+          "width": 1067,
+          "height": 1600
+        },
+        "front": {
+          "image": "assets/screenshots/hero-history-plinth-front.webp",
+          "width": 1066,
+          "height": 1600
+        }
+      },
+      "content": {
+        "en": {
+          "alt": "Historical tasks grouped by day"
+        },
+        "hu": {
+          "alt": "Korábbi feladatok napok szerint"
+        }
+      }
+    },
     "videoSources": []
   },
   "sections": [
