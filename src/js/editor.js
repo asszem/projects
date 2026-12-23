@@ -227,7 +227,7 @@ async function edit(node, field, marker) {
     input.maxLength = settings.maxTextLength;
     input.value = [].concat(current?.value ?? field.value).join('\n\n');
     if (input.tagName === 'TEXTAREA') input.rows = 8;
-    const language = field.file.includes('/hu.json') ? 'Magyar' : 'English';
+    const language = field.file.endsWith('/hu.json') || field.field.at(-2) === 'hu' ? 'Magyar' : 'English';
     form.append(heading, inputLabel(language, input));
     if (field.kind === 'paragraphs') form.append(element('p', 'Use a blank line between paragraphs.'));
   }

@@ -6,17 +6,6 @@
     "summary": "A Vectorion egy szimulációs játékkezdemény, ahol a pályán különböző formájú alakzatok a megadott szabályok szerint mozognak és kapcsolódnak egymással.\n\nMinden entitás viselkedése megváltoztatható, az entitások csoportosíthatóak, ekkor csoportként viselkednek.\n\nA szimuláció bármikor megállítható"
   },
   "page": {
-    "description": null,
-    "sections": {
-      "simulation-settings": {
-        "title": "Szimuláció beállításai",
-        "text": [
-          "A beállítófelületen elindítás előtt megadhatod az új szimuláció paramétereit."
-        ],
-        "image": "assets/screenshots/new-simulation-settings_sectionStacked.png",
-        "alt": "Az új szimuláció beállítóablaka a játéktér előtt.",
-        "scaling": "auto"
-      }
-    }
+    "description": null
   }
 }

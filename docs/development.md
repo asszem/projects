@@ -29,8 +29,8 @@ which project folders to build and their default card order. Each project
 lives in `projects/<project-id>/` and contains:
 
 - `configuration/card.json` for the live URL, card options, card cover, and screenshot list.
-- `configuration/page.json` for the detail hero, live-link label style, and page section order.
-- `content/hu.json` and `content/en.json` for localized card and page copy.
+- `configuration/page.json` for the detail hero, live-link label style, and each section’s settings, media, and bilingual copy.
+- `content/hu.json` and `content/en.json` for localized project titles, card copy, and page introductions.
 - `assets/screenshots/` for configured artwork. Set `image` in the card
   and page configurations to a project-relative screenshot path. If omitted,
   the card uses the first image by filename in `assets/cover-images/`, and
@@ -122,14 +122,39 @@ The back link targets the homepage. Its `#projects` anchor remains available.
 The build publishes artwork under `assets/projects/<project-id>/` and keeps the
 project JSON files in the source tree.
 
+### Project detail sections
+
 In the project's `configuration/page.json`, the `sections` array controls
 which sections appear below the main artwork and in what order. Each section
 has an `id` unique within that project and a `layout` of `image-left`,
 `image-right`, `stacked`, or `text-only`. Every section starts with its
 heading. Stacked sections and narrow screens show the text before the image.
-Use an empty `sections` array for a page
-without extra sections. Set the shared category, status, and summary visibility
-in the root `configuration/project-pages.json`.
+Use an empty `sections` array for a page without extra sections. Set the
+shared category, status, and summary visibility in the root
+`configuration/project-pages.json`.
+
+Each section keeps its heading and paragraph array in `content.en` and
+`content.hu`. Put the shared screenshot path under `media.image` and the
+localized alternative text under `media.content.en.alt` and
+`media.content.hu.alt`. This is a complete section for a standard detail page.
+
+```json
+{
+  "id": "planning-board",
+  "layout": "stacked",
+  "content": {
+    "en": { "title": "Planning view", "text": ["Plan your next move."] },
+    "hu": { "title": "Tervezési nézet", "text": ["Tervezd meg a következő lépésed."] }
+  },
+  "media": {
+    "image": "assets/screenshots/planning-board-and-command-panels_sectionStacked.png",
+    "content": {
+      "en": { "alt": "Hex grid beside the command panels." },
+      "hu": { "alt": "Hatszögrács a parancspanelek mellett." }
+    }
+  }
+}
+```
 
 ### Language-specific artwork
 
@@ -143,23 +168,26 @@ uses the shared file. Create the language subfolders as needed.
 
 This applies to card covers, detail heroes, and section images. For composed
 media with different intrinsic dimensions, put `width` and `height` in the
-corresponding language's `page.media.<id>` entry. Update that entry's alt text
-and caption to describe the image visitors will see.
+corresponding media object's `content.en` or `content.hu`. Update `alt` and
+`caption` in the same object. In a standard section you can also set `image`
+inside a media translation to use a different screenshot path.
 
 ### Composed detail pages
 
 Add `hero` to a project's `configuration/page.json` to enable the composed
-layout. Set `hero.orientation` to `portrait` or `landscape`, and
-`hero.poster` to an ID from the same file's `media` map. Each media entry
-contains a project-relative `image` under `assets/screenshots/` and its
-intrinsic pixel `width` and `height`. In each localized content file, set
-`page.introTitle`, `page.description`, `page.liveLabel`, the section copy,
-and `page.media.<id>.alt` with an optional `caption`.
+layout. Set `hero.orientation` to `portrait` or `landscape`. Set
+`hero.poster` to a section ID to reuse its primary image, or put a dedicated
+media object directly under `hero.poster`. For the hero introduction and
+button, set `page.introTitle`, `page.description`, and `page.liveLabel` in
+each localized content file.
 
-For image sections, reference the primary image with `media` and add a
-`supportingMedia` ID to place a second image below the copy. A section can
-show the same live-app link as the hero by setting `showLiveLink` to `true`.
-The URL comes from the project's `card.json`.
+Each composed media object needs a project-relative `image` under
+`assets/screenshots/`, its intrinsic pixel `width` and `height`, and
+localized `alt` with an optional `caption` under `content.en` and
+`content.hu`. Use `media` for a section’s primary image and
+`supportingMedia` for a second image below the copy. Omit both for
+`text-only` sections. The section can show the hero’s live-app link with
+`showLiveLink: true`. The URL comes from the project's `card.json`.
 
 Optionally add `hero.videoSources` with project-relative WebM or MP4 paths in
 `assets/` or `assets/screenshots/`. Add the files before referencing them.
@@ -177,19 +205,15 @@ screenshot. Media without an export and heroes with video sources use the
 original image or poster. The angle is baked into each export.
 The Ma Megcsinálom! stills were exported from [Plinth](https://plinthmockups.com/iphone-mockup).
 
-### Existing detail pages
+### Standard detail pages
 
 Set the project's `urlType` to `button` for the localized Open project label
 or `link` to label the same button with the URL without `https://`. The
 default is `button`.
 
-For each project and language, put the section content under
-`page.sections.<id>`. Set `title` to the section heading, `text` to an array
-of paragraphs, and `image` to a project-relative path in
-`assets/screenshots/`. Add `alt` for localized image
-alternative text. A missing or `null` image uses the project's cover image.
-Missing or `null` title and text fields use localized copy for the selected
-layout.
+A section with a missing or `null` image uses the project's cover image.
+Omit `media` for a text-only section. Missing or `null` `title` and `text`
+values inside a translation use the localized defaults for its layout.
 
 Set `scaling` to `auto` to fit artwork to its existing image area, or
 `off` to use the image's natural size. Oversized project artwork and section
@@ -202,9 +226,9 @@ keep their existing slots, which crop oversized images in `off` mode.
   the text. Images retain their proportions and crop to the frame when
   needed. The board lays out cards using their resulting sizes. Mobile cards
   fill the available width and cap artwork at `9rem` tall.
-- Set it beside `image` in a localized `page.sections.<id>` entry to control
-  that section’s image. Sections that use the cover inherit the page setting
-  unless they specify their own.
+- Set it beside `image` in the section’s `media` object to control the section image,
+  or inside a media translation to override it for one language. Sections that
+  use the cover inherit the page setting unless they specify their own.
 - Set it beside `avatar` in `configuration/profile-card.json` for the
   profile and header portraits, or beside each social link’s `icon`.
 
@@ -214,8 +238,9 @@ control the sizing of the Open Graph preview image.
 Ask Codex: "Translate the Hungarian copy I changed in this project's `hu.json`
 into natural English. Update only the matching fields in the same folder's
 `en.json`. Preserve project names unless I give an English title." Review the
-English wording before building. The build reports the JSON path for invalid
-values.
+English wording before building. For section copy, ask for the matching
+translation in the same section of `configuration/page.json`. The build
+reports the JSON path for invalid values.
 
 Each generated page includes both languages. The language switch remembers the
 selection in the browser and keeps the current URL. Edit

@@ -3,7 +3,33 @@
   "sections": [
     {
       "id": "simulation-settings",
-      "layout": "stacked"
+      "layout": "stacked",
+      "content": {
+        "en": {
+          "title": "Simulation settings",
+          "text": [
+            "The setup panel lets you configure a new simulation before starting it."
+          ]
+        },
+        "hu": {
+          "title": "Szimuláció beállításai",
+          "text": [
+            "A beállítófelületen elindítás előtt megadhatod az új szimuláció paramétereit."
+          ]
+        }
+      },
+      "media": {
+        "image": "assets/screenshots/new-simulation-settings_sectionStacked.png",
+        "scaling": "auto",
+        "content": {
+          "en": {
+            "alt": "New simulation settings panel in front of the playfield."
+          },
+          "hu": {
+            "alt": "Az új szimuláció beállítóablaka a játéktér előtt."
+          }
+        }
+      }
     }
   ],
   "scaling": "auto",

@@ -6,17 +6,6 @@
     "summary": "This is where I collect game ideas you can already try. Right now, there’s a petri dish simulator where you can feed a bacterial culture cotton candy. The bacteria multiply when they have enough nutrients.\n\nThe goal is to keep the bacterial culture alive for as long as possible while accounting for its environment.\n\nThe game includes different types of bacteria and nutrients, each affecting the culture in different ways."
   },
   "page": {
-    "description": null,
-    "sections": {
-      "basal-metabolism": {
-        "title": "Basal metabolism",
-        "text": [
-          "The tutorial introduces basal metabolism through a highlighted cell in the Petri dish."
-        ],
-        "image": "assets/screenshots/basal-metabolism-tutorial_sectionStacked.png",
-        "alt": "Petri dish with a highlighted cell and tutorial panel.",
-        "scaling": "auto"
-      }
-    }
+    "description": null
   }
 }

@@ -3,7 +3,33 @@
   "sections": [
     {
       "id": "planning-board",
-      "layout": "stacked"
+      "layout": "stacked",
+      "content": {
+        "en": {
+          "title": "Planning view",
+          "text": [
+            "The planning view puts the hex board next to panels for player information and cell actions."
+          ]
+        },
+        "hu": {
+          "title": "Tervezési nézet",
+          "text": [
+            "A tervezési nézetben a hatszögrács mellett a játékosadatok és a sejtműveletek paneljei érhetők el."
+          ]
+        }
+      },
+      "media": {
+        "image": "assets/screenshots/planning-board-and-command-panels_sectionStacked.png",
+        "scaling": "auto",
+        "content": {
+          "en": {
+            "alt": "Colored cell groups on a hex grid beside the command panels."
+          },
+          "hu": {
+            "alt": "Színes sejtcsoportok hatszögrácson, mellettük a parancspanelek."
+          }
+        }
+      }
     }
   ],
   "scaling": "auto",

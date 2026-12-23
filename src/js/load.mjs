@@ -155,7 +155,7 @@ async function loadProjectPage(file) {
     requireValue(sectionLayouts.includes(section.layout), `${sectionPath}.layout`, 'image-left, image-right, stacked, or text-only');
     sectionIds.add(id);
   }
-  return { urlType, hero: project.hero, media: project.media, sections: project.sections, image: project.image, scaling: imageScaling(project.scaling, `${path}scaling`) };
+  return { ...project, urlType, scaling: imageScaling(project.scaling, `${path}scaling`) };
 }
 
 const presentationViews = ['left-edge', 'right-edge', 'front'];
@@ -185,53 +185,152 @@ async function localizedImage(image, locale, projectDirectory, publicAsset) {
   }
 }
 
-async function loadDetailMedia(hero, media, sections, copies, pageFile, projectDirectory, publicAsset) {
-  if (hero === undefined) return null;
-  const path = `${pageFile} → `;
-  requireValue(['portrait', 'landscape'].includes(hero?.orientation), `${path}hero.orientation`, 'portrait or landscape');
-  requireValue(media && typeof media === 'object' && !Array.isArray(media), `${path}media`, 'a media map');
-  const images = new Map(await Promise.all(Object.entries(media).map(async ([id, item]) => {
-    const field = `${path}media.${id}`;
-    await validateImage(item?.image, `${field}.image`, projectDirectory);
-    const presentations = item.presentationImages ?? {};
-    requireValue(presentations && typeof presentations === 'object' && !Array.isArray(presentations),
-      `${field}.presentationImages`, 'a map of phone views to presentation images');
-    for (const [view, presentation] of Object.entries(presentations)) {
-      requireValue(presentationViews.includes(view), `${field}.presentationImages.${view}`, 'a configured phone view');
-      const presentationPath = `${field}.presentationImages.${view}`;
-      await validateImage(presentation?.image, `${presentationPath}.image`, projectDirectory);
-      requireValue([presentation.width, presentation.height].every((value) => Number.isInteger(value) && value > 0),
-        presentationPath, 'positive integer image dimensions');
-    }
-    const presentation = presentations[item.phoneView ?? 'left-edge'];
-    requireValue(!Object.keys(presentations).length || presentation,
-      `${field}.phoneView`, 'a view with a presentation image');
-    for (const dimension of ['width', 'height']) {
-      requireValue(Number.isInteger(item[dimension]) && item[dimension] > 0, `${field}.${dimension}`, 'a positive integer');
-    }
-    const localized = Object.fromEntries(await Promise.all(Object.entries(copies).map(async ([locale, copy]) => {
-      const words = copy.page?.media?.[id];
-      validateText(words?.alt, `${field}.${locale}.alt`);
-      if (words.caption !== undefined) validateText(words.caption, `${field}.${locale}.caption`);
-      const image = await localizedImage(item.image, locale, projectDirectory, publicAsset);
-      const hasVariant = image !== publicAsset(item.image);
-      const width = hasVariant ? words.width ?? item.width : item.width;
-      const height = hasVariant ? words.height ?? item.height : item.height;
-      requireValue([width, height].every((value) => Number.isInteger(value) && value > 0),
-        `${field}.${locale}`, 'positive integer image dimensions');
-      const presentationImage = presentation && {
-        ...presentation, image: await localizedImage(presentation.image, locale, projectDirectory, publicAsset),
-      };
-      return [locale, { ...words, image, width, height, presentationImage }];
-    })));
-    return [id, { ...localized, id }];
+function isRecord(value) {
+  return value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function localizedSources(file, field, content) {
+  return Object.fromEntries(Object.keys(locales).map((locale) => (
+    [locale, { file, field: [...field, locale], copy: content?.[locale] }]
+  )));
+}
+
+function sourcePath({ file, field }) {
+  return `${file} → ${field.join('.')}`;
+}
+
+async function loadComposedImage(item, field, sources, projectDirectory, publicAsset) {
+  await validateImage(item?.image, `${field}.image`, projectDirectory);
+  const presentations = item.presentationImages ?? {};
+  requireValue(isRecord(presentations), `${field}.presentationImages`, 'a map of phone views to presentation images');
+  for (const [view, presentation] of Object.entries(presentations)) {
+    const path = `${field}.presentationImages.${view}`;
+    requireValue(presentationViews.includes(view), path, 'a configured phone view');
+    await validateImage(presentation?.image, `${path}.image`, projectDirectory);
+    requireValue([presentation.width, presentation.height].every((value) => Number.isInteger(value) && value > 0),
+      path, 'positive integer image dimensions');
+  }
+  const view = item.phoneView ?? 'left-edge';
+  const presentation = Object.hasOwn(presentations, view) ? presentations[view] : null;
+  requireValue(!Object.keys(presentations).length || presentation, `${field}.phoneView`, 'a view with a presentation image');
+  for (const dimension of ['width', 'height']) {
+    requireValue(Number.isInteger(item[dimension]) && item[dimension] > 0, `${field}.${dimension}`, 'a positive integer');
+  }
+  return Object.fromEntries(await Promise.all(Object.entries(sources).map(async ([locale, source]) => {
+    const { copy } = source;
+    const path = sourcePath(source);
+    validateText(copy?.alt, `${path}.alt`);
+    if (copy.caption !== undefined) validateText(copy.caption, `${path}.caption`);
+    const image = await localizedImage(item.image, locale, projectDirectory, publicAsset);
+    const hasVariant = image !== publicAsset(item.image);
+    const width = hasVariant ? copy.width ?? item.width : item.width;
+    const height = hasVariant ? copy.height ?? item.height : item.height;
+    requireValue([width, height].every((value) => Number.isInteger(value) && value > 0), path, 'positive integer image dimensions');
+    const presentationImage = presentation && {
+      ...presentation, image: await localizedImage(presentation.image, locale, projectDirectory, publicAsset),
+    };
+    return [locale, { image, width, height, alt: copy.alt, caption: copy.caption, presentationImage, source }];
   })));
-  const resolve = (id, field) => {
-    requireValue(images.has(id), `${path}${field}`, 'a declared media ID');
-    return images.get(id);
+}
+
+async function loadSimpleImage(media, sources, field, projectDirectory, publicAsset, coverImage, pageScaling) {
+  if (media !== undefined) requireValue(isRecord(media), field, 'a media object');
+  if (media?.image != null) await validateImage(media.image, `${field}.image`, projectDirectory);
+  imageScaling(media?.scaling, `${field}.scaling`);
+  return Object.fromEntries(await Promise.all(Object.entries(sources).map(async ([locale, source]) => {
+    const copy = source.copy ?? {};
+    const path = sourcePath(source);
+    requireValue(isRecord(copy), path, 'an object or null');
+    if (copy.image != null) await validateImage(copy.image, `${path}.image`, projectDirectory);
+    const image = Object.hasOwn(copy, 'image') ? copy.image : media?.image;
+    if (copy.alt != null) requireValue(typeof copy.alt === 'string', `${path}.alt`, 'text');
+    const defaultScaling = media?.scaling ?? (image ? 'auto' : pageScaling);
+    const scaling = copy.scaling === undefined ? defaultScaling : imageScaling(copy.scaling, `${path}.scaling`);
+    const url = image ? await localizedImage(image, locale, projectDirectory, publicAsset) : coverImage[locale];
+    return [locale, {
+      image: url,
+      alt: copy.alt,
+      scaling,
+      source: image && source.copy ? source : null,
+    }];
+  })));
+}
+
+async function loadProjectDetail(page, copies, pageFile, projectDirectory, publicAsset, coverImage) {
+  const { hero, media, scaling } = page;
+  const composed = hero !== undefined;
+  const path = `${pageFile} → `;
+  // Older project files keep section copy and media labels in the locale files.
+  const legacySources = (field) => Object.fromEntries(Object.entries(copies).map(([locale, copy]) => (
+    [locale, {
+      file: `${projectDirectory}/content/${locale}.json`,
+      field,
+      copy: field.reduce((value, part) => value?.[part], copy),
+    }]
+  )));
+  const inlineImage = (item, field) => (
+    loadComposedImage(item, `${path}${field.join('.')}`, localizedSources(pageFile, [...field, 'content'], item?.content),
+      projectDirectory, publicAsset)
+  );
+
+  const legacyMedia = new Map();
+  if (composed && media !== undefined) {
+    requireValue(isRecord(media), `${path}media`, 'a media map');
+    await Promise.all(Object.entries(media).map(async ([id, item]) => {
+      const field = ['page', 'media', id];
+      legacyMedia.set(id, await loadComposedImage(item, `${path}media.${id}`, legacySources(field), projectDirectory, publicAsset));
+    }));
+  }
+  const resolveImage = (item, field) => {
+    if (typeof item !== 'string') return inlineImage(item, field);
+    requireValue(legacyMedia.has(item), `${path}${field.join('.')}`, 'a declared media ID');
+    return legacyMedia.get(item);
   };
-  const poster = resolve(hero.poster, 'hero.poster');
-  requireValue([poster.en, poster.hu].every(({ width, height }) => hero.orientation === (height > width ? 'portrait' : 'landscape')),
+
+  const sections = await Promise.all(page.sections.map(async (section, index) => {
+    const { id, layout, showLiveLink } = section;
+    const field = ['sections', String(index)];
+    const sectionPath = `${path}${field.join('.')}`;
+    const inline = section.content !== undefined || isRecord(section.media) || isRecord(section.supportingMedia);
+    if (inline) requireValue(isRecord(section.content), `${sectionPath}.content`, 'an object with en and hu entries');
+    const copySources = inline
+      ? localizedSources(pageFile, [...field, 'content'], section.content)
+      : legacySources(['page', 'sections', id]);
+    const content = Object.fromEntries(Object.entries(copySources).map(([locale, source]) => {
+      const { copy } = source;
+      const location = sourcePath(source);
+      if (inline || copy != null) requireValue(isRecord(copy), location, 'an object');
+      if (composed || copy?.title != null) validateText(copy?.title, `${location}.title`);
+      if (composed || copy?.text != null) validateParagraphs(copy?.text, `${location}.text`);
+      const fallback = placeholders.sections[layout][locale];
+      return [locale, { title: copy?.title ?? fallback.title, text: copy?.text ?? fallback.text, source }];
+    }));
+
+    if (!composed) {
+      const mediaField = [...field, 'media'];
+      const sources = inline ? localizedSources(pageFile, [...mediaField, 'content'], section.media?.content) : copySources;
+      const images = await loadSimpleImage(section.media, sources, `${sectionPath}.media`, projectDirectory, publicAsset, coverImage, scaling);
+      return { id, layout, content, images };
+    }
+
+    requireValue(showLiveLink === undefined || typeof showLiveLink === 'boolean', `${sectionPath}.showLiveLink`, 'a boolean');
+    const hasMedia = section.media !== undefined;
+    requireValue((layout === 'text-only') === !hasMedia && (hasMedia || section.supportingMedia === undefined),
+      `${sectionPath}.media`, 'a primary image for media layouts and no images for text-only layouts');
+    const [image, supportingMedia] = await Promise.all([
+      hasMedia ? resolveImage(section.media, [...field, 'media']) : null,
+      section.supportingMedia === undefined ? null : resolveImage(section.supportingMedia, [...field, 'supportingMedia']),
+    ]);
+    return { id, layout, content, media: image, supportingMedia, showLiveLink };
+  }));
+
+  if (!composed) return { sections, detail: null };
+  requireValue(['portrait', 'landscape'].includes(hero?.orientation), `${path}hero.orientation`, 'portrait or landscape');
+  const poster = typeof hero.poster === 'string'
+    ? (media !== undefined ? legacyMedia.get(hero.poster) : sections.find(({ id }) => id === hero.poster)?.media)
+    : await inlineImage(hero.poster, ['hero', 'poster']);
+  requireValue(poster, `${path}hero.poster`, 'an image object or a section ID with a primary image');
+  requireValue(Object.values(poster).every(({ width, height }) => hero.orientation === (height > width ? 'portrait' : 'landscape')),
     `${path}hero.poster`, 'an image matching the hero orientation');
   const sources = hero.videoSources ?? [];
   requireValue(Array.isArray(sources), `${path}hero.videoSources`, 'an array of video paths');
@@ -244,44 +343,13 @@ async function loadDetailMedia(hero, media, sections, copies, pageFile, projectD
     });
     return { url: publicAsset(source), type: source.toLowerCase().endsWith('.webm') ? 'video/webm' : 'video/mp4' };
   }));
-  for (const [locale, copy] of Object.entries(copies)) {
-    validateText(copy.page?.introTitle, `${pageFile} → ${locale} introTitle`);
-    validateText(copy.page?.liveLabel, `${pageFile} → ${locale} liveLabel`);
-    for (const { id } of sections) {
-      validateText(copy.page?.sections?.[id]?.title, `${pageFile} → ${locale} sections.${id}.title`);
-      validateParagraphs(copy.page?.sections?.[id]?.text, `${pageFile} → ${locale} sections.${id}.text`);
-    }
-  }
-  return {
-    orientation: hero.orientation,
-    poster,
-    videoSources,
-    labels: Object.fromEntries(Object.entries(copies).map(([locale, { page }]) => (
-      [locale, { introTitle: page.introTitle, liveLabel: page.liveLabel }]
-    ))),
-    sections: sections.map(({ id, media, supportingMedia, layout, showLiveLink }) => {
-      requireValue(showLiveLink === undefined || typeof showLiveLink === 'boolean',
-        `${path}sections.${id}.showLiveLink`, 'a boolean');
-      requireValue((layout === 'text-only') === (media === undefined) && (media !== undefined || supportingMedia === undefined),
-        `${path}sections.${id}.media`, 'a primary image for media layouts and no images for text-only layouts');
-      return {
-        media: media === undefined ? null : resolve(media, `sections.${id}.media`),
-        supportingMedia: supportingMedia === undefined ? null : resolve(supportingMedia, `sections.${id}.supportingMedia`),
-        showLiveLink,
-      };
-    }),
-  };
-}
-
-async function loadSectionCopy(section, path, projectDirectory) {
-  if (section == null) return {};
-  requireValue(typeof section === 'object' && !Array.isArray(section), path, 'an object or null');
-  if (section.image != null) await validateImage(section.image, `${path}.image`, projectDirectory);
-  imageScaling(section.scaling, `${path}.scaling`);
-  if (section.alt != null) requireValue(typeof section.alt === 'string', `${path}.alt`, 'text');
-  if (section.title != null) validateText(section.title, `${path}.title`);
-  if (section.text != null) validateParagraphs(section.text, `${path}.text`);
-  return section;
+  const labels = Object.fromEntries(Object.entries(copies).map(([locale, { page }]) => {
+    const file = `${projectDirectory}/content/${locale}.json`;
+    validateText(page?.introTitle, `${file} → page.introTitle`);
+    validateText(page?.liveLabel, `${file} → page.liveLabel`);
+    return [locale, { introTitle: page.introTitle, liveLabel: page.liveLabel }];
+  }));
+  return { sections, detail: { orientation: hero.orientation, poster, videoSources, labels } };
 }
 
 const initialPositions = new Set();
@@ -306,12 +374,13 @@ export const projects = await Promise.all(projectOrder.map(async (projectId) => 
   const path = `${cardFile} → `;
   const copyDirectory = `${projectDirectory}/content`;
   const pageFile = `${projectDirectory}/configuration/page.json`;
-  const [project, { urlType, sections: sectionSettings, image: heroImagePath, scaling: pageScaling, hero, media }, english, hungarian] = await Promise.all([
+  const [project, page, english, hungarian] = await Promise.all([
     readJson(cardFile),
     loadProjectPage(pageFile),
     readJson(`${copyDirectory}/en.json`),
     readJson(`${copyDirectory}/hu.json`),
   ]);
+  const { urlType, image: heroImagePath, scaling: pageScaling } = page;
   const scaling = imageScaling(project.scaling, `${path}scaling`);
   requireValue(
     Number.isInteger(project.initialPosition) && project.initialPosition >= 1 && project.initialPosition <= 9,
@@ -361,31 +430,8 @@ export const projects = await Promise.all(projectOrder.map(async (projectId) => 
   validateText(english?.['project-title'], `${copyDirectory}/en.json → project-title`);
   validateText(hungarian?.['project-title'], `${copyDirectory}/hu.json → project-title`);
 
-  const detail = await loadDetailMedia(hero, media, sectionSettings, { en: english, hu: hungarian }, pageFile, projectDirectory, publicAsset);
-  const sections = await Promise.all(sectionSettings.map(async (section, index) => {
-    const { id, layout } = section;
-    const [enSection, huSection] = await Promise.all(Object.entries({ en: english, hu: hungarian }).map(([locale, copy]) => (
-      loadSectionCopy(copy.page?.sections?.[id], `${copyDirectory}/${locale}.json → page.sections.${id}`, projectDirectory)
-    )));
-    const fallback = placeholders.sections[layout];
-    return {
-      layout,
-      ...detail?.sections[index],
-      id,
-      title: { en: enSection.title ?? fallback.en.title, hu: huSection.title ?? fallback.hu.title },
-      images: {
-        en: enSection.image ? await localizedImage(enSection.image, 'en', projectDirectory, publicAsset) : coverImage.en,
-        hu: huSection.image ? await localizedImage(huSection.image, 'hu', projectDirectory, publicAsset) : coverImage.hu,
-      },
-      alt: { en: enSection.alt, hu: huSection.alt },
-      hasImage: { en: Boolean(enSection.image), hu: Boolean(huSection.image) },
-      scaling: {
-        en: enSection.scaling ?? (enSection.image ? 'auto' : pageScaling),
-        hu: huSection.scaling ?? (huSection.image ? 'auto' : pageScaling),
-      },
-      text: { en: enSection.text ?? fallback.en.text, hu: huSection.text ?? fallback.hu.text },
-    };
-  }));
+  const { detail, sections } = await loadProjectDetail(page, { en: english, hu: hungarian },
+    pageFile, projectDirectory, publicAsset, coverImage);
 
   return {
     ...project,

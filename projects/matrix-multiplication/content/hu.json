@@ -10,17 +10,6 @@
       "Ez a kis webalkalmazás átlátható felületet ad a mátrixszorzás gyakorlásához mindazoknak, akik szeretnék elmélyíteni vagy feleleveníteni a lineáris algebra alapjait. Két bemeneti mátrix mellett egy szerkeszthető eredménymátrix várja a megoldást, így a sor-szor-oszlop műveleteket közvetlenül a böngészőben lehet végigvinni.",
       "A gyakorló mód a puszta olvasás helyett aktív felidézésre épít. Celláról cellára haladva könnyebb fejben tartani a dimenziókat, az előjeleket és a részeredményeket felesleges vizuális zaj nélkül.",
       "Az azonnali ellenőrzés rögtön visszajelzést ad, amint összeáll a szorzat. Így időben kiderülnek a számolási hibák, és magabiztosabb tempó alakul ki a nehezebb feladatok előtt."
-    ],
-    "sections": {
-      "practice-mode": {
-        "title": "Gyakorló mód",
-        "text": [
-          "A gyakorló módban két mátrix szorzatát számolhatod ki, majd ellenőrizheted az eredményt."
-        ],
-        "image": "assets/screenshots/matrix-practice-mode_sectionStacked.png",
-        "alt": "Két bemeneti mátrix és a kitölthető eredménymátrix.",
-        "scaling": "auto"
-      }
-    }
+    ]
   }
 }

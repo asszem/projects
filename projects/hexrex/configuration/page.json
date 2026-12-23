@@ -3,7 +3,33 @@
   "sections": [
     {
       "id": "game-setup",
-      "layout": "stacked"
+      "layout": "stacked",
+      "content": {
+        "en": {
+          "title": "New game setup",
+          "text": [
+            "The new game dialog lets you choose the board size and configure the players."
+          ]
+        },
+        "hu": {
+          "title": "Új játék beállításai",
+          "text": [
+            "Az új játék ablakában a tábla mérete és a játékosok beállításai választhatók ki."
+          ]
+        }
+      },
+      "media": {
+        "image": "assets/screenshots/new-game-setup_sectionStacked.png",
+        "scaling": "auto",
+        "content": {
+          "en": {
+            "alt": "New game settings dialog in front of the hex board."
+          },
+          "hu": {
+            "alt": "Az új játék beállítóablaka a hatszögrács előtt."
+          }
+        }
+      }
     }
   ],
   "scaling": "auto",

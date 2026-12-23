@@ -8,62 +8,6 @@
   "page": {
     "description": [
       "This Hungarian-language guide helps you reflect on what jealousy might be telling you and notice how you respond to it. It offers exercises and further reading to help you find ways to cope that work for you."
-    ],
-    "sections": {
-      "main-page": {
-        "title": "Home page",
-        "text": [
-          "The home page offers three starting points: understanding the feeling, reflecting on your situation, and choosing an exercise."
-        ],
-        "image": "assets/screenshots/guide-home_sectionStacked.png",
-        "alt": "The Féltékenység home page with navigation cards and links to immediate support.",
-        "scaling": "auto"
-      },
-      "understanding-jealousy": {
-        "title": "Understanding jealousy",
-        "text": [
-          "An everyday example explores the feelings that can accompany jealousy. Reflection prompts help readers notice their first emotions, physical sensations, and thoughts."
-        ],
-        "image": "assets/screenshots/understanding-jealousy_sectionStacked.png",
-        "alt": "An explanation card beside a set of reflection prompts about first feelings.",
-        "scaling": "auto"
-      },
-      "if-i-am-jealous": {
-        "title": "If I am jealous",
-        "text": [
-          "The seven-step guide starts with naming the feeling and then explores how to give yourself time before reacting."
-        ],
-        "image": "assets/screenshots/when-i-am-jealous_sectionStacked.png",
-        "alt": "The first two steps of the guide with reflection prompts and answer fields.",
-        "scaling": "auto"
-      },
-      "if-my-partner-is-jealous": {
-        "title": "If my partner is jealous",
-        "text": [
-          "The chapter gives examples of listening to your partner and acknowledging their feelings while paying attention to your own needs and boundaries."
-        ],
-        "image": "assets/screenshots/when-my-partner-is-jealous_sectionStacked.png",
-        "alt": "Steps for listening and acknowledging feelings, with answer fields alongside.",
-        "scaling": "auto"
-      },
-      "exercise-list": {
-        "title": "Exercise list",
-        "text": [
-          "The list shows each exercise’s topic, duration, and whether it is intended for individual or shared practice."
-        ],
-        "image": "assets/screenshots/exercise-library_sectionStacked.png",
-        "alt": "Two columns of exercise cards with durations and short descriptions.",
-        "scaling": "auto"
-      },
-      "shared-relationship-techniques": {
-        "title": "Shared relationship techniques",
-        "text": [
-          "The toolkit for partners includes weekly check-ins, reconnection rituals, and ways to review shared agreements."
-        ],
-        "image": "assets/screenshots/shared-relationship-techniques_sectionStacked.png",
-        "alt": "Cards for shared techniques below a notice about when they are safe to use.",
-        "scaling": "auto"
-      }
-    }
+    ]
   }
 }

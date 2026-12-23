@@ -164,18 +164,17 @@ function projectsLink(language, base) {
   return `<a class="back-link" href="${base}"><span aria-hidden="true">←</span>${escape(languages[language].allProjects)}</a>`;
 }
 
-function detailSection(section, language, base, project) {
-  const { layout, title, images, alt, text, scaling } = section;
-  const file = projectFile(project, language);
-  const field = ['page', 'sections', section.id];
-  const altField = section.hasImage[language] ? { file, field: [...field, 'alt'], value: alt[language] ?? '' } : undefined;
-  const image = `<img${editableImage(images[language], null, altField)} src="${base}${escape(images[language])}" alt="${escape(alt[language] ?? '')}" loading="lazy">`;
+function detailSection({ layout, content, images }, language, base) {
+  const { title, text, source: { file, field } } = content[language];
+  const { image, alt = '', scaling, source } = images[language];
+  const altField = source ? { file: source.file, field: [...source.field, 'alt'], value: alt ?? '' } : undefined;
+  const artworkImage = `<img${editableImage(image, null, altField)} src="${base}${escape(image)}" alt="${escape(alt ?? '')}" loading="lazy">`;
   const artwork = layout === 'text-only' ? '' : `
-        <div class="detail-section-art" data-scaling="${scaling[language]}">${image}</div>`;
+        <div class="detail-section-art" data-scaling="${scaling}">${artworkImage}</div>`;
   return `<section class="detail-section layout-${layout}">
-      <h2${editable(file, [...field, 'title'], title[language])}>${escape(title[language])}</h2>
+      <h2${editable(file, [...field, 'title'], title)}>${escape(title)}</h2>
       <div class="detail-section-body">
-        <div class="detail-section-copy"${editable(file, [...field, 'text'], text[language], 'paragraphs')}>${paragraph(text, language)}</div>${artwork}
+        <div class="detail-section-copy"${editable(file, [...field, 'text'], text, 'paragraphs')}>${paragraph({ [language]: text }, language)}</div>${artwork}
       </div>
     </section>`;
 }
@@ -204,7 +203,7 @@ ${summary}        <a class="primary-button" href="${escape(project.url)}"><span 
       </div>
       ${projectArt(project, language, base)}
     </div>
-    ${project.sections.map((section) => detailSection(section, language, base, project)).join('\n    ')}`;
+    ${project.sections.map((section) => detailSection(section, language, base)).join('\n    ')}`;
 }
 
 function detailPage(language, base, project) {

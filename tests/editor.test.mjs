@@ -6,6 +6,8 @@ import { publish } from '../src/editor/github.mjs';
 import { defaultEditorOrigin, editorOrigin } from '../src/editor/loopback.mjs';
 
 const file = 'projects/hexcell/content/en.json';
+const pageFile = 'projects/hexcell/configuration/page.json';
+const composedPageFile = 'projects/ma-megcsinalom/configuration/page.json';
 const image = 'projects/hexcell/assets/screenshots/planning-board-and-command-panels_sectionStacked.png';
 const readSource = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 const readAsset = (path) => readFile(new URL(`../${path}`, import.meta.url));
@@ -24,27 +26,43 @@ test('the editor endpoint must be an explicit IPv4 loopback origin', () => {
 });
 
 test('combines edits to the same file and preserves unrelated fields', async () => {
-  const section = ['page', 'sections', 'planning-board'];
-  const original = JSON.parse(await readSource(file));
+  const section = ['sections', '0'];
+  const original = JSON.parse(await readSource(pageFile));
   const additions = await collectAdditions([
-    { file, field: ['card', 'summary'], value: 'New summary' },
-    { file, field: [...section, 'text'], value: ['First paragraph', 'Second paragraph'] },
-    { file, field: [...section, 'alt'], value: 'The planning board' },
+    { file: pageFile, field: [...section, 'content', 'hu', 'title'], value: 'Új cím' },
+    { file: pageFile, field: [...section, 'content', 'en', 'text'], value: ['First paragraph', 'Second paragraph'] },
+    { file: pageFile, field: [...section, 'media', 'content', 'en', 'alt'], value: 'The planning board' },
     { file: image, contents: (await readAsset(image)).toString('base64') },
   ], readSource, readAsset);
-  assert.deepEqual(additions.map(({ path }) => path), [file, image]);
+  assert.deepEqual(additions.map(({ path }) => path), [pageFile, image]);
   const result = JSON.parse(Buffer.from(additions[0].contents, 'base64'));
-  original.card.summary = 'New summary';
-  original.page.sections['planning-board'].text = ['First paragraph', 'Second paragraph'];
-  original.page.sections['planning-board'].alt = 'The planning board';
+  original.sections[0].content.hu.title = 'Új cím';
+  original.sections[0].content.en.text = ['First paragraph', 'Second paragraph'];
+  original.sections[0].media.content.en.alt = 'The planning board';
+  assert.deepEqual(result, original);
+});
+
+test('edits supporting media and a shared hero poster at their section sources', async () => {
+  const original = JSON.parse(await readSource(composedPageFile));
+  const historyIndex = String(original.sections.findIndex(({ id }) => id === original.hero.poster));
+  const lifecycleIndex = String(original.sections.findIndex(({ id }) => id === 'lifecycle'));
+  const [addition] = await collectAdditions([
+    { file: composedPageFile, field: ['sections', historyIndex, 'media', 'content', 'en', 'alt'], value: 'History poster' },
+    { file: composedPageFile, field: ['sections', lifecycleIndex, 'supportingMedia', 'content', 'hu', 'caption'], value: 'Feladatösszefoglaló' },
+  ], readSource, readAsset);
+  const result = JSON.parse(Buffer.from(addition.contents, 'base64'));
+  original.sections[historyIndex].media.content.en.alt = 'History poster';
+  original.sections[lifecycleIndex].supportingMedia.content.hu.caption = 'Feladatösszefoglaló';
   assert.deepEqual(result, original);
 });
 
 test('rejects paths and field types outside the editor scope', async () => {
   const invalid = [
     { file: '.github/workflows/pages.yml', field: ['name'], value: 'Other workflow' },
-    { file, field: ['page', 'sections', 'planning-board', 'image'], value: 'somewhere' },
-    { file, field: ['page', 'sections', '__proto__', 'title'], value: 'Extra property' },
+    { file: pageFile, field: ['sections', '0', 'media', 'image'], value: 'somewhere' },
+    { file: pageFile, field: ['sections', '__proto__', 'content', 'en', 'title'], value: 'Extra property' },
+    { file: pageFile, field: ['sections', '1', 'content', 'en', 'title'], value: 'Missing section' },
+    { file: pageFile, field: ['sections', '0', 'content', 'en', 'text'], value: 'This field requires paragraphs' },
     { file, field: ['page', 'description'], value: 'This field requires paragraphs' },
     { file, field: ['card', 'summary'], value: '  ' },
     { file: image, contents: Buffer.from('<svg></svg>').toString('base64') },

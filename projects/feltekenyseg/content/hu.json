@@ -8,62 +8,6 @@
   "page": {
     "description": [
       "A magyar nyelvű útmutató segít átgondolni, mit jelezhet a féltékenység, és felismerni, hogyan reagálsz rá. Gyakorlatokat és további forrásokat kínál, hogy megtaláld a számodra hasznos megküzdési módokat."
-    ],
-    "sections": {
-      "main-page": {
-        "title": "Kezdőlap",
-        "text": [
-          "A kezdőlap három kiindulópontot kínál: az érzés megértését, a saját helyzet átgondolását és egy gyakorlat kiválasztását."
-        ],
-        "image": "assets/screenshots/guide-home_sectionStacked.png",
-        "alt": "A Féltékenység kezdőlapja eligazító kártyákkal és gyors segítséget kínáló hivatkozásokkal.",
-        "scaling": "auto"
-      },
-      "understanding-jealousy": {
-        "title": "A féltékenység megértése",
-        "text": [
-          "Egy hétköznapi példa mutatja be, milyen érzések társulhatnak a féltékenységhez. Az önismereti kérdések az első érzésekre, testi jelzésekre és gondolatokra irányítják a figyelmet."
-        ],
-        "image": "assets/screenshots/understanding-jealousy_sectionStacked.png",
-        "alt": "Magyarázó kártya és az első érzésekről szóló önismereti kérdések egymás mellett.",
-        "scaling": "auto"
-      },
-      "if-i-am-jealous": {
-        "title": "Ha én vagyok féltékeny",
-        "text": [
-          "A hét lépésből álló útmutató az érzés megnevezésével kezdődik, majd segít átgondolni, hogyan adj magadnak időt a reakció előtt."
-        ],
-        "image": "assets/screenshots/when-i-am-jealous_sectionStacked.png",
-        "alt": "Az útmutató első két lépése önismereti kérdésekkel és válaszmezőkkel.",
-        "scaling": "auto"
-      },
-      "if-my-partner-is-jealous": {
-        "title": "Ha a partnerem féltékeny",
-        "text": [
-          "A fejezet példákat ad arra, hogyan hallgasd meg a partneredet és ismerd el az érzését, miközben a saját szükségleteidre és határaidra is figyelsz."
-        ],
-        "image": "assets/screenshots/when-my-partner-is-jealous_sectionStacked.png",
-        "alt": "A meghallgatásról és az érzés elismeréséről szóló lépések, mellettük válaszmezők.",
-        "scaling": "auto"
-      },
-      "exercise-list": {
-        "title": "Gyakorlatok",
-        "text": [
-          "A rövid egyéni és páros gyakorlatok témák, időtartam és részvételi forma szerint segítenek választani."
-        ],
-        "image": "assets/screenshots/exercise-library_sectionStacked.png",
-        "alt": "Gyakorlatkártyák két oszlopban, időtartammal és rövid leírással.",
-        "scaling": "auto"
-      },
-      "shared-relationship-techniques": {
-        "title": "Közös kapcsolati technikák",
-        "text": [
-          "A páros eszköztárban heti kapcsolati check-in, visszakapcsolódási rituálék és a közös megállapodások áttekintése is helyet kap."
-        ],
-        "image": "assets/screenshots/shared-relationship-techniques_sectionStacked.png",
-        "alt": "Páros technikák kártyái a biztonságos használatról szóló figyelmeztetés alatt.",
-        "scaling": "auto"
-      }
-    }
+    ]
   }
 }

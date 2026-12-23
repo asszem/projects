@@ -10,17 +10,6 @@
       "This web app gives students and anyone refreshing their linear algebra a focused space to practice matrix multiplication. Two input matrices sit beside an editable result grid, so you can work through the row-by-column dot products directly in the browser.",
       "Practice mode turns the mechanics into active recall rather than passive reading. Entering values cell by cell forces you to track dimensions, signs, and intermediate sums without clutter.",
       "Instant verification closes the loop as soon as you finish a calculation. You can spot mistakes early, adjust your approach, and build speed before moving on to larger problems."
-    ],
-    "sections": {
-      "practice-mode": {
-        "title": "Practice mode",
-        "text": [
-          "Practice mode lets you compute the product of two matrices and verify the result."
-        ],
-        "image": "assets/screenshots/matrix-practice-mode_sectionStacked.png",
-        "alt": "Two input matrices and an editable result matrix.",
-        "scaling": "auto"
-      }
-    }
+    ]
   }
 }

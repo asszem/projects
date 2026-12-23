@@ -4,143 +4,308 @@
     "poster": "history",
     "videoSources": []
   },
-  "media": {
-    "task-lifecycle-preview": {
-      "image": "assets/screenshots/task-lifecycle-preview.webp",
-      "width": 404,
-      "height": 877,
-      "phoneView": "left-edge",
-      "presentationImages": {
-        "left-edge": {
-          "image": "assets/screenshots/task-lifecycle-preview-plinth-left-edge.webp",
-          "width": 1067,
-          "height": 1600
-        },
-        "right-edge": {
-          "image": "assets/screenshots/task-lifecycle-preview-plinth-right-edge.webp",
-          "width": 1067,
-          "height": 1600
-        },
-        "front": {
-          "image": "assets/screenshots/task-lifecycle-preview-plinth-front.webp",
-          "width": 1066,
-          "height": 1600
-        }
-      }
-    },
-    "someday": {
-      "image": "assets/screenshots/someday.webp",
-      "width": 402,
-      "height": 875,
-      "phoneView": "front",
-      "presentationImages": {
-        "left-edge": {
-          "image": "assets/screenshots/someday-plinth-left-edge.webp",
-          "width": 1067,
-          "height": 1600
-        },
-        "right-edge": {
-          "image": "assets/screenshots/someday-plinth-right-edge.webp",
-          "width": 1067,
-          "height": 1600
-        },
-        "front": {
-          "image": "assets/screenshots/someday-plinth-front.webp",
-          "width": 1066,
-          "height": 1600
-        }
-      }
-    },
-    "history": {
-      "image": "assets/screenshots/history.webp",
-      "width": 403,
-      "height": 875,
-      "phoneView": "left-edge",
-      "presentationImages": {
-        "left-edge": {
-          "image": "assets/screenshots/history-plinth-left-edge.webp",
-          "width": 1067,
-          "height": 1600
-        },
-        "right-edge": {
-          "image": "assets/screenshots/history-plinth-right-edge.webp",
-          "width": 1067,
-          "height": 1600
-        },
-        "front": {
-          "image": "assets/screenshots/history-plinth-front.webp",
-          "width": 1066,
-          "height": 1600
-        }
-      }
-    },
-    "task-lifecycle-summary": {
-      "image": "assets/screenshots/task-lifecycle-summary.webp",
-      "width": 374,
-      "height": 153
-    },
-    "daily-review": {
-      "image": "assets/screenshots/daily-review.webp",
-      "width": 404,
-      "height": 877,
-      "phoneView": "left-edge",
-      "presentationImages": {
-        "left-edge": {
-          "image": "assets/screenshots/daily-review-plinth-left-edge.webp",
-          "width": 1067,
-          "height": 1600
-        },
-        "right-edge": {
-          "image": "assets/screenshots/daily-review-plinth-right-edge.webp",
-          "width": 1067,
-          "height": 1600
-        },
-        "front": {
-          "image": "assets/screenshots/daily-review-plinth-front.webp",
-          "width": 1066,
-          "height": 1600
-        }
-      }
-    }
-  },
   "sections": [
     {
       "id": "philosophy",
-      "layout": "text-only"
+      "layout": "text-only",
+      "content": {
+        "en": {
+          "title": "Making fewer commitments",
+          "text": [
+            "A growing backlog can make it difficult to decide what genuinely matters today. I'll Do It Today! introduces a deliberate constraint: a maximum of five daily tasks. Once the plan is locked, task names stay fixed, while users can complete or reopen tasks. The design encourages realistic expectations and a sense of commitment to the day."
+          ]
+        },
+        "hu": {
+          "title": "A korlátozás ereje",
+          "text": [
+            "Az app szándékosan korlátoz téged. A hagyományos feladatkezelő alkalmazásokkal ellentétben itt nem az a cél, hogy minden feladatot rögzíts, ami csak eszedbe jut. A lényeg, hogy felismerd, melyek azok a feladatok, amelyeket aznap valóban fontosnak tartasz elvégezni.",
+            "Ebben két dolog segít:",
+            "- A napi öt feladatos limit arra kényszerít, hogy átgondold, mi az, ami tényleg fontos, és aminek helye van a mai listádon.",
+            "- A napi lista lezárása után már nincs lehetőséged arra, hogy változtass a kiválasztott feladatokon.",
+            "Amikor elkezded használni az alkalmazást, hamar érezni fogod ennek a két korlátozásnak az erejét.",
+            "A reggeli áttekintés során egészen más súlya lesz annak, hogy milyen feladatokat választasz aznapra. Már a döntés pillanatában tudod, hogy a lista lezárása után nem gondolhatod meg magad. Ez egyfajta elköteleződést teremt a saját döntésed mellett.",
+            "Eleinte ez furcsa lehet, sőt, talán még utálni is fogod miatta az appot. De pont ez a lényeg: idővel megtanít arra, hogy tudatosabban válaszd ki a napi feladataidat, és érezd a saját döntéseid súlyát.",
+            "Ebben különbözik ez az app a többitől. A feladataid kezelésén túl abban is segít, hogy a figyelmed azon maradjon, amit te magad fontosnak ítéltél."
+          ]
+        }
+      }
     },
     {
       "id": "lifecycle",
       "layout": "image-left",
-      "media": "task-lifecycle-preview",
-      "supportingMedia": "task-lifecycle-summary"
+      "media": {
+        "image": "assets/screenshots/task-lifecycle-preview.webp",
+        "width": 404,
+        "height": 877,
+        "phoneView": "left-edge",
+        "presentationImages": {
+          "left-edge": {
+            "image": "assets/screenshots/task-lifecycle-preview-plinth-left-edge.webp",
+            "width": 1067,
+            "height": 1600
+          },
+          "right-edge": {
+            "image": "assets/screenshots/task-lifecycle-preview-plinth-right-edge.webp",
+            "width": 1067,
+            "height": 1600
+          },
+          "front": {
+            "image": "assets/screenshots/task-lifecycle-preview-plinth-front.webp",
+            "width": 1066,
+            "height": 1600
+          }
+        },
+        "content": {
+          "en": {
+            "alt": "Task journal showing released status and a partial timeline"
+          },
+          "hu": {
+            "alt": "Napi feladatlista"
+          }
+        }
+      },
+      "supportingMedia": {
+        "image": "assets/screenshots/task-lifecycle-summary.webp",
+        "width": 374,
+        "height": 153,
+        "content": {
+          "en": {
+            "alt": "Task summary: 11 days and two returns"
+          },
+          "hu": {
+            "alt": "Feladatösszesítő: 11 nap és két visszahozás"
+          }
+        }
+      },
+      "content": {
+        "en": {
+          "title": "Every task has a story",
+          "text": [
+            "A dedicated task journal reconstructs the recorded lifecycle of an individual task as a chronological flowchart. Creation, postponement, renewed commitments and eventual resolution become visible steps in its journey. Summary statistics show its current status, creation date, elapsed days and return count. Previous and next controls support exploration of other task journals.",
+            "The journal offers an opportunity to reflect on patterns of postponement and changing priorities. The illustrated example, Complex Task Lifecycle, was eventually released after 11 days and two returns."
+          ]
+        },
+        "hu": {
+          "title": "A napi áttekintés",
+          "text": [
+            "A Feladatnapló időrendi folyamatábrán jeleníti meg az egyes feladatok rögzített életútját. A létrehozás, a halasztások, az újbóli vállalások és a végső lezárás látható állomásokká válnak. Az összesítő adatok megmutatják az aktuális állapotot, a létrehozás dátumát, az eltelt napokat és a visszahozások számát. Az előző és következő gombokkal további feladatnaplók tekinthetők meg.",
+            "A napló lehetőséget ad a halogatás és a változó prioritások mintázatainak felismerésére. A bemutatott Complex Task Lifecycle feladatot 11 nap és két visszahozás után engedte el a felhasználó."
+          ]
+        }
+      }
     },
     {
       "id": "today-someday",
       "layout": "image-right",
-      "media": "someday"
+      "media": {
+        "image": "assets/screenshots/someday.webp",
+        "width": 402,
+        "height": 875,
+        "phoneView": "front",
+        "presentationImages": {
+          "left-edge": {
+            "image": "assets/screenshots/someday-plinth-left-edge.webp",
+            "width": 1067,
+            "height": 1600
+          },
+          "right-edge": {
+            "image": "assets/screenshots/someday-plinth-right-edge.webp",
+            "width": 1067,
+            "height": 1600
+          },
+          "front": {
+            "image": "assets/screenshots/someday-plinth-front.webp",
+            "width": 1066,
+            "height": 1600
+          }
+        },
+        "content": {
+          "en": {
+            "alt": "Deferred tasks with waiting times"
+          },
+          "hu": {
+            "alt": "Félretett feladatok várakozási idővel"
+          }
+        }
+      },
+      "content": {
+        "en": {
+          "title": "Today and Someday",
+          "text": [
+            "Today holds up to five immediate commitments. Someday gives future intentions a dedicated space, showing how long each task has been waiting. Swipe gestures make it easy to reconsider priorities and bring a deferred task back into today's plan when the plan is open and capacity permits."
+          ]
+        },
+        "hu": {
+          "title": "A Majd megcsinálom! lista",
+          "text": [
+            "A Mai terv legfeljebb öt aktuális vállalásnak ad helyet. A Majd megcsinálom! lista a későbbi szándékokat gyűjti, és megmutatja, mióta várakoznak az egyes feladatok. Az oldalirányú húzómozdulatokkal egyszerűen újragondolhatók a prioritások, és nyitott napi terv és szabad hely esetén a félretett feladatok visszahozhatók a mai tervbe."
+          ]
+        }
+      }
     },
     {
       "id": "review",
       "layout": "image-left",
-      "media": "daily-review"
+      "media": {
+        "image": "assets/screenshots/daily-review.webp",
+        "width": 404,
+        "height": 877,
+        "phoneView": "left-edge",
+        "presentationImages": {
+          "left-edge": {
+            "image": "assets/screenshots/daily-review-plinth-left-edge.webp",
+            "width": 1067,
+            "height": 1600
+          },
+          "right-edge": {
+            "image": "assets/screenshots/daily-review-plinth-right-edge.webp",
+            "width": 1067,
+            "height": 1600
+          },
+          "front": {
+            "image": "assets/screenshots/daily-review-plinth-front.webp",
+            "width": 1066,
+            "height": 1600
+          }
+        },
+        "content": {
+          "en": {
+            "alt": "Yesterday review with carryover, defer and release actions"
+          },
+          "hu": {
+            "alt": "Tegnapi áttekintés újravállalási, halasztási és elengedési lehetőségekkel"
+          }
+        }
+      },
+      "content": {
+        "en": {
+          "title": "A conscious daily review",
+          "text": [
+            "Unfinished tasks from yesterday can be brought forward, deferred or deliberately released. Individual gestures and bulk actions make the review efficient. Letting go is a meaningful outcome when an earlier intention no longer deserves attention."
+          ]
+        },
+        "hu": {
+          "title": "A Feladatnapló",
+          "text": [
+            "A Feladatnapló időrendi folyamatábrán jeleníti meg az egyes feladatok rögzített életútját. A létrehozás, a halasztások, az újbóli vállalások és a végső lezárás látható állomásokká válnak. Az összesítő adatok megmutatják az aktuális állapotot, a létrehozás dátumát, az eltelt napokat és a visszahozások számát. Az előző és következő gombokkal további feladatnaplók tekinthetők meg.",
+            "A napló lehetőséget ad a halogatás és a változó prioritások mintázatainak felismerésére. A bemutatott Complex Task Lifecycle feladatot 11 nap és két visszahozás után engedte el a felhasználó."
+          ]
+        }
+      }
     },
     {
       "id": "history",
       "layout": "image-right",
-      "media": "history"
+      "media": {
+        "image": "assets/screenshots/history.webp",
+        "width": 403,
+        "height": 875,
+        "phoneView": "left-edge",
+        "presentationImages": {
+          "left-edge": {
+            "image": "assets/screenshots/history-plinth-left-edge.webp",
+            "width": 1067,
+            "height": 1600
+          },
+          "right-edge": {
+            "image": "assets/screenshots/history-plinth-right-edge.webp",
+            "width": 1067,
+            "height": 1600
+          },
+          "front": {
+            "image": "assets/screenshots/history-plinth-front.webp",
+            "width": 1066,
+            "height": 1600
+          }
+        },
+        "content": {
+          "en": {
+            "alt": "Historical tasks grouped by day"
+          },
+          "hu": {
+            "alt": "Korábbi feladatok napok szerint"
+          }
+        }
+      },
+      "content": {
+        "en": {
+          "title": "A history with context",
+          "text": [
+            "The historical overview groups previous outcomes by day, distinguishing completed, deferred and released tasks. Transition counts add context, and individual entries open their task journals. The history becomes a personal record of decisions and accomplishments."
+          ]
+        },
+        "hu": {
+          "title": "Előzmények összefüggésekkel",
+          "text": [
+            "A Megcsináltam nézet napok szerint csoportosítja a korábbi eredményeket, megkülönböztetve az elvégzett, halasztott és elengedett feladatokat. Az állapotváltozások száma további összefüggéseket mutat, az egyes bejegyzésekből pedig megnyitható a Feladatnapló. Idővel a felület a döntések és eredmények személyes történetévé válik."
+          ]
+        }
+      }
     },
     {
       "id": "personality",
-      "layout": "text-only"
+      "layout": "text-only",
+      "content": {
+        "en": {
+          "title": "Productivity with personality",
+          "text": [
+            "A mobile-first interface combines animated text decorations, gesture-based interactions and configurable visual and audio feedback. Colour themes, motivational styles, sound themes and Hungarian and English language options let users personalize their experience."
+          ]
+        },
+        "hu": {
+          "title": "Személyre szabható élmény",
+          "text": [
+            "A mobilra tervezett felület animált szövegkiemeléseket, gesztusvezérlést és beállítható vizuális, illetve hangvisszajelzéseket kínál. A színtémák, motivációs stílusok, hangtémák, valamint a magyar és angol nyelv közötti választás személyre szabhatóvá teszik az élményt."
+          ]
+        }
+      }
     },
     {
       "id": "engineering",
-      "layout": "text-only"
+      "layout": "text-only",
+      "content": {
+        "en": {
+          "title": "Engineering the experience",
+          "text": [
+            "The application uses Vue 3 and Vite for its mobile-first PWA frontend, with PHP and MariaDB supporting signed-in state. Guests can keep their plans in the browser; signed-in users can synchronize across devices. The documented architecture includes a browser cache and retry outbox, version checks, transactional operations and idempotent client mutation retries. The repository provides targeted verification scripts for state transitions, synchronization, conflict handling and portable data operations.",
+            "The task journal adds an interesting engineering challenge: preserving task identity across days and translating recorded transitions into a readable visual history."
+          ]
+        },
+        "hu": {
+          "title": "A technikai háttér",
+          "text": [
+            "A todo appok a fejlesztés Hello Worldjei. Részben ezért is kezdtem én is ezzel, de azért is, mert alapból imádom a feladatkezelő alkalmazásokat. \nNagyon sokféle appot kipróbáltam, egyszerűtől a komplexig, Asana, Remember The Milk, Todoist, Google tasks, todo.txt vim-ben, Trello, Bullett Journal, Google Keep, stb. \nNéha pont az egyszerűség a fontos, csak gyorsan be tudjam dobálni a feladatokat, máskor viszont a funkciógazdagság. Lehessen prioritást beállítani, dátumokat, határidőket hozzárendelni, címkéket használni, csoportosítani, kategorizálni, szűrni, más felhasználókkal kollaborálni.",
+            "A saját alkalmazásomban egy olyan újszerű megvalósításra törekedtem, amit még nem láttam máshol és ami számomra hasznos lehet. Mert úgy írom az alkalmazást, hogy azt én is használom. Egyszerre törekszem az egyszerűségre, a letisztult felületre, nem elárasztani a felhasználót sok mindennel.",
+            "De közben ott van az alkalmazásban a komplexitás is, különösen mióta a Majd megcsinálom oldal is bejött a képbe.",
+            "Az AI-al történő kódolás teszi lehetővé számomra, hogy olyan funkciókat is pillanatok alatt megvalósítsak, ami korábban számomra annyi időt elvett volna, hogy bele sem kezdtem volna.",
+            "Például a különböző stílusú motivációs idézetek, a sötét és világos témák, a hanghatások, de még a nyelvi lokalizáció is az AI-nak gyakorlatilag csak pár prompt kérdése.",
+            "Innen átadom a szót a gépnek, mert a technikai részét szándékosan nem nézem, szabad kezet adtam a gépnek a tech stack megválasztásában és az implementációban.",
+            "A mobilközpontú PWA frontendje Vue 3 és Vite alapú, a bejelentkezett felhasználók állapotát PHP és MariaDB kezeli. Vendégként a böngésző tárolja a terveket, bejelentkezve az adatok eszközök között szinkronizálhatók. A dokumentált architektúra böngészőoldali gyorsítótárat, újrapróbálkozási műveleti sort, verzióellenőrzést, tranzakciókat és idempotens kliensműveleteket alkalmaz. A projekt célzott automatizált ellenőrzéseket tartalmaz az állapotváltozásokra, a szinkronizációra, a konfliktuskezelésre és az adatok hordozhatóságára.",
+            "A Feladatnapló külön kihívása a feladatok azonosságának megőrzése a napokon át, valamint a rögzített állapotváltozások áttekinthető vizuális megjelenítése."
+          ]
+        }
+      }
     },
     {
       "id": "journey",
       "layout": "text-only",
-      "showLiveLink": true
+      "showLiveLink": true,
+      "content": {
+        "en": {
+          "title": "An evolving product",
+          "text": [
+            "The project began with a focused idea about daily commitments and has grown into a system for managing intentions over time. Its development reflects my approach to AI-enabled product engineering: establish a clear product philosophy, build a working experience and expand its capabilities while preserving the simplicity of the core routine."
+          ]
+        },
+        "hu": {
+          "title": "Egy folyamatosan fejlődő termék",
+          "text": [
+            "A projekt a maximalizált napi vállalásokra épülő egyszerű ötletből indult és ahogy elkezdtem használni, folyamatosan jöttek az újabb funkciók.",
+            "A jövőre nézve az egyik nagy kihívás számomra, hogy ne akarjam telezsúfolni még több funkcióval, ami már az egyszerűség és a napi használat rovására menne.",
+            "Viszont ha eszembe jut olyan újszerű megoldás, ami még különlegesebbé, egyedibbé teszi az alkalmazást és a használatát, akkor az AI segítségével hamar meg tudom valósítani."
+          ]
+        }
+      }
     }
   ]
 }

@@ -3,7 +3,33 @@
   "sections": [
     {
       "id": "basal-metabolism",
-      "layout": "stacked"
+      "layout": "stacked",
+      "content": {
+        "en": {
+          "title": "Basal metabolism",
+          "text": [
+            "The tutorial introduces basal metabolism through a highlighted cell in the Petri dish."
+          ]
+        },
+        "hu": {
+          "title": "Alapanyagcsere",
+          "text": [
+            "Az oktatómód a Petri-csészében kijelölt sejten keresztül mutatja be az alapanyagcserét."
+          ]
+        }
+      },
+      "media": {
+        "image": "assets/screenshots/basal-metabolism-tutorial_sectionStacked.png",
+        "scaling": "auto",
+        "content": {
+          "en": {
+            "alt": "Petri dish with a highlighted cell and tutorial panel."
+          },
+          "hu": {
+            "alt": "Petri-csésze kijelölt sejttel és oktatópanellel."
+          }
+        }
+      }
     }
   ],
   "scaling": "auto",

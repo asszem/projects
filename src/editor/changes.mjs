@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 export const limits = JSON.parse(await readFile(new URL('../../configuration/editor.json', import.meta.url)));
 const slug = '[a-z0-9]+(?:-[a-z0-9]+)*';
 const projectCopy = new RegExp(`^projects/${slug}/content/(en|hu)\\.json$`);
+const projectPage = new RegExp(`^projects/${slug}/configuration/page\\.json$`);
 const imagePath = new RegExp(`^projects/${slug}/assets/(?:(?:screenshots|cover-images)/(?:en/|hu/)?[\\w.-]+|preview)\\.(png|jpe?g|webp|gif)$`, 'i');
 
 export class RequestError extends Error {
@@ -14,7 +15,7 @@ export class RequestError extends Error {
 
 function textKind(file, field) {
   const validPart = (part) => typeof part === 'string' && /^[\w-]+$/.test(part);
-  if (!Array.isArray(field) || !field.length || field.length > 4) return;
+  if (!Array.isArray(field) || !field.length || field.length > 6) return;
   if (/^content\/about\/(en|hu)\.json$/.test(file)) {
     if (field.length === 2 && Number.isSafeInteger(field[0]) && field[0] >= 0) {
       if (field[1] === 'title') return 'text';
@@ -30,6 +31,11 @@ function textKind(file, field) {
   if (projectCopy.test(file)) {
     if (/^(?:project-title|card\.summary|page\.introTitle|page\.sections\.[a-z0-9-]+\.(?:title|alt)|page\.media\.[a-z0-9-]+\.(?:alt|caption))$/.test(key)) return 'text';
     if (/^page\.(?:description|sections\.[a-z0-9-]+\.text)$/.test(key)) return 'paragraphs';
+  }
+  if (projectPage.test(file)) {
+    if (/^sections\.(?:0|[1-9][0-9]*)\.content\.(en|hu)\.title$/.test(key)) return 'text';
+    if (/^sections\.(?:0|[1-9][0-9]*)\.content\.(en|hu)\.text$/.test(key)) return 'paragraphs';
+    if (/^(?:sections\.(?:0|[1-9][0-9]*)\.(?:media|supportingMedia)|hero\.poster)\.content\.(en|hu)\.(?:alt|caption)$/.test(key)) return 'text';
   }
 }
 

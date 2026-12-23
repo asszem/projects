@@ -3,7 +3,33 @@
   "sections": [
     {
       "id": "game-rules",
-      "layout": "stacked"
+      "layout": "stacked",
+      "content": {
+        "en": {
+          "title": "Game rules",
+          "text": [
+            "The help panel explains how to find words on the letter grid."
+          ]
+        },
+        "hu": {
+          "title": "Játékszabályok",
+          "text": [
+            "A súgó a betűrács fölött mutatja be a szókeresés szabályait."
+          ]
+        }
+      },
+      "media": {
+        "image": "assets/screenshots/game-rules_sectionStacked.png",
+        "scaling": "auto",
+        "content": {
+          "en": {
+            "alt": "Rules dialog in front of the letter grid."
+          },
+          "hu": {
+            "alt": "Játékszabályok a betűrács előtt."
+          }
+        }
+      }
     }
   ],
   "scaling": "auto",

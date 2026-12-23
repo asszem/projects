@@ -6,17 +6,6 @@
     "summary": "Itt a valamilyen formában már kipróbálható játék ötleteim vannak, jelenleg egy petricsésze-szimulátor, ahol a baktériumtenyészetet vattacukorral lehet etetni és a baktériumok szaporodnak, ha elég tápanyag van.\n\nA játék célja, hogy a baktériumtenyészetet minél tovább életben tartsuk, miközben a környezetet is figyelembe vesszük.\n\nA játékban különböző baktériumtípusok és tápanyagok találhatók, amelyek különböző hatással vannak a tenyészetre."
   },
   "page": {
-    "description": null,
-    "sections": {
-      "basal-metabolism": {
-        "title": "Alapanyagcsere",
-        "text": [
-          "Az oktatómód a Petri-csészében kijelölt sejten keresztül mutatja be az alapanyagcserét."
-        ],
-        "image": "assets/screenshots/basal-metabolism-tutorial_sectionStacked.png",
-        "alt": "Petri-csésze kijelölt sejttel és oktatópanellel.",
-        "scaling": "auto"
-      }
-    }
+    "description": null
   }
 }

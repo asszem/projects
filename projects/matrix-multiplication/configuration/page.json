@@ -3,7 +3,33 @@
   "sections": [
     {
       "id": "practice-mode",
-      "layout": "stacked"
+      "layout": "stacked",
+      "content": {
+        "en": {
+          "title": "Practice mode",
+          "text": [
+            "Practice mode lets you compute the product of two matrices and verify the result."
+          ]
+        },
+        "hu": {
+          "title": "Gyakorló mód",
+          "text": [
+            "A gyakorló módban két mátrix szorzatát számolhatod ki, majd ellenőrizheted az eredményt."
+          ]
+        }
+      },
+      "media": {
+        "image": "assets/screenshots/matrix-practice-mode_sectionStacked.png",
+        "scaling": "auto",
+        "content": {
+          "en": {
+            "alt": "Two input matrices and an editable result matrix."
+          },
+          "hu": {
+            "alt": "Két bemeneti mátrix és a kitölthető eredménymátrix."
+          }
+        }
+      }
     }
   ],
   "scaling": "auto",

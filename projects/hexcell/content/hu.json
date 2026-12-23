@@ -6,17 +6,6 @@
     "summary": "A Hexcell egy körökre osztott stratégiai játék, amiben egy hexagonális pályán különböző sejteket tudunk irányítani.\n\nA játék célja abszolút testreszabható, sokféle win conditiont állíthatunk be magunknak. 1-6 ember vagy AI játékos játszhatja.\n\nA játékban a sejtek különböző képességekkel rendelkeznek, és a játékosoknak stratégiát kell kidolgozniuk a győzelemhez."
   },
   "page": {
-    "description": null,
-    "sections": {
-      "planning-board": {
-        "title": "Tervezési nézet",
-        "text": [
-          "A tervezési nézetben a hatszögrács mellett a játékosadatok és a sejtműveletek paneljei érhetők el."
-        ],
-        "image": "assets/screenshots/planning-board-and-command-panels_sectionStacked.png",
-        "alt": "Színes sejtcsoportok hatszögrácson, mellettük a parancspanelek.",
-        "scaling": "auto"
-      }
-    }
+    "description": null
   }
 }

@@ -6,17 +6,6 @@
     "summary": "A Hexrex egy egyszerű logikai játék, ahol a játékosnak egy hexagonális rácson kell elhelyeznie a különböző színű és formájú elemeket úgy, hogy azok megfeleljenek bizonyos szabályoknak.\n\nA játék célja, hogy a lehető legnagyobb területet foglaljuk el a rácson, miközben betartjuk a szabályokat.\n\nA játék különböző nehézségi szinteket kínál, így mindenki megtalálhatja a számára megfelelő kihívást."
   },
   "page": {
-    "description": null,
-    "sections": {
-      "game-setup": {
-        "title": "Új játék beállításai",
-        "text": [
-          "Az új játék ablakában a tábla mérete és a játékosok beállításai választhatók ki."
-        ],
-        "image": "assets/screenshots/new-game-setup_sectionStacked.png",
-        "alt": "Az új játék beállítóablaka a hatszögrács előtt.",
-        "scaling": "auto"
-      }
-    }
+    "description": null
   }
 }

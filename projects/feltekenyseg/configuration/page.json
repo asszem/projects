@@ -3,27 +3,183 @@
   "sections": [
     {
       "id": "main-page",
-      "layout": "stacked"
+      "layout": "stacked",
+      "content": {
+        "en": {
+          "title": "Home page",
+          "text": [
+            "The home page offers three starting points: understanding the feeling, reflecting on your situation, and choosing an exercise."
+          ]
+        },
+        "hu": {
+          "title": "Kezdőlap",
+          "text": [
+            "A kezdőlap három kiindulópontot kínál: az érzés megértését, a saját helyzet átgondolását és egy gyakorlat kiválasztását."
+          ]
+        }
+      },
+      "media": {
+        "image": "assets/screenshots/guide-home_sectionStacked.png",
+        "scaling": "auto",
+        "content": {
+          "en": {
+            "alt": "The Féltékenység home page with navigation cards and links to immediate support."
+          },
+          "hu": {
+            "alt": "A Féltékenység kezdőlapja eligazító kártyákkal és gyors segítséget kínáló hivatkozásokkal."
+          }
+        }
+      }
     },
     {
       "id": "understanding-jealousy",
-      "layout": "stacked"
+      "layout": "stacked",
+      "content": {
+        "en": {
+          "title": "Understanding jealousy",
+          "text": [
+            "An everyday example explores the feelings that can accompany jealousy. Reflection prompts help readers notice their first emotions, physical sensations, and thoughts."
+          ]
+        },
+        "hu": {
+          "title": "A féltékenység megértése",
+          "text": [
+            "Egy hétköznapi példa mutatja be, milyen érzések társulhatnak a féltékenységhez. Az önismereti kérdések az első érzésekre, testi jelzésekre és gondolatokra irányítják a figyelmet."
+          ]
+        }
+      },
+      "media": {
+        "image": "assets/screenshots/understanding-jealousy_sectionStacked.png",
+        "scaling": "auto",
+        "content": {
+          "en": {
+            "alt": "An explanation card beside a set of reflection prompts about first feelings."
+          },
+          "hu": {
+            "alt": "Magyarázó kártya és az első érzésekről szóló önismereti kérdések egymás mellett."
+          }
+        }
+      }
     },
     {
       "id": "if-i-am-jealous",
-      "layout": "stacked"
+      "layout": "stacked",
+      "content": {
+        "en": {
+          "title": "If I am jealous",
+          "text": [
+            "The seven-step guide starts with naming the feeling and then explores how to give yourself time before reacting."
+          ]
+        },
+        "hu": {
+          "title": "Ha én vagyok féltékeny",
+          "text": [
+            "A hét lépésből álló útmutató az érzés megnevezésével kezdődik, majd segít átgondolni, hogyan adj magadnak időt a reakció előtt."
+          ]
+        }
+      },
+      "media": {
+        "image": "assets/screenshots/when-i-am-jealous_sectionStacked.png",
+        "scaling": "auto",
+        "content": {
+          "en": {
+            "alt": "The first two steps of the guide with reflection prompts and answer fields."
+          },
+          "hu": {
+            "alt": "Az útmutató első két lépése önismereti kérdésekkel és válaszmezőkkel."
+          }
+        }
+      }
     },
     {
       "id": "if-my-partner-is-jealous",
-      "layout": "stacked"
+      "layout": "stacked",
+      "content": {
+        "en": {
+          "title": "If my partner is jealous",
+          "text": [
+            "The chapter gives examples of listening to your partner and acknowledging their feelings while paying attention to your own needs and boundaries."
+          ]
+        },
+        "hu": {
+          "title": "Ha a partnerem féltékeny",
+          "text": [
+            "A fejezet példákat ad arra, hogyan hallgasd meg a partneredet és ismerd el az érzését, miközben a saját szükségleteidre és határaidra is figyelsz."
+          ]
+        }
+      },
+      "media": {
+        "image": "assets/screenshots/when-my-partner-is-jealous_sectionStacked.png",
+        "scaling": "auto",
+        "content": {
+          "en": {
+            "alt": "Steps for listening and acknowledging feelings, with answer fields alongside."
+          },
+          "hu": {
+            "alt": "A meghallgatásról és az érzés elismeréséről szóló lépések, mellettük válaszmezők."
+          }
+        }
+      }
     },
     {
       "id": "exercise-list",
-      "layout": "stacked"
+      "layout": "stacked",
+      "content": {
+        "en": {
+          "title": "Exercise list",
+          "text": [
+            "The list shows each exercise’s topic, duration, and whether it is intended for individual or shared practice."
+          ]
+        },
+        "hu": {
+          "title": "Gyakorlatok",
+          "text": [
+            "A rövid egyéni és páros gyakorlatok témák, időtartam és részvételi forma szerint segítenek választani."
+          ]
+        }
+      },
+      "media": {
+        "image": "assets/screenshots/exercise-library_sectionStacked.png",
+        "scaling": "auto",
+        "content": {
+          "en": {
+            "alt": "Two columns of exercise cards with durations and short descriptions."
+          },
+          "hu": {
+            "alt": "Gyakorlatkártyák két oszlopban, időtartammal és rövid leírással."
+          }
+        }
+      }
     },
     {
       "id": "shared-relationship-techniques",
-      "layout": "stacked"
+      "layout": "stacked",
+      "content": {
+        "en": {
+          "title": "Shared relationship techniques",
+          "text": [
+            "The toolkit for partners includes weekly check-ins, reconnection rituals, and ways to review shared agreements."
+          ]
+        },
+        "hu": {
+          "title": "Közös kapcsolati technikák",
+          "text": [
+            "A páros eszköztárban heti kapcsolati check-in, visszakapcsolódási rituálék és a közös megállapodások áttekintése is helyet kap."
+          ]
+        }
+      },
+      "media": {
+        "image": "assets/screenshots/shared-relationship-techniques_sectionStacked.png",
+        "scaling": "auto",
+        "content": {
+          "en": {
+            "alt": "Cards for shared techniques below a notice about when they are safe to use."
+          },
+          "hu": {
+            "alt": "Páros technikák kártyái a biztonságos használatról szóló figyelmeztetés alatt."
+          }
+        }
+      }
     }
   ],
   "scaling": "auto",

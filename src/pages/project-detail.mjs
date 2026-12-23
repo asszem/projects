@@ -7,13 +7,13 @@ const controls = {
   hu: { enlarge: 'Kép nagyítása', close: 'Kép bezárása', play: 'Előnézet lejátszása' },
 };
 
-function figure(media, language, base, file, eager = false, sources = []) {
-  const { image, width, height, alt, caption, presentationImage } = media[language];
+function figure(media, language, base, eager = false, sources = []) {
+  const { image, width, height, alt, caption, presentationImage, source: { file, field } } = media[language];
   const presentation = sources.length ? null : presentationImage;
   const display = presentation ?? { image, width, height };
   const { enlarge, play } = controls[language];
   const url = escape(base + image);
-  const altField = { file, field: ['page', 'media', media.id, 'alt'], value: alt };
+  const altField = { file, field: [...field, 'alt'], value: alt };
   const dimensions = `width="${width}" height="${height}"`;
   const video = sources.length ? `
     <video hidden muted playsinline loop controls preload="none" poster="${url}" ${dimensions} aria-label="${escape(play)}">
@@ -24,8 +24,23 @@ function figure(media, language, base, file, eager = false, sources = []) {
       <img${editableImage(display.image, null, altField)} src="${escape(base + display.image)}" width="${display.width}" height="${display.height}" alt="${escape(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></a>`;
   return `<figure class="detail-media">
     ${presentation ? `<div class="phone-screen-presentation">${imageLink}</div>` : imageLink}${video}${playButton}
-    ${caption ? `<figcaption${editable(file, ['page', 'media', media.id, 'caption'], caption)}>${escape(caption)}</figcaption>` : ''}
+    ${caption ? `<figcaption${editable(file, [...field, 'caption'], caption)}>${escape(caption)}</figcaption>` : ''}
   </figure>`;
+}
+
+function detailSection(section, language, base, liveLink) {
+  const { title, text, source } = section.content[language];
+  return `<section class="detail-section layout-${section.layout}">
+      <h2${editable(source.file, [...source.field, 'title'], title)}>${escape(title)}</h2>
+      <div class="detail-section-body">
+        <div class="detail-section-copy">
+          <div${editable(source.file, [...source.field, 'text'], text, 'paragraphs')}>${paragraph({ [language]: text }, language)}</div>
+          ${section.supportingMedia ? figure(section.supportingMedia, language, base) : ''}
+          ${section.showLiveLink ? liveLink : ''}
+        </div>
+        ${section.media ? figure(section.media, language, base) : ''}
+      </div>
+    </section>`;
 }
 
 export function composedDetail(project, language, base, metadata) {
@@ -44,19 +59,9 @@ export function composedDetail(project, language, base, metadata) {
         </section>
         ${liveLink}
       </div>
-      ${figure(poster, language, base, file, true, videoSources)}
+      ${figure(poster, language, base, true, videoSources)}
     </div>
-    ${project.sections.map((section) => `<section class="detail-section layout-${section.layout}">
-      <h2${editable(file, ['page', 'sections', section.id, 'title'], section.title[language])}>${escape(section.title[language])}</h2>
-      <div class="detail-section-body">
-        <div class="detail-section-copy">
-          <div${editable(file, ['page', 'sections', section.id, 'text'], section.text[language], 'paragraphs')}>${paragraph(section.text, language)}</div>
-          ${section.supportingMedia ? figure(section.supportingMedia, language, base, file) : ''}
-          ${section.showLiveLink ? liveLink : ''}
-        </div>
-        ${section.media ? figure(section.media, language, base, file) : ''}
-      </div>
-    </section>`).join('\n')}
+    ${project.sections.map((section) => detailSection(section, language, base, liveLink)).join('\n')}
     <dialog class="detail-image-dialog" aria-label="${escape(controls[language].enlarge)}">
       <form method="dialog"><button class="primary-button" autofocus>${close}</button></form>
       <img alt="">
