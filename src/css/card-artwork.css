@@ -54,7 +54,7 @@
   overflow-wrap: anywhere;
 }
 
-.card-summary p + p { margin-top: .4em; }
+.card-summary :is(p, .copy-list) + :is(p, .copy-list) { margin-top: .4em; }
 
 .card-body .project-art {
   justify-self: center;

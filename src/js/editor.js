@@ -1,3 +1,5 @@
+import { copyBlocks } from './copy-blocks.mjs';
+
 const script = document.querySelector('[data-portfolio-editor]');
 const settings = JSON.parse(script.dataset.portfolioEditor);
 const service = settings.endpoint ? new URL(settings.endpoint).origin : '';
@@ -76,15 +78,22 @@ function renderDraft(node, field, draft) {
     node.textContent = draft.value;
     return;
   }
-  const paragraphs = [].concat(draft.value).flatMap((text) => text.split(/\r?\n(?:[^\S\r\n]*\r?\n)+/));
-  const className = before.nodes.find((child) => child.nodeName === 'P')?.className;
-  node.replaceChildren(...paragraphs.map((text) => {
-    const paragraph = element('p', '', className);
-    text.split(/\r?\n/).forEach((line, index) => {
-      if (index) paragraph.append(element('br'));
-      appendEmphasis(paragraph, line);
-    });
-    return paragraph;
+  const originalBlock = before.nodes.find((child) => ['P', 'UL'].includes(child.nodeName));
+  const className = [...(originalBlock?.classList ?? [])].filter((name) => name !== 'copy-list').join(' ');
+  node.replaceChildren(...copyBlocks(draft.value).map(({ tag, lines }) => {
+    const block = element(tag, '', className);
+    if (tag === 'ul') block.classList.add('copy-list');
+    for (const [index, line] of lines.entries()) {
+      if (tag === 'ul') {
+        const item = element('li');
+        appendEmphasis(item, line);
+        block.append(item);
+      } else {
+        if (index) block.append(element('br'));
+        appendEmphasis(block, line);
+      }
+    }
+    return block;
   }));
 }
 

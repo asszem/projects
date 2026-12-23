@@ -46,7 +46,8 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 va
 a { color: inherit; text-decoration: none; }
 a:focus-visible, .language-switch button:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 img { display: block; max-width: 100%; border-radius: var(--photo-radius, 0); }
-h1, h2, h3, p { margin: 0; }
+h1, h2, h3, p, .copy-list { margin: 0; }
+.copy-list { padding-inline-start: 1.4em; }
 h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -.055em; }
 
 .container { width: min(100% - 5rem, 72rem); margin-inline: auto; }
@@ -85,8 +86,8 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -.0
 .primary-button > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .project-description { margin-top: 1.5rem; }
 :is(.project-description, .detail-section) > h2 { margin-bottom: .75rem; font-size: clamp(1.5rem, 3vw, 2.25rem); overflow-wrap: anywhere; }
-:is(.project-description, .detail-section-copy) p { max-width: 64ch; color: var(--muted); font-size: 1.0625rem; }
-:is(.project-description, .detail-section-copy) p + p { margin-top: .75rem; }
+:is(.project-description, .detail-section-copy) :is(p, .copy-list) { max-width: 64ch; color: var(--muted); font-size: 1.0625rem; }
+:is(.project-description, .detail-section-copy) :is(p, .copy-list) + :is(p, .copy-list) { margin-top: .75rem; }
 .detail-section { padding-block: clamp(1.25rem, 4vw, 2.5rem); border-top: 1px solid var(--line); }
 .detail-section-body { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: clamp(1rem, 4vw, 3rem); }
 .detail-section img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--panel); }
@@ -395,8 +396,8 @@ body { isolation: isolate; display: flex; min-height: 100dvh; flex-direction: co
 
 .about-section + .about-section { margin-top: 1.75rem; }
 .about-section h2 { margin-bottom: .65rem; color: var(--about-heading); }
-.about-section p { line-height: 1.65; }
-.about-section p + p { margin-top: .75rem; }
+.about-section :is(p, .copy-list) { line-height: 1.65; }
+.about-section :is(p, .copy-list) + :is(p, .copy-list) { margin-top: .75rem; }
 .about-section a { color: var(--blue-dark); text-decoration: underline; text-underline-offset: .15em; }
 
 @media (min-width: 44rem) {

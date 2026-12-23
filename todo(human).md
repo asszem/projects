@@ -4,14 +4,20 @@ Do not use Codex for what ChatGPT can do
 
 # Todo
 
+feat: editor mode. IDKFA enables editor buttons. One is Enter Edit mode, which enables the contextual editor. Other is to display header ids, which will display configuration keys so i can easily find that config item. another toggle button is to display visual helper lines, like the grid on main page.
+
 ## Project pages
-- Have the hero image be different from a section image
-- in configuration consolidate media with sections, so I can easily find all configuration for a section in one location
+feat: Have the hero image be different from a section image
+feat: in configuration consolidate media with sections, so I can easily find all configuration for a section in one location
 
 # Later
 
 ## Mockup Phones
+- the fake status bar should be transparent, so use the background of the images and fake it. the battery indicator is off, copy exactly how it looks like on an iPhone.
 - Find better angled real photos
+https://share.gemini.google/bCDcxlEeQd4Z
+https://unblast.com/phone-mockup-generator/ 
+
 - Test how those look on mobiles
 - feat: phoneHighlights feature to add 1-3 highlighted part above the pictures 
 

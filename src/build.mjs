@@ -305,7 +305,7 @@ await Promise.all([
   ...['assets', 'css'].map((directory) => (
     cp(new URL(`./${directory}/`, import.meta.url), new URL(`src/${directory}/`, outputRoot), { recursive: true })
   )),
-  ...scripts.filter((script) => script.endsWith('.js')).map((script) => (
+  ...scripts.filter((script) => script.endsWith('.js') || script === 'copy-blocks.mjs').map((script) => (
     copyFile(new URL(`./js/${script}`, import.meta.url), new URL(`src/js/${script}`, outputRoot))
   )),
 ]);

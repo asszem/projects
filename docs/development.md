@@ -89,15 +89,17 @@ selections, a card must match each row to stay bright.
 
 In profile introductions, card summaries, project descriptions, and section
 text, use `**bold**` for bold, `*italic*` for italics, `\n` for a line break,
-and `\n\n` for a new paragraph.
+and `\n\n` for a new paragraph. Start consecutive lines with `- ` to create
+a bulleted list.
 
 ```json
 {
-  "summary": "**First line.**\n*Second line.*\n\nNext paragraph."
+  "summary": "**First line.**\n*Second line.*\n\n- First item\n- **Second item**"
 }
 ```
 
-In description and section-text arrays, each string starts a new paragraph.
+In description and section-text arrays, each string starts a new block. Keep consecutive items in the same string to
+render them as one list.
 
 Keep shared header, profile, metadata, and UI copy in `content/hu.json` and
 `content/en.json`. Write project copy in `projects/<project-id>/content/hu.json` and
