@@ -6,7 +6,8 @@ const service = settings.endpoint ? new URL(settings.endpoint).origin : '';
 const base = new URL(settings.base, location.href);
 const drafts = new Map();
 const originals = new WeakMap();
-let active = false;
+let editing = false;
+let showKeys = false;
 let session;
 let popup;
 let frame;
@@ -14,6 +15,11 @@ let locked = false;
 let published;
 let overlay;
 let toolbar;
+let editActions;
+let editButton;
+let keysButton;
+let guidesButton;
+let guides;
 let dialog;
 let status;
 let publishButton;
@@ -103,6 +109,7 @@ function refresh() {
     const draft = drafts.get(keyOf(field));
     if (draft || originals.has(node) || (field.alt && drafts.has(keyOf(field.alt)))) renderDraft(node, field, draft);
   }
+  if (showKeys) updateKeys();
   const count = drafts.size;
   if (!locked && !published) status.textContent = count ? `${count} pending edit${count === 1 ? '' : 's'}` : 'Edit mode';
   publishButton.disabled = locked || Boolean(published) || !count || !service || !/^[a-f0-9]{40}$/.test(settings.revision);
@@ -123,24 +130,22 @@ function discard() {
 }
 
 function markerPosition(rect, occupied) {
-  const size = 32;
+  const size = 24;
   const gap = 4;
-  const left = Math.min(innerWidth - size, Math.max(rect.left, 2));
-  const top = Math.min(innerHeight - size, Math.max(rect.top, 2));
-  const overlaps = (x, y) => occupied.some((area) => (
-    x < area.right + gap && x + size + gap > area.left &&
-    y < area.bottom + gap && y + size + gap > area.top
-  ));
-  for (const y of [top, top - size - gap, top + size + gap]) {
+  const left = rect.left - size - gap;
+  if (left < 0) return;
+  const top = Math.min(innerHeight - size, Math.max(rect.top, 0));
+  for (const y of [top, top + size, top - size]) {
     if (y < 0 || y + size > innerHeight) continue;
-    for (const x of [left, left + size + gap, left - size - gap, left + 2 * (size + gap)]) {
-      if (x >= 0 && x + size <= innerWidth && !overlaps(x, y)) return [x, y];
-    }
+    if (!occupied.some((area) => left < area.right && left + size > area.left &&
+        y < area.bottom && y + size > area.top)) return { left, top: y, right: left + size, bottom: y + size };
   }
 }
 
 function trackMarkers() {
-  if (!active) return;
+  if (!editing) return;
+  frame = requestAnimationFrame(trackMarkers);
+  if (dialog.open) return;
   const seen = new Set();
   const occupied = [toolbar.getBoundingClientRect()];
   for (const node of targets()) {
@@ -154,8 +159,8 @@ function trackMarkers() {
     if (!visible || !node.contains(visible)) continue;
     const position = markerPosition(rect, occupied);
     if (!position) continue;
-    const [left, top] = position;
-    occupied.push({ left, top, right: left + 32, bottom: top + 32 });
+    const { left, top } = position;
+    occupied.push(position);
     seen.add(node);
     let marker = markers.get(node);
     if (!marker) {
@@ -171,12 +176,11 @@ function trackMarkers() {
     marker.disabled = locked || Boolean(published);
   }
   for (const [node, marker] of markers) {
-    if (!seen.has(node) && document.activeElement !== marker) {
+    if (!seen.has(node)) {
       marker.remove();
       markers.delete(node);
     }
   }
-  frame = requestAnimationFrame(trackMarkers);
 }
 
 function inputLabel(text, input) {
@@ -308,7 +312,7 @@ async function trackDeployment() {
   commit.href = published.url;
   commit.target = '_blank';
   commit.rel = 'noopener';
-  toolbar.append(commit);
+  editActions.append(commit);
   for (let attempt = 0; attempt < 60; attempt += 1) {
     await new Promise((resolve) => setTimeout(resolve, 5000));
     let run;
@@ -358,13 +362,67 @@ async function saveDrafts() {
   }
 }
 
-function toggleMode(signIn = true) {
-  if (!overlay) {
+function setEditing(enabled) {
+  editing = enabled;
+  editButton.setAttribute('aria-pressed', String(editing));
+  editButton.textContent = editing ? 'Leave edit mode' : 'Enter edit mode';
+  overlay.hidden = editActions.hidden = !editing;
+  document.body.classList.toggle('portfolio-editing', editing);
+  if (editing) {
+    refresh();
+    trackMarkers();
+    if (!published && !service) status.textContent = 'Preview mode. Publishing service is unconfigured.';
+    else if (!published && !settings.revision) status.textContent = 'Preview mode. Publish from the deployed site.';
+  } else {
+    cancelAnimationFrame(frame);
+    for (const marker of markers.values()) marker.remove();
+    markers.clear();
+  }
+}
+
+function updateKeys() {
+  for (const node of targets()) {
+    if (!node.closest('h1, h2, h3, h4, h5, h6, .header-copy')) continue;
+    if (showKeys) {
+      const id = node.dataset.editorId || node.id || descriptor(node).field.join('.');
+      node.dataset.editorKey = `${id} - ${node.textContent.trim()}`;
+    } else {
+      delete node.dataset.editorKey;
+    }
+  }
+}
+
+function setKeys(enabled) {
+  showKeys = enabled;
+  keysButton.setAttribute('aria-pressed', String(enabled));
+  document.body.classList.toggle('portfolio-editor-keys', enabled);
+  updateKeys();
+}
+
+function setGuides(enabled) {
+  guidesButton.setAttribute('aria-pressed', String(enabled));
+  guides.hidden = !enabled || Boolean(document.querySelector('.project-grid'));
+  document.dispatchEvent(new CustomEvent('portfolio:editor-guides', { detail: enabled }));
+}
+
+function closeToolbar() {
+  setEditing(false);
+  setKeys(false);
+  setGuides(false);
+  toolbar.hidden = true;
+}
+
+function openToolbar() {
+  if (!toolbar) {
     const stylesheet = element('link');
     stylesheet.rel = 'stylesheet';
     stylesheet.href = new URL('src/css/editor.css', base);
     document.head.append(stylesheet);
     overlay = element('div', '', 'portfolio-editor-ui portfolio-editor-markers');
+    overlay.hidden = true;
+    guides = element('div', '', 'portfolio-editor-ui portfolio-editor-guides');
+    guides.hidden = true;
+    guides.setAttribute('aria-hidden', 'true');
     toolbar = element('div', '', 'portfolio-editor-ui portfolio-editor-toolbar');
     toolbar.role = 'region';
     toolbar.setAttribute('aria-label', 'Portfolio editor');
@@ -373,27 +431,23 @@ function toggleMode(signIn = true) {
     publishButton = button('Publish', saveDrafts);
     discardButton = button('Discard edits', discard);
     signInButton = button('Sign in with GitHub', login);
-    toolbar.append(status, signInButton, publishButton, discardButton, button('Exit edit mode', () => toggleMode()));
+    editActions = element('div', '', 'portfolio-editor-actions');
+    editActions.hidden = true;
+    editActions.append(status, signInButton, publishButton, discardButton);
+    editButton = button('Enter edit mode', () => setEditing(!editing));
+    keysButton = button('Show header IDs', () => setKeys(!showKeys));
+    guidesButton = button('Show visual guides', () => setGuides(guidesButton.getAttribute('aria-pressed') === 'false'));
+    for (const toggle of [editButton, keysButton, guidesButton]) toggle.setAttribute('aria-pressed', 'false');
+    toolbar.append(editButton, keysButton, guidesButton, editActions, button('Close editor', closeToolbar));
     dialog = element('dialog', '', 'portfolio-editor-ui portfolio-editor-dialog');
     dialog.setAttribute('aria-labelledby', 'portfolio-editor-heading');
     dialog.addEventListener('cancel', (event) => {
       if (dialog.querySelector('button[type="button"]:disabled')) event.preventDefault();
     });
-    document.body.append(overlay, toolbar, dialog);
+    document.body.append(guides, overlay, toolbar, dialog);
   }
-  active = !active;
-  overlay.hidden = toolbar.hidden = !active;
-  if (active) {
-    refresh();
-    trackMarkers();
-    if (!service) status.textContent = 'Preview mode. Publishing service is unconfigured.';
-    else if (!settings.revision) status.textContent = 'Preview mode. Publish from the deployed site.';
-    else if (signIn && !session && !published) login();
-  } else {
-    cancelAnimationFrame(frame);
-    for (const marker of markers.values()) marker.remove();
-    markers.clear();
-  }
+  toolbar.hidden = false;
+  editButton.focus({ preventScroll: true });
 }
 
 window.addEventListener('message', (event) => {
@@ -422,17 +476,21 @@ window.addEventListener('keydown', (event) => {
   if (recentKeys === triggerSequence) {
     recentKeys = '';
     event.preventDefault();
-    toggleMode();
+    openToolbar();
   }
 });
 
 window.addEventListener('blur', () => { recentKeys = ''; });
 
 document.addEventListener('portfolio:languagechange', () => {
-  if (active || drafts.size) refresh();
+  if (editing || drafts.size) refresh();
+  else if (showKeys) updateKeys();
 });
 window.addEventListener('beforeunload', (event) => {
   if (drafts.size && !published) event.preventDefault();
 });
 
-if (new URLSearchParams(location.search).has('edit')) toggleMode(false);
+if (new URLSearchParams(location.search).has('edit')) {
+  openToolbar();
+  setEditing(true);
+}

@@ -104,6 +104,8 @@ function animateCardLayout(cards, origins) {
   let previousFocus;
   let gridOverlay;
   let overlayFrame;
+  let contextMenuGrid = false;
+  let editorGrid = false;
 
   function drawPlacementGrid() {
     const grid = document.querySelector('.project-grid');
@@ -159,19 +161,25 @@ function animateCardLayout(cards, origins) {
     overlayFrame = requestAnimationFrame(drawPlacementGrid);
   }
 
-  function togglePlacementGrid() {
-    if (gridOverlay) {
+  function updatePlacementGrid() {
+    if (editorGrid || contextMenuGrid) {
+      if (gridOverlay) return;
+      gridOverlay = document.createElement('canvas');
+      gridOverlay.className = 'card-placement-overlay';
+      gridOverlay.setAttribute('aria-hidden', 'true');
+      document.body.append(gridOverlay);
+      drawPlacementGrid();
+    } else if (gridOverlay) {
       cancelAnimationFrame(overlayFrame);
       gridOverlay.remove();
       gridOverlay = null;
-      return;
     }
-    gridOverlay = document.createElement('canvas');
-    gridOverlay.className = 'card-placement-overlay';
-    gridOverlay.setAttribute('aria-hidden', 'true');
-    document.body.append(gridOverlay);
-    drawPlacementGrid();
   }
+
+  document.addEventListener('portfolio:editor-guides', (event) => {
+    editorGrid = event.detail;
+    updatePlacementGrid();
+  });
 
   function closeMenu(restoreFocus = false) {
     if (!menu) return;
@@ -199,7 +207,8 @@ function animateCardLayout(cards, origins) {
     if (event.ctrlKey) {
       event.preventDefault();
       closeMenu();
-      togglePlacementGrid();
+      contextMenuGrid = !contextMenuGrid;
+      updatePlacementGrid();
       return;
     }
     if (event.target.closest('.project-url')) return;
@@ -252,6 +261,9 @@ function animateCardLayout(cards, origins) {
   document.addEventListener('portfolio:languagechange', () => closeMenu());
   window.addEventListener('resize', () => closeMenu(true));
   mobilePortfolio.addEventListener('change', () => {
-    if (mobilePortfolio.matches && gridOverlay) togglePlacementGrid();
+    if (mobilePortfolio.matches) {
+      contextMenuGrid = false;
+      updatePlacementGrid();
+    }
   });
 }

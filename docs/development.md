@@ -281,8 +281,14 @@ The homepage header identity opens `about/`. Edit the About sections in `content
 
 ## Contextual content editor
 
-Add **`?edit`** to a portfolio page URL to open edit mode.
-Choose a pencil to edit the text or replace the image you are looking at.
+Type **IDKFA** on any portfolio page to open the editor toolbar, then choose
+**Enter edit mode**. Add **`?edit`** to a page URL to enter edit mode directly.
+Choose the pencil to the left of a field to edit its text or replace its image.
+**Show header IDs** displays the ID and current title for editable headings.
+Headings without an ID display their configuration key alongside the title.
+**Show visual guides** displays a grid, using the card placement grid on the
+homepage. **Close editor** hides the toolbar, pencils, and editor guides while
+keeping pending edits in the current tab.
 Switch between English and Hungarian on the page to edit each translation.
 Apply changes to preview them, then use **Publish** to submit one batch.
 The toolbar links to the deployment once GitHub Actions finishes.

@@ -131,7 +131,7 @@ function projectCard(project, language, base) {
   return `<article class="project-card${featured} card-size-${project.cardSize} artwork-${project.artworkPosition}" data-project="${project.projectId}" data-initial-position="${project.initialPosition}"${filterAttributes}>
     <div class="card-main">
       <div class="card-content">
-${badge}        <h3><a class="project-detail-link" href="${project.projectId}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"${editable(projectFile(project, language), ['project-title'], project.title[language])}>${name}</a></h3>
+${badge}        <h3><a class="project-detail-link" data-editor-id="${escape(project.projectId)}" href="${project.projectId}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"${editable(projectFile(project, language), ['project-title'], project.title[language])}>${name}</a></h3>
 ${metadata}      </div>
       <div class="card-body">
 ${artwork}        <div class="card-summary"${editable(projectFile(project, language), ['card', 'summary'], copyText(project.summary, language), 'copy')}>${paragraph(project.summary, language)}</div>
@@ -164,7 +164,7 @@ function projectsLink(language, base) {
   return `<a class="back-link" href="${base}"><span aria-hidden="true">←</span>${escape(languages[language].allProjects)}</a>`;
 }
 
-function detailSection({ layout, content, images }, language, base) {
+function detailSection({ id, layout, content, images }, language, base) {
   const { title, text, source: { file, field } } = content[language];
   const { image, alt = '', scaling, source } = images[language];
   const altField = source ? { file: source.file, field: [...source.field, 'alt'], value: alt ?? '' } : undefined;
@@ -172,7 +172,7 @@ function detailSection({ layout, content, images }, language, base) {
   const artwork = layout === 'text-only' ? '' : `
         <div class="detail-section-art" data-scaling="${scaling}">${artworkImage}</div>`;
   return `<section class="detail-section layout-${layout}">
-      <h2${editable(file, [...field, 'title'], title)}>${escape(title)}</h2>
+      <h2 data-editor-id="${escape(id)}"${editable(file, [...field, 'title'], title)}>${escape(title)}</h2>
       <div class="detail-section-body">
         <div class="detail-section-copy"${editable(file, [...field, 'text'], text, 'paragraphs')}>${paragraph({ [language]: text }, language)}</div>${artwork}
       </div>
@@ -192,7 +192,7 @@ function detailContent(language, base, project) {
 ` : '';
   const urlLabel = project.urlType === 'link' ? projectUrlText(project.url) : words.open;
   return `
-    <h1 class="detail-title"${editable(projectFile(project, language), ['project-title'], project.title[language])}>${projectTitle(project, language)}</h1>
+    <h1 class="detail-title" data-editor-id="${escape(project.projectId)}"${editable(projectFile(project, language), ['project-title'], project.title[language])}>${projectTitle(project, language)}</h1>
     <div class="detail-hero">
       <div class="detail-intro">
 ${detailMetadata(project, language)}        <section class="project-description" aria-labelledby="about-heading">

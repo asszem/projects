@@ -31,7 +31,7 @@ function figure(media, language, base, eager = false, sources = []) {
 function detailSection(section, language, base, liveLink) {
   const { title, text, source } = section.content[language];
   return `<section class="detail-section layout-${section.layout}">
-      <h2${editable(source.file, [...source.field, 'title'], title)}>${escape(title)}</h2>
+      <h2 data-editor-id="${escape(section.id)}"${editable(source.file, [...source.field, 'title'], title)}>${escape(title)}</h2>
       <div class="detail-section-body">
         <div class="detail-section-copy">
           <div${editable(source.file, [...source.field, 'text'], text, 'paragraphs')}>${paragraph({ [language]: text }, language)}</div>
@@ -52,7 +52,7 @@ export function composedDetail(project, language, base, metadata) {
   return `<div class="detail-composed">
     <div class="detail-hero detail-hero-${orientation}">
       <div class="detail-intro">
-        <h1 class="detail-title"${editable(file, ['project-title'], project.title[language])}>${escape(project.title[language])}</h1>
+        <h1 class="detail-title" data-editor-id="${escape(project.projectId)}"${editable(file, ['project-title'], project.title[language])}>${escape(project.title[language])}</h1>
         ${metadata}<section class="project-description">
           <h2${editable(file, ['page', 'introTitle'], introTitle)}>${escape(introTitle)}</h2>
           <div${editable(file, ['page', 'description'], copyText(project.description, language), 'paragraphs')}>${paragraph(project.description, language)}</div>
