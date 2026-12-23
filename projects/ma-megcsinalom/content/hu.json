@@ -17,28 +17,36 @@
     "liveLabel": "Az alkalmazás megnyitása",
     "sections": {
       "philosophy": {
-        "title": "Kevesebb vállalás, nagyobb jelentőség",
+        "title": "A korlátozás ereje",
         "text": [
-          "A folyamatosan növekvő feladatlista megnehezítheti annak eldöntését, hogy mi igazán fontos ma. Az alkalmazás tudatos korlátot vezet be: naponta legfeljebb öt feladatot lehet vállalni. A napi terv lezárása után a feladatok szövege rögzített, de elvégzettnek jelölhetők és újranyithatók. Ez a megközelítés a reális tervezést és a napi vállalások iránti elköteleződést támogatja."
+          "Az app szándékosan korlátoz téged. A hagyományos feladatkezelő alkalmazásokkal ellentétben itt nem az a cél, hogy minden feladatot rögzíts, ami csak eszedbe jut. A lényeg, hogy felismerd, melyek azok a feladatok, amelyeket aznap valóban fontosnak tartasz elvégezni.",
+          "Ebben két dolog segít:",
+          "- A napi öt feladatos limit arra kényszerít, hogy átgondold, mi az, ami tényleg fontos, és aminek helye van a mai listádon.",
+          "- A napi lista lezárása után már nincs lehetőséged arra, hogy változtass a kiválasztott feladatokon.",
+          "Amikor elkezded használni az alkalmazást, hamar érezni fogod ennek a két korlátozásnak az erejét.",
+          "A reggeli áttekintés során egészen más súlya lesz annak, hogy milyen feladatokat választasz aznapra. Már a döntés pillanatában tudod, hogy a lista lezárása után nem gondolhatod meg magad. Ez egyfajta elköteleződést teremt a saját döntésed mellett.",
+          "Eleinte ez furcsa lehet, sőt, talán még utálni is fogod miatta az appot. De pont ez a lényeg: idővel megtanít arra, hogy tudatosabban válaszd ki a napi feladataidat, és érezd a saját döntéseid súlyát.",
+          "Ebben különbözik ez az app a többitől. A feladataid kezelésén túl abban is segít, hogy a figyelmed azon maradjon, amit te magad fontosnak ítéltél."
         ]
       },
       "lifecycle": {
-        "title": "Minden feladatnak van története",
+        "title": "A napi áttekintés",
         "text": [
           "A Feladatnapló időrendi folyamatábrán jeleníti meg az egyes feladatok rögzített életútját. A létrehozás, a halasztások, az újbóli vállalások és a végső lezárás látható állomásokká válnak. Az összesítő adatok megmutatják az aktuális állapotot, a létrehozás dátumát, az eltelt napokat és a visszahozások számát. Az előző és következő gombokkal további feladatnaplók tekinthetők meg.",
           "A napló lehetőséget ad a halogatás és a változó prioritások mintázatainak felismerésére. A bemutatott Complex Task Lifecycle feladatot 11 nap és két visszahozás után engedte el a felhasználó."
         ]
       },
       "today-someday": {
-        "title": "Ma és majd",
+        "title": "A Majd megcsinálom! lista",
         "text": [
           "A Mai terv legfeljebb öt aktuális vállalásnak ad helyet. A Majd megcsinálom! lista a későbbi szándékokat gyűjti, és megmutatja, mióta várakoznak az egyes feladatok. Az oldalirányú húzómozdulatokkal egyszerűen újragondolhatók a prioritások, és nyitott napi terv és szabad hely esetén a félretett feladatok visszahozhatók a mai tervbe."
         ]
       },
       "review": {
-        "title": "Tudatos napi áttekintés",
+        "title": "A Feladatnapló",
         "text": [
-          "A tegnapról megmaradt feladatok újra vállalhatók, későbbre halaszthatók vagy elengedhetők. Az egyéni mozdulatok és a csoportos műveletek gyorsítják az áttekintést. Az elengedés is értékes döntés lehet, amikor egy korábbi szándék már nem érdemel figyelmet."
+          "A Feladatnapló időrendi folyamatábrán jeleníti meg az egyes feladatok rögzített életútját. A létrehozás, a halasztások, az újbóli vállalások és a végső lezárás látható állomásokká válnak. Az összesítő adatok megmutatják az aktuális állapotot, a létrehozás dátumát, az eltelt napokat és a visszahozások számát. Az előző és következő gombokkal további feladatnaplók tekinthetők meg.",
+          "A napló lehetőséget ad a halogatás és a változó prioritások mintázatainak felismerésére. A bemutatott Complex Task Lifecycle feladatot 11 nap és két visszahozás után engedte el a felhasználó."
         ]
       },
       "history": {
@@ -56,14 +64,22 @@
       "engineering": {
         "title": "A technikai háttér",
         "text": [
+          "A todo appok a fejlesztés Hello Worldjei. Részben ezért is kezdtem én is ezzel, de azért is, mert alapból imádom a feladatkezelő alkalmazásokat. \nNagyon sokféle appot kipróbáltam, egyszerűtől a komplexig, Asana, Remember The Milk, Todoist, Google tasks, todo.txt vim-ben, Trello, Bullett Journal, Google Keep, stb. \nNéha pont az egyszerűség a fontos, csak gyorsan be tudjam dobálni a feladatokat, máskor viszont a funkciógazdagság. Lehessen prioritást beállítani, dátumokat, határidőket hozzárendelni, címkéket használni, csoportosítani, kategorizálni, szűrni, más felhasználókkal kollaborálni.",
+          "A saját alkalmazásomban egy olyan újszerű megvalósításra törekedtem, amit még nem láttam máshol és ami számomra hasznos lehet. Mert úgy írom az alkalmazást, hogy azt én is használom. Egyszerre törekszem az egyszerűségre, a letisztult felületre, nem elárasztani a felhasználót sok mindennel.",
+          "De közben ott van az alkalmazásban a komplexitás is, különösen mióta a Majd megcsinálom oldal is bejött a képbe.",
+          "Az AI-al történő kódolás teszi lehetővé számomra, hogy olyan funkciókat is pillanatok alatt megvalósítsak, ami korábban számomra annyi időt elvett volna, hogy bele sem kezdtem volna.",
+          "Például a különböző stílusú motivációs idézetek, a sötét és világos témák, a hanghatások, de még a nyelvi lokalizáció is az AI-nak gyakorlatilag csak pár prompt kérdése.",
+          "Innen átadom a szót a gépnek, mert a technikai részét szándékosan nem nézem, szabad kezet adtam a gépnek a tech stack megválasztásában és az implementációban.",
           "A mobilközpontú PWA frontendje Vue 3 és Vite alapú, a bejelentkezett felhasználók állapotát PHP és MariaDB kezeli. Vendégként a böngésző tárolja a terveket, bejelentkezve az adatok eszközök között szinkronizálhatók. A dokumentált architektúra böngészőoldali gyorsítótárat, újrapróbálkozási műveleti sort, verzióellenőrzést, tranzakciókat és idempotens kliensműveleteket alkalmaz. A projekt célzott automatizált ellenőrzéseket tartalmaz az állapotváltozásokra, a szinkronizációra, a konfliktuskezelésre és az adatok hordozhatóságára.",
-          "A Feladatnapló külön mérnöki kihívása a feladatok azonosságának megőrzése a napokon át, valamint a rögzített állapotváltozások áttekinthető vizuális megjelenítése."
+          "A Feladatnapló külön kihívása a feladatok azonosságának megőrzése a napokon át, valamint a rögzített állapotváltozások áttekinthető vizuális megjelenítése."
         ]
       },
       "journey": {
         "title": "Egy folyamatosan fejlődő termék",
         "text": [
-          "A projekt a napi vállalásokra épülő ötletből indult, és idővel a hosszabb távú szándékok kezelésére is alkalmassá vált. Fejlődése jól példázza az AI-val támogatott termékfejlesztési megközelítésemet: világos termékkoncepcióból működő alkalmazást építek, majd úgy bővítem a lehetőségeit, hogy az alapvető napi rutin egyszerű maradjon."
+          "A projekt a maximalizált napi vállalásokra épülő egyszerű ötletből indult és ahogy elkezdtem használni, folyamatosan jöttek az újabb funkciók.",
+          "A jövőre nézve az egyik nagy kihívás számomra, hogy ne akarjam telezsúfolni még több funkcióval, ami már az egyszerűség és a napi használat rovására menne.",
+          "Viszont ha eszembe jut olyan újszerű megoldás, ami még különlegesebbé, egyedibbé teszi az alkalmazást és a használatát, akkor az AI segítségével hamar meg tudom valósítani."
         ]
       }
     },
