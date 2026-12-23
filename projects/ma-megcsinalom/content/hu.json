@@ -30,23 +30,42 @@
         ]
       },
       "lifecycle": {
-        "title": "A napi áttekintés",
+        "title": "Az előző napi el nem végzett feladatok áttekintése",
         "text": [
-          "A Feladatnapló időrendi folyamatábrán jeleníti meg az egyes feladatok rögzített életútját. A létrehozás, a halasztások, az újbóli vállalások és a végső lezárás látható állomásokká válnak. Az összesítő adatok megmutatják az aktuális állapotot, a létrehozás dátumát, az eltelt napokat és a visszahozások számát. Az előző és következő gombokkal további feladatnaplók tekinthetők meg.",
-          "A napló lehetőséget ad a halogatás és a változó prioritások mintázatainak felismerésére. A bemutatott Complex Task Lifecycle feladatot 11 nap és két visszahozás után engedte el a felhasználó."
+          "Minden nap éjfél után, amikor először nyitod meg az alkalmazást, az előző nap áttekintő képernyője fogad.",
+          "Itt dönthetsz arról, hogy mi legyen az előző napról megmaradt, el nem végzett feladataiddal: átviszed őket a mai napra, áthelyezed a Majd valamikor listára, vagy egyszerűen elengeded őket.",
+          "A feladatokról egyenként is dönthetsz: balra vagy jobbra húzva őket a megfelelő listára kerülnek. Ha úgy kényelmesebb, akár egyszerre is mozgathatod az összes feladatot.",
+          "Vannak olyan feladataid, amelyeket egy ideje halogatsz, pedig tudod, hogy ideje lenne elvégezned őket. Ezeket érdemes újra felvenned a napi listádra. Más feladatokról tudod, hogy fontosak, de reálisan nézve ma sem fogsz velük foglalkozni. Ezeknek a Majd valamikor listán van a helyük.",
+          "Legalább ennyire fontos azonban, hogy képes legyél elengedni egy feladatot. Néha érdemes felismerned, hogy valamit már nem szeretnél vagy nem fogsz megcsinálni. Ilyenkor felesleges tovább cipelned magaddal a feladatot, és újra meg újra szembesülnöd azzal, hogy még mindig nem végezted el.",
+          "Az áttekintés segít abban, hogy fókuszban maradj. Idővel egyre jobban megtanulod felmérni, hogy mely feladatokkal tudsz reálisan foglalkozni az adott napon. A későbbre halasztott teendőid pedig megmaradnak a Majd valamikor listádon, így azokat sem kell fejben tartanod.",
+          "Miután végeztél az áttekintéssel, megnyílik az új nap. A tegnapról áthozott feladataid már ott lesznek a napi listádon, és újakat is hozzáadhatsz.",
+          "Ha a Majd valamikor listádon is vannak feladatok, az alkalmazás emlékeztet arra, hogy nézz rá arra is. Lehet, hogy éppen ma jött el az ideje valamelyiknek.",
+          "Így a későbbre halasztott feladataid sem merülnek feledésbe, miközben minden reggel lehetőséged van újragondolni, hogy mire szeretnéd fordítani az idődet és az energiádat."
         ]
       },
       "today-someday": {
         "title": "A Majd megcsinálom! lista",
         "text": [
-          "A Mai terv legfeljebb öt aktuális vállalásnak ad helyet. A Majd megcsinálom! lista a későbbi szándékokat gyűjti, és megmutatja, mióta várakoznak az egyes feladatok. Az oldalirányú húzómozdulatokkal egyszerűen újragondolhatók a prioritások, és nyitott napi terv és szabad hely esetén a félretett feladatok visszahozhatók a mai tervbe."
+          "A Majd megcsinálom lista abban segít, hogy átlásd azokat a feladataidat, amelyek fontosak számodra, de ma nincs időd vagy lehetőséged elvégezni őket.",
+          "Kétféleképpen kerülhetnek ide feladatok: a reggeli áttekintés során áthelyezheted őket az előző napi listádról, de bármikor közvetlenül is hozzáadhatsz új feladatokat.",
+          "A Ma megcsinálom listával ellentétben itt nincs korlátozva a feladatok száma, és a listát sem kell lezárnod. Érdemes azonban ügyelned arra, hogy ne halmozódjon fel túl sok feladat. Minél átláthatóbb marad a listád, annál könnyebb lesz megtalálnod rajta azt, amivel éppen érdemes foglalkoznod. Hogy számodra mennyi feladat az ideális, azt te döntöd el.",
+          "A Majd megcsinálom listáról akkor vihetsz át feladatot a mai napra, ha a napi listád még nyitva van, és az öt feladatból még van szabad helyed. Ehhez egyszerűen húzd balra azt a feladatot, amelyikkel ma szeretnél foglalkozni.",
+          "Idővel az is előfordulhat, hogy egy korábban fontosnak gondolt feladatról belátod, hogy már nem szeretnéd vagy nem fogod elvégezni. Teljesen rendben van, ha időközben megváltoznak a prioritásaid.",
+          "Ilyenkor egyszerűen húzd jobbra a feladatot, és engedd el. Ezzel a feladat életútja véget ér: bekerül az Eddig listára, ahol később is visszanézheted, de újra megnyitni már nem tudod.",
+          "A Majd megcsinálom lista akkor tölti be igazán a szerepét, ha olyan feladatokat tartasz rajta, amelyekkel a jövőben valóban szeretnél foglalkozni. Érdemes időnként átnézned, és megengedned magadnak, hogy elengedd azokat, amelyek már elvesztették a jelentőségüket.",
+          "Egységesítsd a listák elnevezésétPontosítsd az előző napi áthelyezést"
         ]
       },
       "review": {
         "title": "A Feladatnapló",
         "text": [
-          "A Feladatnapló időrendi folyamatábrán jeleníti meg az egyes feladatok rögzített életútját. A létrehozás, a halasztások, az újbóli vállalások és a végső lezárás látható állomásokká válnak. Az összesítő adatok megmutatják az aktuális állapotot, a létrehozás dátumát, az eltelt napokat és a visszahozások számát. Az előző és következő gombokkal további feladatnaplók tekinthetők meg.",
-          "A napló lehetőséget ad a halogatás és a változó prioritások mintázatainak felismerésére. A bemutatott Complex Task Lifecycle feladatot 11 nap és két visszahozás után engedte el a felhasználó."
+          "A Feladatnapló abban segít, hogy jobban megismerd a saját feladatkezelési szokásaidat, felismerd a halogatás visszatérő mintázatait, és idővel tudatosabban dönts a napi vállalásaidról.",
+          "Egy időrendi folyamatábrán végigkövetheted bármelyik feladatod teljes életútját: mikor vetted fel, mikor halasztottad későbbre, hányszor vállaltad újra, és végül mikor végezted el vagy engedted el.",
+          "Az összesítő adatokból láthatod a feladat aktuális állapotát, a létrehozása óta eltelt napokat és azt is, hogy hányszor hoztad vissza a napi listádra. Az előző és következő gombokkal könnyedén lapozhatsz a feladataid naplói között.",
+          "A hétköznapokban könnyű megfeledkezned arról, hogy egy-egy feladatot mióta halogatsz. Egészen más szembesülni azzal, amikor egy feladat életútján azt látod, hogy már három hete kerülgeted, és ötször vállaltad újra.",
+          "Egy ilyen felismerés segíthet megértened, hogy miért halogatsz bizonyos feladatokat. Lehet, hogy túl nagy falatnak érzed őket, túlbecsülöd a rendelkezésedre álló időt, vagy valójában már nem is olyan fontosak számodra, mint amikor felvetted őket.",
+          "A Feladatnapló egyfajta tükröt tart eléd. A saját döntéseid és vállalásaid történetéből tanulhatsz, így idővel egyre reálisabban mérheted fel, hogy mit érdemes vállalnod, és mire szeretnéd fordítani az idődet és az energiádat.",
+          "Tedd a fő előnyt rögtön egyértelművéKösd össze erősebben az előnyt a használattal"
         ]
       },
       "history": {
